@@ -6,6 +6,7 @@ En esta parte creamos una API bien básica en donde podremos operar con clientes
 
 Hay varias formas de iniciar un proyecto con Spring boot. En este caso usaremos la interfaz de inicialización web publicada en [Spring Initializr](http://start.spring.io) con la siguiente información:
 
+| | |
 |--|--|
 | **GroupId** | uy.lstabile.paymentchain |
 | **ArtifactId** | customer-api |
