@@ -23,4 +23,5 @@ Agregamos en este caso las siguientes lo cual no es más que una preconfiguraci�
 * Spring Data JPA: _Persist data in SQL stores with Java Persistence API using Spring Data and Hibernate._
 * H2 Database: _Provides a fast in-memory database that supports JDBC API and R2DBC access._
 
-Cada una de las opciones las iremos viendo más adelante. Elegimos luego **Generate** y nos descargamos el archivo pom.xml de configuración del proyecto. 
+Cada una de las opciones las iremos viendo más adelante. Elegimos luego **Generate** y nos descargamos la base del proyecto con el archivo pom.xml de configuración. Ese archivo .zip lo descomprimimos y comenzamos a escribir nuestras clases en un IDE como VSC por ejemplo. 
+
