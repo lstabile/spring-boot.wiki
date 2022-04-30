@@ -8,9 +8,40 @@ Como sabemos, la gestión de dependencias en los proyectos es una tarea muy ingr
 
 Spring Boot ha cambiado todo esto. Spring Boot aporta mucha magia para el desarrollo de aplicaciones Spring. Hay cuatro puntos que lleva a cabo:
 
-1. **Configuración automática**: Spring Boot puede automáticamente proveer configuración para aplicaciones con funcionalidades comunes. Por ejemplo para acceder a una base de datos relacional debemos probablemente configurar _JdbcTemplate_ de Spring como un bean en el Application Context de Spring. Además esa instancia deberá inyectar la dependencia al _DataSource_ de la base de datos la cual también deberá ser configurada. Ninguno de las dos configuraciones son extremadamente largas o complejas pero simplemente muestran una fracción de la configuración necesaria para una aplicación tradicional. Entonces, si es tan común, ¿por qué deberíamos escribirlo? Aquí es donde Spring Boot entra en juego. Spring Boot puede automáticamente configurar estas configuraciones para escenarios comunes. Por ejemplo, si detecta que tenemos una librería de _H2_ en el _classpath_ de la aplicación, automáticamente configurará la base de datos embebida _H2_. Lo mismo si _JdbcTemplate_ se encuentra en el _classpath_ también lo configurará automáticamente por nosotros y no hay necesidad de que nos preocupemos por dicha configuración, y estarán disponibles para ser inyectados por cualquier bean que nosotros escribamos. Esto mismo es aplicable para _Java Persistence API (JPA)_, _Thymeleaf templates_, _security_ y _Spring MVC_ los cuales veremos más adelante.
+###1. Configuración automática
 
-2. **Dependencias de inicio**: Puedes indicarle a Spring Boot que tipo de funcionalidad necesitas y él te asegurará que las librerías necesarias serán incluidas.
-3. **Interfaces de línea de comando**: Permite crear aplicaciones con únicamente le código, sin necesidad de compilar
-4. **Actuator**: Brinda información sobre que está sucediendo dentro de una aplicación Spring Boot ejecutándose.
+Spring Boot puede automáticamente proveer configuración para aplicaciones con funcionalidades comunes. Por ejemplo para acceder a una base de datos relacional debemos probablemente configurar _JdbcTemplate_ de Spring como un bean en el Application Context de Spring. Además esa instancia deberá inyectar la dependencia al _DataSource_ de la base de datos la cual también deberá ser configurada. Ninguno de las dos configuraciones son extremadamente largas o complejas pero simplemente muestran una fracción de la configuración necesaria para una aplicación tradicional. Entonces, si es tan común, ¿por qué deberíamos escribirlo? Aquí es donde Spring Boot entra en juego. Spring Boot puede automáticamente configurar estas configuraciones para escenarios comunes. Por ejemplo, si detecta que tenemos una librería de _H2_ en el _classpath_ de la aplicación, automáticamente configurará la base de datos embebida _H2_. Lo mismo si _JdbcTemplate_ se encuentra en el _classpath_ también lo configurará automáticamente por nosotros y no hay necesidad de que nos preocupemos por dicha configuración, y estarán disponibles para ser inyectados por cualquier bean que nosotros escribamos. Esto mismo es aplicable para _Java Persistence API (JPA)_, _Thymeleaf templates_, _security_ y _Spring MVC_ los cuales veremos más adelante.
+
+###2. Dependencias de inicio 
+
+Puedes indicarle a Spring Boot que tipo de funcionalidad necesitas y él te asegurará que las librerías necesarias serán incluidas. Suele ser bastante desafiante al momento de arrancar un proyecto definir que librerías necesitamos; cuál es el grupo y el artefacto; cuál versión. Si a esto le sumamos la compatibilidad con el resto de las librerías, la tarea en sí suele ser bastante tediosa. Spring Boot ofrece ayuda con la gestión de las dependencias. Las "Dependencias de inicio" (Starter Dependencies) son simplemente dependencias especiales de Maven o Gradle que consideran para la resolución las dependencias transitivas juntando las librerías comúnmente usadas bajo una _feature_ o característica. Por ejemplo supongamos que vamos a construir una _API Rest_ con _Spring MVC_. Para lograrlo necesitaríamos listar todas las dependencias necesarias y agregarlas a nuestro archivo pom. Con Spring Boot simplemente definimos la feature "web" y listo. También podríamos agregar "jpa", "security", por ejemplo y él se encarga de agregar las dependencias en el archivo pom o oradle. En resumen no tenemos que preocuparnos por pensar que librerías nos dan soporte para las funcionalidades que necesitamos. Con las funcionalidades alcanza. También nos libera de la preocupaciones referentes a la versión de cada una de ellas.
+
+### 3. Interfaces de línea de comando
+
+Permite crear aplicaciones con únicamente le código, sin necesidad de compilar. Spring Boot CLI aprovecha los dos puntos anteriores (_Starter dependency_ y _autoconfiguration_) para que nos enfoquemos en escribir el código. Ya ni siquiera debemos preocuparnos de los imports pues, el CLI detecta los tipos que serán usados y de esa forma él sabe que dependencia de inicio agregar al _classpath_. _Spring Boot's CLI_ es una parte opcional del potencial de _Spring Boot_. Aunque proveé tremendo potencial y simplicidad para el desarrollo también presenta un modelo bastante inconveniente para el desarrollo. Si este modelo es bastante extremo para nuestro gusto, no hay problema. Podemos aprovechar el resto.
+
+### 4. Actuator 
+
+Brinda información sobre que está sucediendo dentro de una aplicación Spring Boot ejecutándose. Es la pieza final del puzzle de _Spring Boot_. Mientras que las otras partes simplifican el desarrollo, ésta ofrece la habilidad de inspeccionar la interna de nuestra aplicación en tiempo de ejecución. Por ejemplo: 
+
+* ¿Qué beans, han sido configurados en el Application context? 
+* ¿Qué decisiones fueron tomadas por Spring Boot autoconfiguration? 
+* ¿Qué variables de entorno, system properties y command line arguments están disponibles para nuestra aplicación? 
+* El estado actual de los hilos de ejecución. 
+* La traza de las recientes solicitudes HTTP manejadas por nuestra aplicación. 
+* Varias métricas de uso de memoria, garbage collection, web request y uso de data source. 
+
+Actuator expone ésta información de dos formas: a través de _web endpoints_ (web services) o a través de una interfaz de shell (por _SSH_).
+
+## ¿Qué no es Spring Boot?
+
+Dicho todo lo anterior también es importante puntualizar que no es _Spring Boot_. 
+
+1. _Spring Boot_ no es un servidor de aplicaciones. Este malentendido viene del hecho que es posible crear aplicaciones web como archivos JAR autoejecutables que pueden ejecutar en la línea de comandos sin desplegar aplicaciones a un servidor de aplicaciones convencional. Spring Boot logra esto embebiendo un contenedor de servlets (Tomcat, Jetty, Undertow) en la aplicación. Pero es el contenedor de servlets embebido en la aplicación que proveé las funcionalidades del servidor, no Spring Boot en si mismo. 
+
+2. Similarmente _Spring Boot_ no implementa ninguna especificación Java empresarial como ser JPA o JMS. Él da soporte a muchas especificaciones pero lo hace automáticamente configurando los beans en Spring que dan soporte a esas características (features). Por ejemplo, Spring Boot no implementa _JPA_, pero da soporte a _JPA_ por medio de la autoconfiguración de los beans apropiados para la implementación de _JPA_ (como _Hibernate_).
+
+3. _Spring Boot_ no emplea ningún tipo de generación de código que logre su magia. Él simplemente aprovecha las características de configuración condicional de Spring 4 junto con la resolución de dependencias transitivas ofrecidas por Maven y Gradle para automáticamente configurar beans en el contexto de la aplicación Spring (Spring application context).
+
+En resumen, en el fondo _Spring Boot_ es simplemente _Spring_. Adentro Spring Boot esta haciendo el mismo tipo de configuración de beans en Spring que tu mismo puedes hacer si no existiera Spring Boot. Afortunadamente, **al existir Spring Boot, no nos tenemos que preocupar por la tediosa configuración de Spring** y podemos aprovechar para **enfocarnos en la lógica que hace nuestra aplicación única**. 
 
