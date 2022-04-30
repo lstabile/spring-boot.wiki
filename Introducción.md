@@ -11,5 +11,5 @@ Spring Boot ha cambiado todo esto. Spring Boot aporta mucha magia para el desarr
 1. **Configuración automática**: Spring Boot puede automáticamente proveer configuración para aplicaciones con funcionalidades comunes 
 2. **Dependencias de inicio**: Puedes indicarle a Spring Boot que tipo de funcionalidad necesitas y él te asegurará que las librerías necesarias serán incluidas.
 3. **Interfaces de línea de comando**: Permite crear aplicaciones con únicamente le código, sin necesidad de compilar
-4. **El Actuator**: Brinda información sobre que está sucediendo dentro de una aplicación Spring Boot ejecutándose.
+4. **Actuator**: Brinda información sobre que está sucediendo dentro de una aplicación Spring Boot ejecutándose.
 
