@@ -55,5 +55,9 @@ La forma más directa de iniciar un proyecto es utilizar Spring Initializr dispo
 
 En la parte izquierda solicita información referida al proyecto como ser el nombre, el nombre del package o si vamos a utilizar Maven o Gradle. En la parte derecha del formulario solicita ingresar información respecto a las dependencias del proyecto, más precisamente solicita el tipo de funcionalidad que vamos a desarrollar en nuestra aplicación como ser una aplicación web con base de datos relacional por ejemplo deberíamos seleccionar el check box _Web_ y _JPA_. Una vez que hemos completado la información solicitada en el formulario, hacemos click en el botón _Generate Project_ y Spring Initializr generará el proyecto por nosotros y lo podremos descargar desde la web como un _.zip_.
 
-
+Si analizamos el contenido del archivo veremos que hay muy poco código en el proyecto. Simplemente encontramos los siguientes archivos:
+* `Application.java`: Una clase con un método `main()` para iniciar la aplicación 
+* `ApplicationTest.java`: Una clase vacía de JUnit para cargar la aplicación el contexto de la aplicación Spring usando _Spring Boot auto-configuration_.
+* `application.properties`: Un archivo vacío de propiedades para agregar configuración.
+* `build.gradle` o `pom.xml`: la especificación para construir el paquete de la aplicación dependiendo si se eligió Gradle o Maven. 
 
