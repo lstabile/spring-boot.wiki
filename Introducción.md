@@ -45,3 +45,15 @@ Dicho todo lo anterior también es importante puntualizar que no es _Spring Boot
 
 En resumen, en el fondo _Spring Boot_ es simplemente _Spring_. Adentro Spring Boot esta haciendo el mismo tipo de configuración de beans en Spring que tu mismo puedes hacer si no existiera Spring Boot. Afortunadamente, **al existir Spring Boot, no nos tenemos que preocupar por la tediosa configuración de Spring** y podemos aprovechar para **enfocarnos en la lógica que hace nuestra aplicación única**. 
 
+# Comenzando con Spring Boot
+
+En definitiva, un proyecto Spring Boot es simplemente un proyecto Spring que aprovecha las dependencias de inicio (Spring Boot starter dependencies) y la autoconfiguración de Spring Boot. 
+
+La forma más directa de iniciar un proyecto es utilizar Spring Initializr disponible en [http://start.spring.io](http://start.spring.io) donde vemos el formulario que mostramos a continuación:
+
+![Screen Shot 2022-05-03 at 2 57 43 PM](https://user-images.githubusercontent.com/1918392/166512854-d9c73857-5cba-4571-a01e-8d6aee486475.png)
+
+En la parte izquierda solicita información referida al proyecto como ser el nombre, el nombre del package o si vamos a utilizar Maven o Gradle. En la parte derecha del formulario solicita ingresar información respecto a las dependencias del proyecto, más precisamente solicita el tipo de funcionalidad que vamos a desarrollar en nuestra aplicación como ser una aplicación web con base de datos relacional por ejemplo deberíamos seleccionar el check box _Web_ y _JPA_. Una vez que hemos completado la información solicitada en el formulario, hacemos click en el botón _Generate Project_ y Spring Initializr generará el proyecto por nosotros y lo podremos descargar desde la web como un _.zip_.
+
+
+
