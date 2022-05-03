@@ -61,3 +61,7 @@ Si analizamos el contenido del archivo veremos que hay muy poco código en el pr
 * `application.properties`: Un archivo vacío de propiedades para agregar configuración.
 * `build.gradle` o `pom.xml`: la especificación para construir el paquete de la aplicación dependiendo si se eligió Gradle o Maven. 
 
+Hasta los directorios vacíos tienen importancia en una aplicación Spring Boot. El directorio _static_ es donde colocamos cualquier contenido estático del proyecto (JavaScript, Stylesheets, imágenes, etc.) para ser entregados por la aplicación del servidor web.
+
+El siguiente paso es importar el proyecto creado por el Initializr dentro del IDE que elijamos.
+
