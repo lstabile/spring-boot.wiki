@@ -92,7 +92,12 @@ lulu:customer-api lstabile$ mvn spring-boot:run
 2022-05-04 15:08:07.230  INFO 76746 --- [           main] u.l.p.c.CustomerApiApplication           : Started CustomerApiApplication in 8.532 seconds (JVM running for 9.48)
 ```
 
-## Explorando el proyecto
+Si exploramos el proyecto, dentro del directorio `src/main/java` tenemos la raíz de los packages _Java_. Yendo al package `uy.lstabile.paymentchain.customerapi` tenemos la clase `CustomerApiApplication` con un `main()` que es por donde inicia la aplicación. 
 
-Si exploramos el proyecto, dentro del directorio 
+A continuación vamos a agregar tres packages más. Uno para poner la entidad del modelo que llamamos `entities`, otro que va a ser la parte de acceso a datos que llamamos `repository`; y otro que es el controlador (que llamamos `controller`) que es quién va a tener la definición de la API. Nos quedan entonces agregados los siguientes packages:
+
+* `uy.lstabile.paymentchain.customerapi.entities` 
+* `uy.lstabile.paymentchain.customerapi.repository` 
+* `uy.lstabile.paymentchain.customerapi.controller` 
+
 
