@@ -15,7 +15,7 @@ Hay varias formas de iniciar un proyecto con Spring Boot. En este caso usaremos 
 | **ArtifactId** | customer-api |
 | **Packaging** | jar |
 | **Package** | uy.lstabile.paymentchain.customer-api |
-| **Java version | 11 (por ejemplo) |
+| **Java version | 18 |
 
 
 Agregamos en este caso las siguientes lo cual no es más que una preconfiguración de un archivo pom.xml (pues elegimos como tipo de proyecto maven):
