@@ -1,4 +1,4 @@
-Para poder trabajar con Spring Boot necesitamos tener instalado la _JDK_ (_Java Development Kit_) y _Maven_ (o _Gradle_). A continuación veremos los pasos para instalar cada uno en una Mac. 
+Para poder trabajar con _Spring_ necesitamos tener instalado la _JDK_ (_Java Development Kit_) y _Maven_ (o _Gradle_). A continuación veremos los pasos para instalar cada uno en una Mac. 
 
 # Instalación de la JDK
 
