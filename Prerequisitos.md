@@ -20,4 +20,14 @@ total 0
 0 drwxr-xr-x  3 lstabile  wheel  102 Nov  6  2016 jdk1.8.0_111.jdk
 ```
 
+Finalmente agregamos al archivo de configuración de la consola (`bash` en nuestro caso) la siguiente línea que incorpora a java en la variable de entorno `PATH`, lo ejecutamos con `bash ~/.bash_profile` y revisamos que todo haya quedado bien ejecutando `java -version`.
+
+```console
+lulu:~ lstabile$ export PATH="/Library/Java/JavaVirtualMachines/jdk-18.0.1.1.jdk/Contents/Home/bin:$PATH"
+lulu:~ lstabile$ bash ~./bash_profile
+lulu:~ lstabile$ java -version
+java version "18.0.1.1" 2022-04-22
+Java(TM) SE Runtime Environment (build 18.0.1.1+2-6)
+Java HotSpot(TM) 64-Bit Server VM (build 18.0.1.1+2-6, mixed mode, sharing)
+```
 
