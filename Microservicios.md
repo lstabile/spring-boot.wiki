@@ -109,7 +109,19 @@ public class CustomerApiApplication {
 }
 ```
 
-A continuación vamos a agregar tres packages más. Uno para poner la entidad del modelo que llamamos `entities`, otro que va a ser la parte de acceso a datos que llamamos `repository`; y otro que es el controlador (que llamamos `controller`) que es quién va a tener la definición de la API. Nos quedan entonces agregados los siguientes packages:
+En el código `@SpringBootApplication` habilita el escaneo de componentes y la auto-configuración y la línea dentro del main `SpringApplication.run(CustomerApiApplication.class, args)` inicia la aplicación. En realidad `@SpringBootApplication` combina otras tres anotaciones:
+
+* `@Configuration` de Spring designa a una clase como una clase de configuración (por medio de “Spring’s Java-based configuration”). Aunque con Spring Boot no escribimos mucha configuración, preferimos la configuración basada en Java sobre la basad en XML. 
+* `@ComponentScan` de Spring que habilita en escaneo de componentes de modo que las clases de los controladores web y otros componentes que escribamos serán automáticamente descubiertos y registrados como beans en el contexto de la aplicación Spring. Más adelante veremos un controlador de Spring MVC que será anotado con `@Controller` d modo que el escaneo de componentes de Spring pueda encontrarlo.
+* `@EnableAutoConfiguration` de Spring Boot es la anotación de Spring Boot que realiza la magia de Spring Boot auto-configuration. Esta línea nos evita tener que escribir páginas de configuración que serían necesarias si no existiera Spring Boot.
+
+En versiones más viejas de Spring Boot era necesario agregar las 3 anotaciones. Desde la versión 1.2.0 `@SpringBootApplication` es todo lo que necesitamos. 
+
+Como mencionamos, `CustomerApiApplication` es también una clase de arranque (bootstrap). hay muchas formas de correr la aplicación de Spring Boot, incluyendo la forma tradicional por medio de deployar un archivo WAR. Pero por ahora el `main()` nos permitirá correr la aplicación como un archivo JAR ejecutable desde la línea de comandos. Básicamente lo que hace es pasarle una referencia a la clase `CustomerApiApplication` a `SpringApplication.run()` junto con los argumentos de la línea de comandos para iniciar la aplicación.
+
+## Construcción de la API
+
+A continuación vamos a agregar tres packages a nuestro proyecto. Uno para poner la entidad del modelo que llamamos `entities`, otro que va a ser la parte de acceso a datos que llamamos `repository`; y otro que es el controlador (que llamamos `controller`) que es quién va a tener la definición de la API. Nos quedan entonces agregados los siguientes packages:
 
 * `uy.lstabile.paymentchain.customerapi.entities` 
 * `uy.lstabile.paymentchain.customerapi.repository` 
