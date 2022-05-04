@@ -92,4 +92,7 @@ lulu:customer-api lstabile$ mvn spring-boot:run
 2022-05-04 15:08:07.230  INFO 76746 --- [           main] u.l.p.c.CustomerApiApplication           : Started CustomerApiApplication in 8.532 seconds (JVM running for 9.48)
 ```
 
+## Explorando el proyecto
+
+Si exploramos el proyecto, dentro del directorio 
 
