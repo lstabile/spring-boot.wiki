@@ -23,6 +23,7 @@ Agregamos en este caso las siguientes _Starters_, los cuales no son más que una
 * Spring Web: Nos permite tener un servidor web con un Tomcat embebido de modo que nuestro servicio pueda inicializarse rápidamente sin necesidad de tener que desplegarlo en otro servidor.
 * Spring Data JPA: Nos permite poder trabajar con bases de datos.
 * H2 Database: Nos permite tener una base de datos en memoria para poder realizar una pequeña prueba.
+* Lombok: Biblioteca de anotaciones de Java que ayuda a reducir el código repetitivo.
 
 Cada una de las opciones las iremos viendo más adelante. Elegimos luego **Generate** y nos descargamos la base del proyecto con el archivo pom.xml de configuración. Ese archivo .zip lo descomprimimos y comenzamos a escribir nuestras clases en un IDE como VSC por ejemplo. 
 
@@ -103,6 +104,40 @@ A continuación vamos a agregar tres packages más. Uno para poner la entidad de
 Dentro del directorio entities creamos una clase que llamamos `Customer`, que es la que representa al cliente con el siguiente contenido:
 
 ```java
-package uy.lstabile.paymentchain.customerapi.entities
+package uy.lstabile.paymentchain.customerapi.entities;
+
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+
+import lombok.Data;
+
+@Entity
+@Data
+public class Customer {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
+    private String name;
+    private String phone;
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+}
 ```
 
