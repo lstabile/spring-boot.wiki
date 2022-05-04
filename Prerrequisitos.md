@@ -24,7 +24,7 @@ Finalmente agregamos al archivo de configuración de la consola (`bash` en nuest
 
 ```console
 lulu:~ lstabile$ export PATH="/Library/Java/JavaVirtualMachines/jdk-18.0.1.1.jdk/Contents/Home/bin:$PATH"
-lulu:~ lstabile$ bash ~./bash_profile
+lulu:~ lstabile$ source ~./bash_profile
 lulu:~ lstabile$ java -version
 java version "18.0.1.1" 2022-04-22
 Java(TM) SE Runtime Environment (build 18.0.1.1+2-6)
