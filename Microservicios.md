@@ -100,4 +100,9 @@ A continuación vamos a agregar tres packages más. Uno para poner la entidad de
 * `uy.lstabile.paymentchain.customerapi.repository` 
 * `uy.lstabile.paymentchain.customerapi.controller` 
 
+Dentro del directorio entities creamos una clase que llamamos `Customer`, que es la que representa al cliente con el siguiente contenido:
+
+```java
+package uy.lstabile.paymentchain.customerapi.entities
+```
 
