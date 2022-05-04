@@ -28,3 +28,68 @@ Cada una de las opciones las iremos viendo más adelante. Elegimos luego **Gener
 
 Si analizamos el contenido del proyecto vemos que en el directorio `src/main/java` se encuentra la aplicación, los recursos se encuentran en `src/main/resources` y las pruebas se ubican en el directorio `src/test/java`. En este punto dtodavía no tenemos ningún recurso para las pruebas pero en caso de tenerlos irían en `src/test/resources`.
 
+Ejecutamos la aplicación con el comando `mvn spring-boot:run` como vemos a continuación.
+
+```console
+lulu:customer-api lstabile$ mvn spring-boot:run
+[INFO] Scanning for projects...
+[INFO]                                                                         
+[INFO] ------------------------------------------------------------------------
+[INFO] Building customer-api 0.0.1-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO] 
+[INFO] >>> spring-boot-maven-plugin:2.6.7:run (default-cli) > test-compile @ customer-api >>>
+[INFO] 
+[INFO] --- maven-resources-plugin:3.2.0:resources (default-resources) @ customer-api ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 1 resource
+[INFO] Copying 0 resource
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ customer-api ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- maven-resources-plugin:3.2.0:testResources (default-testResources) @ customer-api ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /Users/lstabile/Projects/spring-boot/customer-api/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:testCompile (default-testCompile) @ customer-api ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< spring-boot-maven-plugin:2.6.7:run (default-cli) < test-compile @ customer-api <<<
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:2.6.7:run (default-cli) @ customer-api ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.6.7)
+
+2022-05-04 15:07:59.802  INFO 76746 --- [           main] u.l.p.c.CustomerApiApplication           : Starting CustomerApiApplication using Java 18.0.1.1 on lulu with PID 76746 (/Users/lstabile/Projects/spring-boot/customer-api/target/classes started by lstabile in /Users/lstabile/Projects/spring-boot/customer-api)
+2022-05-04 15:07:59.813  INFO 76746 --- [           main] u.l.p.c.CustomerApiApplication           : No active profile set, falling back to 1 default profile: "default"
+2022-05-04 15:08:02.276  INFO 76746 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2022-05-04 15:08:02.313  INFO 76746 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 0 JPA repository interfaces.
+2022-05-04 15:08:03.599  INFO 76746 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2022-05-04 15:08:03.630  INFO 76746 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2022-05-04 15:08:03.631  INFO 76746 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.62]
+2022-05-04 15:08:03.781  INFO 76746 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2022-05-04 15:08:03.781  INFO 76746 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3823 ms
+2022-05-04 15:08:04.263  INFO 76746 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2022-05-04 15:08:04.558  INFO 76746 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2022-05-04 15:08:04.722  INFO 76746 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2022-05-04 15:08:04.916  INFO 76746 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.8.Final
+2022-05-04 15:08:05.487  INFO 76746 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2022-05-04 15:08:05.789  INFO 76746 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2022-05-04 15:08:06.335  INFO 76746 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2022-05-04 15:08:06.378  INFO 76746 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2022-05-04 15:08:06.453  WARN 76746 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2022-05-04 15:08:07.217  INFO 76746 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2022-05-04 15:08:07.230  INFO 76746 --- [           main] u.l.p.c.CustomerApiApplication           : Started CustomerApiApplication in 8.532 seconds (JVM running for 9.48)
+```
+
+
