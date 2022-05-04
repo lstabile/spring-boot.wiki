@@ -93,7 +93,21 @@ lulu:customer-api lstabile$ mvn spring-boot:run
 2022-05-04 15:08:07.230  INFO 76746 --- [           main] u.l.p.c.CustomerApiApplication           : Started CustomerApiApplication in 8.532 seconds (JVM running for 9.48)
 ```
 
-Si exploramos el proyecto, dentro del directorio `src/main/java` tenemos la raíz de los packages _Java_. Yendo al package `uy.lstabile.paymentchain.customerapi` tenemos la clase `CustomerApiApplication` con un `main()` que es por donde inicia la aplicación. 
+Si exploramos el proyecto, dentro del directorio `src/main/java` tenemos la raíz de los packages _Java_. Yendo al package `uy.lstabile.paymentchain.customerapi` tenemos la clase `CustomerApiApplication` con un `main()` que básicamente tiene dos propósitos: configuración e iniciar la aplicación. Es la clase central de configuración de Spring. Aunque Spring Boot auto-configuration elimina la necesidad de tener mucha configuración, necesitamos al menos una pequeña porción de configuración justamente para habilitar la auto-configuración. En la clase a continuación observamos que hay una única línea de configuración en el código.
+
+```java
+package uy.lstabile.paymentchain.customerapi;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class CustomerApiApplication {
+	public static void main(String[] args) {
+		SpringApplication.run(CustomerApiApplication.class, args);
+	}
+}
+```
 
 A continuación vamos a agregar tres packages más. Uno para poner la entidad del modelo que llamamos `entities`, otro que va a ser la parte de acceso a datos que llamamos `repository`; y otro que es el controlador (que llamamos `controller`) que es quién va a tener la definición de la API. Nos quedan entonces agregados los siguientes packages:
 
