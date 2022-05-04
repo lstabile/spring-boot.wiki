@@ -141,3 +141,4 @@ public class Customer {
 }
 ```
 
+A continuación vamos a crear la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository`. 
