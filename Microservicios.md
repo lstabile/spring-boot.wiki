@@ -123,7 +123,25 @@ En general nunca vamos a tener necesidad de modificar el archivo `CustomerApiApp
 
 ## Probando la aplicación
 
-Testing spring boot application
+El inicializador de Spring Boot también nos da un esqueleto de clase test para ayudarnos a comenzar con la escritura de las pruebas de la aplicación en la clase `CustomerApiApplicationTest`. 
+
+```java
+package uy.lstabile.paymentchain.customerapi;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class CustomerApiApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+```
+
+`@SpringBootTest` carga el contexto vía Spring Boot y `contextLoads()` prueba que el contexto carga correctamente. Si bien `contextLoads()` es un método vacío, es suficiente para verificar que el contexto de la aplicación carga sin ningún problema. Si la configuración definida en `CustomerApiApplication` está bien, la prueba pasará. En caso de que haya algún problema, la prueba fallará. Podemos ejecutar las pruebas corriendo desde la consola `mvn test`. 
 
 ## Construcción de la API
 
