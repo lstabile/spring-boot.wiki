@@ -161,6 +161,9 @@ A continuación vamos a agregar tres packages a nuestro proyecto. Uno para poner
 * `uy.lstabile.paymentchain.customerapi.repository` 
 * `uy.lstabile.paymentchain.customerapi.controller` 
 
+
+### Definiendo el dominio
+
 Dentro del directorio entities creamos una clase que llamamos `Customer`, que es la que representa al cliente con el siguiente contenido:
 
 ```java
@@ -200,5 +203,9 @@ public class Customer {
 
 }
 ```
+
+Como podemos ver la clase `Customer` es una clase simple con un puñado de propiedades describiendo al cliente y los métodos necesarios para acceder a ellos. Esta anotado con `@Entity` designándola como una entidad de JPA. La propiedad de identificador es anotada con `@Id` y `@GeneratedValue` para indicar que este campo es la identidad de la entidad y que su valor será provisto de forma automática.
+
+### Definiendo la interfaz repository
 
 A continuación vamos a crear la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository`. 
