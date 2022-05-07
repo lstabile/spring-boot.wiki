@@ -143,6 +143,14 @@ class CustomerApiApplicationTests {
 
 `@SpringBootTest` carga el contexto vía Spring Boot y `contextLoads()` prueba que el contexto carga correctamente. Si bien `contextLoads()` es un método vacío, es suficiente para verificar que el contexto de la aplicación carga sin ningún problema. Si la configuración definida en `CustomerApiApplication` está bien, la prueba pasará. En caso de que haya algún problema, la prueba fallará. Podemos ejecutar las pruebas corriendo desde la consola `mvn test`. 
 
+## Configurando propiedades de la aplicación
+
+El archivo `application.properties` dado por el inicilizador está inicialmente vacío. En realidad este archivo es completamente opcional de modo que podríamos borrarlo sin afecta a la aplicación. Más adelante veremos como agregar entradas al archivo. Por ahora por ejemplo podríamos cambiar el puerto a 8000 en lugar de 8080 en el que estará escuchando el Tomcat embebido
+
+```properties
+server.port=8000
+```
+
 ## Construcción de la API
 
 A continuación vamos a agregar tres packages a nuestro proyecto. Uno para poner la entidad del modelo que llamamos `entities`, otro que va a ser la parte de acceso a datos que llamamos `repository`; y otro que es el controlador (que llamamos `controller`) que es quién va a tener la definición de la API. Nos quedan entonces agregados los siguientes packages:
