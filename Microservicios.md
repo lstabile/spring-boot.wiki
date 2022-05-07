@@ -151,6 +151,8 @@ El archivo `application.properties` dado por el inicilizador está inicialmente 
 server.port=8000
 ```
 
+Esto demuestra que el archivo es útil para configurar propiedades de la aplicación de forma automática. Pero también lo podemos usar para configurar propiedades de la aplicación. 
+
 ## Construcción de la API
 
 A continuación vamos a agregar tres packages a nuestro proyecto. Uno para poner la entidad del modelo que llamamos `entities`, otro que va a ser la parte de acceso a datos que llamamos `repository`; y otro que es el controlador (que llamamos `controller`) que es quién va a tener la definición de la API. Nos quedan entonces agregados los siguientes packages:
