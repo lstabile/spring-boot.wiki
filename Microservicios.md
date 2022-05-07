@@ -119,6 +119,10 @@ En versiones más viejas de Spring Boot era necesario agregar las 3 anotaciones.
 
 Como mencionamos, `CustomerApiApplication` es también una clase de arranque (bootstrap). hay muchas formas de correr la aplicación de Spring Boot, incluyendo la forma tradicional por medio de deployar un archivo WAR. Pero por ahora el `main()` nos permitirá correr la aplicación como un archivo JAR ejecutable desde la línea de comandos. Básicamente lo que hace es pasarle una referencia a la clase `CustomerApiApplication` a `SpringApplication.run()` junto con los argumentos de la línea de comandos para iniciar la aplicación.
 
+En general nunca vamos a tener necesidad de modificar el archivo `CustomerApiApplication.java` Si la aplicación requiere configuración adicional a a la realizada por Spring Boot autoconfiguration, generalmente s mejor utilizar una clase de configuración separada con la anotación `@Configuration` la cual será levantada y utilizada por el escaneo de componentes. Aunque en caso excepcionales se podría agregar una pequeña configuración a la clase `CustomerApiApplication`.
+
+## Testing spring boot applications
+
 ## Construcción de la API
 
 A continuación vamos a agregar tres packages a nuestro proyecto. Uno para poner la entidad del modelo que llamamos `entities`, otro que va a ser la parte de acceso a datos que llamamos `repository`; y otro que es el controlador (que llamamos `controller`) que es quién va a tener la definición de la API. Nos quedan entonces agregados los siguientes packages:
