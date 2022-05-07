@@ -151,7 +151,7 @@ El archivo `application.properties` dado por el inicilizador está inicialmente 
 server.port=8000
 ```
 
-Esto demuestra que el archivo es útil para configurar propiedades de la aplicación de forma automática. Pero también lo podemos usar para configurar propiedades de la aplicación. 
+Esto demuestra que el archivo es útil para configurar propiedades finas de Spring de forma automática. Pero también lo podemos usar para configurar propiedades usadas por el código de la aplicación. Es importante notar que en ningún lado explícitamente solicitamos a Spring Boot que cargue el archivo `application.properties` por nosotros. De hecho, si existe, el mismo será cargado y sus propiedades estarán disponibles para configurar tanto Spring como el código de la aplicación.
 
 ## Construcción de la API
 
