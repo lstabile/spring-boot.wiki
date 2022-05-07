@@ -121,7 +121,9 @@ Como mencionamos, `CustomerApiApplication` es también una clase de arranque (bo
 
 En general nunca vamos a tener necesidad de modificar el archivo `CustomerApiApplication.java` Si la aplicación requiere configuración adicional a a la realizada por Spring Boot autoconfiguration, generalmente s mejor utilizar una clase de configuración separada con la anotación `@Configuration` la cual será levantada y utilizada por el escaneo de componentes. Aunque en caso excepcionales se podría agregar una pequeña configuración a la clase `CustomerApiApplication`.
 
-## Testing spring boot applications
+## Probando la aplicación
+
+Testing spring boot application
 
 ## Construcción de la API
 
