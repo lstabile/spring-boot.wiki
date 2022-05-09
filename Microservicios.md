@@ -224,7 +224,7 @@ Como podemos ver la clase `Customer` es una clase simple con un puñado de propi
 
 A continuación vamos a definir el repositorio a través del cual los objetos `Customer` serán persistidos en la base de datos. Las dependencias que debimos haber elegido en el inicilizador son `Spring Data JPA` y `H2 Database`. En la clase etiquetada con `@Entity` debemos definir un constructor por defecto que es necesario para JPA. Dado que no lo vamos a usar directamente le designamos la visibilidad `protected`. El otro constructor es el que usaremos para crear instancias de la clase `Customer` para almacenarlas en la base de datos.
 
-Creamos entonces la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository` que extiende de `JpaRepository` tal como vemos a continuación:
+Creamos entonces la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository` que extiende de `JpaRepository`. El tipo de las entidades y el identificador, que es con el que va a trabajar (`Customer` and `Long`) son indicados en los parámetros genéricos de `JpaRepository`. Extendiendo de `JpaRepository`, `CustomerRepository` hereda muchos métodos para trabajar con la persistencia de `Customer`, incluyendo métodos para guardar, borrar y buscar. 
 
 ```java
 package uy.lstabile.paymentchain.customerapi.repository;
@@ -236,3 +236,4 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
 }
 ```
 
+Spring Data JPA nos permite definir métodos de consultas declarando la firma del método. Por ejemplo `findByName()`. En una aplicación Java típica esperas escribir la clase que implementa la interfaz `CustomerRepository`. Sin embargo esto es lo que hace a Spring Data JPA tan poderoso. No necesitamos escribir la implementación de una interfaz repository. Spring crea una implementación cuando corremos la aplicación. 
