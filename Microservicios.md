@@ -201,6 +201,13 @@ public class Customer {
         this.name = name;
     }
 
+    @Override
+    public String toString() {
+        return String.format(
+            "Customer[id=%d, name='%s', phone='%s']",
+            id, name, phone);
+    }
+
 }
 ```
 
@@ -208,4 +215,7 @@ Como podemos ver la clase `Customer` es una clase simple con un puñado de propi
 
 ### Definiendo la interfaz repository
 
-A continuación vamos a crear la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository`. 
+A continuación vamos a definir el repositorio a través del cual los objetos `Customer` serán persistidos en la base de datos. Las dependencias que debimos haber elegido en el inicilizador son `JDBC API` y `H2 Database`. Spring proveé una clase template llamado `JdbcTemplate` que facilita trabajar con bases de datos relacionales y JDBC. La mayor parte del código JDBC esta enfocado en la adquisición de recursos, gestión de conexiones, manejo de excepciones y el manejo de errores que no tiene nada que ver con el código que queremos desarrollar. `JdbcTemplate` se preocupa de todo eso por nosotros. Todo lo que tenemos que hacer es concentrarnos en la tarea que tenemos entre manos. 
+
+Creamos entonces la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository`. 
+
