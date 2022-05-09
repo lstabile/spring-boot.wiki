@@ -241,5 +241,7 @@ Spring Data JPA nos permite definir métodos de consultas declarando la firma de
 
 ### Definiendo el controlador
 
-Ahora que tenemos el dominio de la aplicación definida y un repositorio para persistir objetos del dominio a la base de datos, solo resta escribir el controlador que atenderá las peticiones HTTP de la aplicación. 
+Ahora que tenemos el dominio de la aplicación definida y un repositorio para persistir objetos del dominio a la base de datos, solo resta escribir el controlador que atenderá las peticiones HTTP de la aplicación. Dentro del package `uy.lstabile.paymentchain.customerapi.controller` creamos una clase que llamamos CustomerController la cual anotamos con `@Controller` de modo que sea levantada por el escaneo de componentes y automáticamente registrada como un bean en el contexto de la aplicación. También la anotamos con `@RequestMapping` para mapear todos sus métodos a la URL base de `/`.
+
+
 
