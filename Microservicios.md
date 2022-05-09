@@ -229,12 +229,10 @@ Creamos entonces la entidad `CustomerRepository` dentro del package `uy.lstabile
 ```java
 package uy.lstabile.paymentchain.customerapi.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-
+import org.springframework.data.jpa.repository.JpaRepository
 import uy.lstabile.paymentchain.customerapi.entities.Customer;
 
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
-    
 }
 ```
 
