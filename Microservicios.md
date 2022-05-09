@@ -233,9 +233,13 @@ import org.springframework.data.jpa.repository.JpaRepository
 import uy.lstabile.paymentchain.customerapi.entities.Customer;
 
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
+    List<Customer> findByName(String name);
 }
 ```
 
 Spring Data JPA nos permite definir métodos de consultas declarando la firma del método. Por ejemplo `findByName()`. En una aplicación Java típica esperamos escribir la clase que implementa la interfaz `CustomerRepository`. Sin embargo esto es lo que hace a Spring Data JPA tan poderoso. No necesitamos escribir la implementación de una interfaz repository. Spring crea una implementación cuando corremos la aplicación. 
 
+### Definiendo el controlador
+
+Ahora que tenemos el dominio de la aplicación definida y un repositorio para persistir objetos del dominio a la base de datos, solo resta escribir el controlador que atenderá las peticiones HTTP de la aplicación. 
 
