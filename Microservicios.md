@@ -185,6 +185,13 @@ public class Customer {
     private String name;
     private String phone;
 
+    protected Customer() {}
+
+    public Customer(String name, String phone) {
+        this.name = name;
+        this.phone = phone;
+    }
+
     public String getName() {
         return name;
     }
@@ -215,7 +222,19 @@ Como podemos ver la clase `Customer` es una clase simple con un puñado de propi
 
 ### Definiendo la interfaz repository
 
-A continuación vamos a definir el repositorio a través del cual los objetos `Customer` serán persistidos en la base de datos. Las dependencias que debimos haber elegido en el inicilizador son `JDBC API` y `H2 Database`. Spring proveé una clase template llamado `JdbcTemplate` que facilita trabajar con bases de datos relacionales y JDBC. La mayor parte del código JDBC esta enfocado en la adquisición de recursos, gestión de conexiones, manejo de excepciones y el manejo de errores que no tiene nada que ver con el código que queremos desarrollar. `JdbcTemplate` se preocupa de todo eso por nosotros. Todo lo que tenemos que hacer es concentrarnos en la tarea que tenemos entre manos. 
+A continuación vamos a definir el repositorio a través del cual los objetos `Customer` serán persistidos en la base de datos. Las dependencias que debimos haber elegido en el inicilizador son `Spring Data JPA` y `H2 Database`. En la clase etiquetada con `@Entity` debemos definir un constructor por defecto que es necesario para JPA. Dado que no lo vamos a usar directamente le designamos la visibilidad `protected`. El otro constructor es el que usaremos para crear instancias de la clase `Customer` para almacenarlas en la base de datos.
 
-Creamos entonces la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository`. 
+Creamos entonces la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository` que extiende de `JpaRepository` tal como vemos a continuación:
+
+```java
+package uy.lstabile.paymentchain.customerapi.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import uy.lstabile.paymentchain.customerapi.entities.Customer;
+
+public interface CustomerRepository extends JpaRepository<Customer, Long> {
+    
+}
+```
 
