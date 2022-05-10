@@ -286,7 +286,11 @@ public class CustomerController {
 }
 ```
 
-### Documentando la API
+### Documentando la API con Spring REST Docs
+
+[Spring REST Docs](https://spring.io/projects/spring-restdocs#overview) nos ayuda a documentar servicios RESTful. 
+
+https://www.youtube.com/watch?v=iWj-t69EdN4
 
 ### Ejecutando la aplicación
 
