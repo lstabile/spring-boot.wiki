@@ -286,6 +286,8 @@ public class CustomerController {
 }
 ```
 
+### Documentando la API
+
 ### Ejecutando la aplicación
 
 Luego ejecutamos la aplicación con `mvn spring-boot:run`. 
