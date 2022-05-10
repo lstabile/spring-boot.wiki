@@ -241,7 +241,58 @@ Spring Data JPA nos permite definir métodos de consultas declarando la firma de
 
 ### Definiendo el controlador
 
-Ahora que tenemos el dominio de la aplicación definida y un repositorio para persistir objetos del dominio a la base de datos, solo resta escribir el controlador que atenderá las peticiones HTTP de la aplicación. Dentro del package `uy.lstabile.paymentchain.customerapi.controller` creamos una clase que llamamos CustomerController la cual anotamos con `@Controller` de modo que sea levantada por el escaneo de componentes y automáticamente registrada como un bean en el contexto de la aplicación. También la anotamos con `@RequestMapping` para mapear todos sus métodos a la URL base de `/`.
+Ahora que tenemos el dominio de la aplicación definida y un repositorio para persistir objetos del dominio a la base de datos, solo resta escribir el controlador que atenderá las peticiones HTTP de la aplicación. Dentro del package `uy.lstabile.paymentchain.customerapi.controller` creamos una clase que llamamos CustomerController la cual anotamos con `@Controller` de modo que sea levantada por el escaneo de componentes y automáticamente registrada como un bean en el contexto de la aplicación. También la anotamos con `@RequestMapping` para mapear todos sus métodos a la URL base de `/customer`.
+
+El controlador tiene dos métodos:
+* `list` maneja las solicitudes GET HTTP enviadas a _/customer_ trayendo la lista de clientes del repository que fue inyectado con `@Autowired`
+* `save` maneja las solicitudes GET HTTP enviadas a _/customer_ vinculando los datos del body de la solicitud con el objeto Customer a guardar.
+
+
+```java
+package uy.lstabile.paymentchain.customerapi.repository;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import uy.lstabile.paymentchain.customerapi.entities.Customer;
+
+@RestController
+@RequestMapping("/customer")
+public class CustomerController {
+    
+    @Autowired
+    private CustomerRepository customerRepository;
+
+    @GetMapping()
+    public List<Customer> list() {
+        return customerRepository.findAll();
+    }
+
+    @PostMapping
+    public ResponseEntity<Customer> save(@RequestBody Customer input) {
+        Customer customer = customerRepository.save(input);
+
+        return ResponseEntity.ok(customer);
+    }
+
+}
+```
+
+### Ejecutando la aplicación
+
+Luego ejecutamos la aplicación con `mvn spring-boot:run`. 
+
+ 
+
+
+
 
 
 
