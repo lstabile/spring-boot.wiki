@@ -241,12 +241,13 @@ Spring Data JPA nos permite definir métodos de consultas declarando la firma de
 
 ### Definiendo el controlador
 
-Ahora que tenemos el dominio de la aplicación definida y un repositorio para persistir objetos del dominio a la base de datos, solo resta escribir el controlador que atenderá las peticiones HTTP de la aplicación. Dentro del package `uy.lstabile.paymentchain.customerapi.controller` creamos una clase que llamamos CustomerController la cual anotamos con `@Controller` de modo que sea levantada por el escaneo de componentes y automáticamente registrada como un bean en el contexto de la aplicación. También la anotamos con `@RequestMapping` para mapear todos sus métodos a la URL base de `/customer`.
+Ahora que tenemos el dominio de la aplicación definida y un repositorio para persistir objetos del dominio a la base de datos, solo resta escribir el controlador que atenderá las peticiones HTTP de la aplicación. Dentro del package `uy.lstabile.paymentchain.customerapi.controller` creamos una clase que llamamos CustomerController la cual anotamos con `@RestController` de modo que sea levantada por el escaneo de componentes y automáticamente registrada como un bean en el contexto de la aplicación. También la anotamos con `@RequestMapping` para mapear todos sus métodos a la URL base de `/customer`.
 
 El controlador tiene dos métodos:
 * `list` maneja las solicitudes GET HTTP enviadas a _/customer_ trayendo la lista de clientes del repository que fue inyectado con `@Autowired`
 * `save` maneja las solicitudes GET HTTP enviadas a _/customer_ vinculando los datos del body de la solicitud con el objeto Customer a guardar.
 
+`@GetMapping` y `@PostMapping` son atajos de las anotaciones `@RequestMapping(method = RequestMethod.GET)` y `@RequestMapping(method = RequestMethod.GET)`. 
 
 ```java
 package uy.lstabile.paymentchain.customerapi.repository;
