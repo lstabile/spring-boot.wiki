@@ -286,11 +286,47 @@ public class CustomerController {
 }
 ```
 
-### Documentando la API con Spring REST Docs
+### Documentando la API con Swagger 3 (Open API Specification)
 
-[Spring REST Docs](https://spring.io/projects/spring-restdocs#overview) nos ayuda a documentar servicios RESTful. 
+OpenAPI Specification (antes Swagger Specification) es un formato de descripción para APIs REST. Un archivo OpenAPI nos permite describir toda nuestra API. Swagger es un conjunto de herramientas de código abierto construidas 
 
-https://www.youtube.com/watch?v=iWj-t69EdN4
+
+is an API description format for REST APIs. An OpenAPI file allows you to describe your entire API. Swagger es un conjunto de herramientas de open source creadas en torno a la especificación OpenAPI que puede ayudarlo a diseñar, crear, documentar y consumir APIs REST.
+
+En los últimos años, Swagger se ha convertido en el estándar para definir o documentar APIs. Anteriormente conocido como Swagger Specification. Esto ha mejorado las especificaciones con respecto a los anteriores. La biblioteca `springdoc-openapi` implementa la especificación OpenAPI 3.0.0 y es la que usaremos a continuación. En el archivo pom agregamos la dependencia:
+
+```xml
+<!-- Swagger UI -->
+<dependency>
+	<groupId>org.springdoc</groupId>
+	<artifactId>springdoc-openapi-ui</artifactId>
+	<version>1.2.32</version>
+</dependency>
+```
+
+Si ejecutamos el proyecto y vamos a la url [localhost:8080/swagger-ui.html](localhost:8080/swagger-ui.html) veremos la interfaz swagger de la api. También si vamos a la url  [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs) la descripción de la OpenAPI estará disponible en formato json. 
+
+Si quisiéramos cambiar el título y otras propiedades para swagger. Podemos hacerlo usando la siguiente anotación en la clase del `main()` de Spring. 
+
+```java
+package uy.lstabile.paymentchain.customerapi;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.info.Info;
+
+@SpringBootApplication
+@OpenAPIDefinition(info = @Info(title = "Customers API", version = "2.0", description = "Customers Information"))
+public class CustomerApiApplication {
+	public static void main(String[] args) {
+		SpringApplication.run(CustomerApiApplication.class, args);
+	}
+}
+```
+
+Otra alternativa puede ser [Spring REST Docs](https://spring.io/projects/spring-restdocs#overview) que actualmente se encuentra en etapa de pruebas. 
 
 ### Ejecutando la aplicación
 
