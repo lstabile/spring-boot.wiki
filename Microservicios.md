@@ -298,15 +298,15 @@ En los últimos años, Swagger se ha convertido en el estándar para definir o d
 ```xml
 <!-- Swagger UI -->
 <dependency>
-	<groupId>org.springdoc</groupId>
-	<artifactId>springdoc-openapi-ui</artifactId>
-	<version>1.2.32</version>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-ui</artifactId>
+    <version>1.6.8</version>
 </dependency>
 ```
 
 Si ejecutamos el proyecto y vamos a la url [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) veremos la interfaz swagger de la api. También si vamos a la url  [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs) la descripción de la OpenAPI estará disponible en formato json. 
 
-Si quisiéramos cambiar el título y otras propiedades para swagger. Podemos hacerlo usando la siguiente anotación en la clase del `main()` de Spring. 
+Si quisiéramos cambiar el título y otras propiedades para swagger. Podemos hacerlo usando anotación `OpenAPIDefinition` en la clase del `main()` de Spring como vemos a continuación.
 
 ```java
 package uy.lstabile.paymentchain.customerapi;
