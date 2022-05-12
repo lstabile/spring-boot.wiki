@@ -304,7 +304,7 @@ En los últimos años, Swagger se ha convertido en el estándar para definir o d
 </dependency>
 ```
 
-Si ejecutamos el proyecto y vamos a la url [localhost:8080/swagger-ui.html](localhost:8080/swagger-ui.html) veremos la interfaz swagger de la api. También si vamos a la url  [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs) la descripción de la OpenAPI estará disponible en formato json. 
+Si ejecutamos el proyecto y vamos a la url [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) veremos la interfaz swagger de la api. También si vamos a la url  [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs) la descripción de la OpenAPI estará disponible en formato json. 
 
 Si quisiéramos cambiar el título y otras propiedades para swagger. Podemos hacerlo usando la siguiente anotación en la clase del `main()` de Spring. 
 
