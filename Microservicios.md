@@ -370,10 +370,10 @@ class CustomerApiApplicationTests {
     @Autowired
     private CustomerController customerController;
 
-	@Test
+    @Test
     void contextLoads() {
         Assertions.assertThat(customerController).isNotNull();
-	}
+    }
 
 }
 ```
