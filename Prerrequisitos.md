@@ -9,7 +9,7 @@ El archivo `.tar.gz` lo descomprimimos en el directorio `/Library/Java/JavaVirtu
 ```console
 lulu:~ lstabile$ sudo tar xvzf ~/Downloads/jdk-18_macos-x64_bin.tar -C /Library/Java/JavaVirtualMachines
 ...
-lulu:~ lstabile$ sudo clown -R lstabile:wheel /Library/Java/JavaVirtualMachines
+lulu:~ lstabile$ sudo chown -R lstabile:wheel /Library/Java/JavaVirtualMachines
 lulu:~ lstabile$ ls -lsa /Library/Java/JavaVirtualMachines
 total 0
 0 drwxr-xr-x  6 lstabile  wheel  204 May  4 08:21 .
