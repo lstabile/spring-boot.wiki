@@ -380,7 +380,9 @@ class CustomerApiApplicationTests {
 
 Spring interpreta la anotación `@Autowired` y el controlador es inyectado antes de que los métodos `@Test` ejecuten. Estamos usando `AssertJ` (que proveé `assertThat()` y otros métodos) para expresar los Asserts de las pruebas. 
 
-``
-A nice feature of the Spring Test support is that the application context is cached between tests. That way, if you have multiple methods in a test case or multiple test cases with the same configuration, they incur the cost of starting the application only once. You can control the cache by using the @DirtiesContext annotation.
-``
+Una característica muy interesante de Spring Test es que soporta que el contexto de la aplicación sea cacheada entre test. En ese sentido si tenemos múltiples métodos en el mismo caso de prueba o múltiples casos de prueba que usan la misma configuración, se incurre solo el costo de iniciar la aplicación una única vez. Se puede controlar el uso de la aplicación usando la anotación `@DirtiesContext`. 
+
+Es importante tener chequeos de sanidad pero deberíamos también escribir pruebas que aseguren (confirmen) el comportamiento de la aplicación. Para hacer esto podríamos levantar la aplicación y que comience a escuchar por conexiones y entonces enviarle solicitudes HTTP y verificar la respuestas como vemos en el ejemplo de abajo. 
+
+https://spring.io/guides/gs/testing-web/
 
