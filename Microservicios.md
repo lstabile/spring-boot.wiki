@@ -330,12 +330,52 @@ Otra alternativa puede ser [Spring REST Docs](https://spring.io/projects/spring-
 
 ### Ejecutando la aplicación
 
-Luego ejecutamos la aplicación con `mvn spring-boot:run`. 
+Para correr la aplicación ejecutamos el siguiente comando `mvn spring-boot:run`. Podemos acceder a la aplicación yendo a [http://localhost:8080](http://localhost:8080). 
 
+### Probando la aplicación
  
+La primera cosa que podemos hacer es escribir una prueba simple de sanidad que fallará si el contexto de la aplicación no puede levantar. El código de la clase `CustomerApiApplicationTests`, la cual está en el directorio `src\main\test` y package `uy.lstabile.paymentchain.customerapi`, que creó Spring Boot por nosotros hace precisamente eso.
 
+```java
+package uy.lstabile.paymentchain.customerapi;
 
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
 
+@SpringBootTest
+class CustomerApiApplicationTests {
 
+	@Test
+	void contextLoads() {
+	}
+
+}
+```
+
+La anotación `@SpringBootTest` le indica a Spring Boot que busque por una clase de configuración (una con la anotación `@SpringBootApplication` por ejemplo) y que inicie el contexto de la aplicación Spring. Podemos correr esta prueba desde la consola ejecutando `mvn test`. Para estar seguros de que el contexto crea nuestro controlador podríamos inyectarlo y ejecutar el siguiente `Assert`.
+
+```java
+package uy.lstabile.paymentchain.customerapi;
+
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import uy.lstabile.paymentchain.customerapi.controller.CustomerController;
+
+@SpringBootTest
+class CustomerApiApplicationTests {
+
+    @Autowired
+    private CustomerController customerController;
+
+	@Test
+    void contextLoads() {
+        Assertions.assertThat(customerController).isNotNull();
+	}
+
+}
+```
 
 
