@@ -414,4 +414,38 @@ class CustomerApiApplicationTests {
 Notar el uso de `webEnvironment=RANDOM_PORT` para iniciar el servidor en un puerto aleatorio (útil para evitar conflictos en entornos de testing) y la inyección del puerto a través de `@LocalServerPort`. Notar también que Spring Boot también proveé automáticamente la clase `TestRestTemplate`. Todo lo que tenemos que hacer es inyectarlo por medio de `@Autowired`. 
 
 
+Otro enfoque útil es sin iniciar el servidor, probar solo la capa debajo del mismo, donde Spring maneja las solicitudes HTTP entrantes y se la pasa a nuestro controlador. De esta forma, se invocará el código código exactamente de la misma manera que se hace si estuviera procesando una solicitud HTTP real, pero sin el costo de iniciar el servidor. Para hacer eso usamos `MockMvc` de Spring, el cual solicitamos que sea inyectado por medio de la anotación `@AutoConfigureMockMvc`. En el ejemplo de abajo mostramos como usarlo.
+
+```java
+package uy.lstabile.paymentchain.customerapi;
+
+import org.hamcrest.Matchers;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
+
+@SpringBootTest()
+@AutoConfigureMockMvc
+class CustomerApiApplicationTests {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void contextLoads() throws Exception {
+        mockMvc.perform(
+                MockMvcRequestBuilders.get("/customer/"))
+                .andDo(MockMvcResultHandlers.print())
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.content()
+                        .string(Matchers.containsString("[]")));
+    }
+}
+```
+
 
