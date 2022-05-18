@@ -384,5 +384,34 @@ Una característica muy interesante de Spring Test es que soporta que el context
 
 Es importante tener chequeos de sanidad pero deberíamos también escribir pruebas que aseguren (confirmen) el comportamiento de la aplicación. Para hacer esto podríamos levantar la aplicación, que comience a escuchar por conexiones y entonces enviarle solicitudes HTTP y verificar la respuestas como vemos en el ejemplo de abajo. 
 
-https://spring.io/guides/gs/testing-web/
+```java
+package uy.lstabile.paymentchain.customerapi;
+
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.web.server.LocalServerPort;
+
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+class CustomerApiApplicationTests {
+
+    @LocalServerPort
+    private int port;
+
+    @Autowired
+    private TestRestTemplate restTemplate;
+
+	@Test
+    void contextLoads() {
+        Assertions.assertThat(restTemplate.getForObject("http://localhost:" + port + "/customer/",
+                String.class)).contains("[]");
+    }
+}
+```
+Notar el uso de `webEnvironment=RANDOM_PORT` para iniciar el servidor en un puerto aleatorio (útil para evitar conflictos en entornos de testing) y la inyección del puerto a través de `@LocalServerPort`. Notar también que Spring Boot también proveé automáticamente la clase `TestRestTemplate`. Todo lo que tenemos que hacer es inyectarlo por medio de `@Autowired`. 
+
+
 
