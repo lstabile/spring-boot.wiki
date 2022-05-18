@@ -448,4 +448,6 @@ class CustomerApiApplicationTests {
 }
 ```
 
+En esta prueba, el contexto completo de la aplicación Spring es iniciado pero sin el servidor. Podemos incluso reducir las pruebas a únicamente la capa web usando `@WebMvcTest`, en lugar de `@AutoConfigureMockMvc`. El chequeo del test sería exactamente igual que al de arriba solo que en este test solo instanciará la capa web antes de todo el contexto. En una aplicación con múltiples controladores podemos incluso solicitar instancias solo un controlador por medio de por ejemplo `@WebMvcTest(CustomerController.class)`.
+
 
