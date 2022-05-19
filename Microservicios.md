@@ -510,3 +510,7 @@ Action:
 
 Consider defining a bean of type 'uy.lstabile.paymentchain.customerapi.repository.CustomerRepository' in your configuration.
 ```
+
+https://howtodoinjava.com/spring-boot2/testing/spring-boot-mockmvc-example/
+https://www.javacodegeeks.com/2015/11/getting-started-with-mockito.html#why_mock
+
