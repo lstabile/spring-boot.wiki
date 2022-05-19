@@ -425,9 +425,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
-import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
-import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 
 @SpringBootTest()
 @AutoConfigureMockMvc
@@ -448,6 +451,45 @@ class CustomerApiApplicationTests {
 }
 ```
 
-En esta prueba, el contexto completo de la aplicación Spring es iniciado pero sin el servidor. Podemos incluso reducir las pruebas a únicamente la capa web usando `@WebMvcTest`, en lugar de `@AutoConfigureMockMvc`. El chequeo del test sería exactamente igual que al de arriba solo que en este test solo instanciará la capa web antes de todo el contexto. En una aplicación con múltiples controladores podemos incluso solicitar instancias solo un controlador por medio de por ejemplo `@WebMvcTest(CustomerController.class)`.
+En esta prueba, el contexto completo de la aplicación Spring es iniciado pero sin el servidor. Podemos incluso reducir las pruebas a únicamente la capa web usando `@WebMvcTest`, en lugar de `@AutoConfigureMockMvc` y `@SpringBootTest`. El chequeo del test sería exactamente igual que al de arriba solo que en este test solo instanciará la capa web antes de todo el contexto. En una aplicación con múltiples controladores podemos incluso solicitar solo que se inyecten instancias de un controlador por medio de por ejemplo `@WebMvcTest(CustomerController.class)` (donde `CustomerController.class` es la clase del controlador). El código a continuación muestra como probar este controlador.
 
+```java
+package uy.lstabile.paymentchain.customerapi;
+
+import org.hamcrest.Matchers;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import uy.lstabile.paymentchain.customerapi.controller.CustomerController;
+import uy.lstabile.paymentchain.customerapi.repository.CustomerRepository;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(CustomerController.class)
+class CustomerApiApplicationTests {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private CustomerRepository customerRepository;
+
+    @Test
+    void contextLoads() throws Exception {
+        mockMvc.perform(get("/customer/"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(content()
+                        .string(Matchers.containsString("[]")));
+    }
+}
+```
+
+Usamos `@MockBean` para crear e inyectar un mock de la clase `CustomerRepository` (si no lo hacemos la aplicación no levantará). De esta forma hemos desarrollado una aplicación y la hemos probado con `JUnit` y `Spring MockMvc`. Hemos además usado Spring Boot para aislar la capa web y cargar un contexto especial de la aplicación.
 
