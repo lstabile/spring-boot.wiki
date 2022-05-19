@@ -491,5 +491,22 @@ class CustomerApiApplicationTests {
 }
 ```
 
-Usamos `@MockBean` para crear e inyectar un mock de la clase `CustomerRepository` (si no lo hacemos la aplicación no levantará). De esta forma hemos desarrollado una aplicación y la hemos probado con `JUnit` y `Spring MockMvc`. Hemos además usado Spring Boot para aislar la capa web y cargar un contexto especial de la aplicación.
+Usamos `@MockBean` para crear e inyectar un mock de la clase `CustomerRepository` (si no lo hacemos la aplicación no levantará y dará el error de abajo). De esta forma hemos desarrollado una aplicación y la hemos probado con `JUnit` y `Spring MockMvc`. Hemos además usado Spring Boot para aislar la capa web y cargar un contexto especial de la aplicación.
 
+```bash
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field customerRepository in uy.lstabile.paymentchain.customerapi.controller.CustomerController required a bean of type 'uy.lstabile.paymentchain.customerapi.repository.CustomerRepository' that could not be found.
+
+The injection point has the following annotations:
+        - @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean of type 'uy.lstabile.paymentchain.customerapi.repository.CustomerRepository' in your configuration.
+```
