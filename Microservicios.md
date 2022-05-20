@@ -522,7 +522,7 @@ Mockito tiene esencialmente dos fases, una o ambas son ejecutadas como parte de 
 
 **Stubbing** es el proceso de especificar el comportamiento de nuestros Mocks. Es como le indicamos a Mockito lo que nosotros queremos que suceda cuando interactuemos con nuestro mocks. Stubbing nos permite crear las condiciones para que se den los escenarios posibles de nuestras pruebas. Nos permite tener control sobre las respuestas de los mocks, incluyendo por ejemplo poder forzarlo a que devuelva un valor específico o lanzar cierta excepción. En resumen, nos permite codificar diferentes comportamiento bajo diferentes condiciones. Stubbing nos permite controlar exactamente lo que los mocks harán. 
 
-**Verificación** es el proceso en el que chequeamos las interacciones con nuestros mocks. Nos permite determinar como nuestros mocks son invocados y asegurar que exactamente los valores que esperamos son pasados a los mocks. Verificación nos permite conocer exactamente que sucedió con los mocks.
+**Verificación** es el proceso en el que chequeamos las interacciones con nuestros mocks. Nos permite determinar como nuestros mocks son invocados, cuántas veces, y asegurarnos que los valores que esperamos sean pasados a los mocks. Verificación nos permite conocer exactamente que sucedió con los mocks.
 
 Unir estas dos fases nos permite construir pruebas unitarias totalmente flexibles y potentes, codificar comportamientos complejos de los mocks y verificar las interacciones con una API muy sencilla. 
 
@@ -538,4 +538,13 @@ when(sensor.getDegreesC()).thenReturn(15.0);
 
 Lo cual le indica a Mockito que cuando el mock del sensor reciba una invocación a la función `getDegreesC()` debería retornar el valor `15.0`.
 
+##### Un pequeño ejemplo de Verificación
+
+Imaginemos que tenemos una clase la cual hace algunos cálculos y es responsable de notificar a un observador cuando finalice su cálculo. Necesitamos asegurarnos que el método `notify()` del observador es llamado una única vez como parte de la ejecución del método de cálculo. Podríamos sestear algún boleado en el observador y chequearlo desde las pruebas unitarias, pero eso implica alterar el código de producción; código que quizás ni siquiera tengamos. ¿Qué tal si el observador es un mock? Podríamos escribir el siguiente código:
+
+```java
+verify(observer).notify();
+```
+
+Lo cual le indica a Mockito que el método `notice()` debe ser invocado una única vez. En otro caso las pruebas unitarias fallarán.
 
