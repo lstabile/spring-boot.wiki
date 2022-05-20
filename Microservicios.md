@@ -332,7 +332,7 @@ Otra alternativa puede ser [Spring REST Docs](https://spring.io/projects/spring-
 
 Para correr la aplicación ejecutamos el siguiente comando `mvn spring-boot:run`. Podemos acceder a la aplicación yendo a [http://localhost:8080](http://localhost:8080). 
 
-### Probando la aplicación
+### Pruebas de Integración 
  
 La primera cosa que podemos hacer es escribir una prueba simple de sanidad que fallará si el contexto de la aplicación no puede levantar. El código de la clase `CustomerApiApplicationTests`, la cual está en el directorio `src\main\test` y package `uy.lstabile.paymentchain.customerapi`, que creó Spring Boot por nosotros hace precisamente eso.
 
@@ -511,7 +511,9 @@ Action:
 Consider defining a bean of type 'uy.lstabile.paymentchain.customerapi.repository.CustomerRepository' in your configuration.
 ```
 
-#### Más detalles sobre Mockito Framework
+Las pruebas realizadas hasta ahora han sido de integración. En caso de realizar pruebas unitarias, una buena opción es usar **Mockito** con el fin de simular las clases de las que la clase objetivo (sometida bajo pruebas unitarias) depende. A continuación tenemos una breve explicación del uso de Mockito y luego un ejemplo de como integrarlo a nuestro proyecto.
+
+### Pruebas Unitarias con Mockito
 
 Mockito es un Framework que hace muy sencilla la creación de Mocks (objetos que simulan ser objetos reales) para las clases e interfaces con las cuales la clase a probar interactúa. Mockito proveé una API muy sencilla para la creación de Mocks y asignar su comportamiento. Permite especificar rápidamente el comportamiento esperado y verificar las interacciones con los Mocks. 
 
@@ -547,4 +549,60 @@ verify(observer).notify();
 ```
 
 Lo cual le indica a Mockito que el método `notice()` debe ser invocado una única vez. En otro caso las pruebas unitarias fallarán.
+
+Volviendo a nuestro proyecto podríamos realizar pruebas unitarias (previo a las de integración obviamente) del `CustomerController`, aislándolo del resto. En particular, aisándolo de la clase `CustomerRepository` lo cual va a ser un mock. Vamos a definir que la invocación a `CustomerRepository.findAll()` devuelva siempre un elemento. Para eso utilizamos `org.mockito.Mockito.when` tal como vimos en la parte de Stubbing.
+
+```java
+package uy.lstabile.paymentchain.customerapi;
+
+import org.hamcrest.Matchers;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import uy.lstabile.paymentchain.customerapi.controller.CustomerController;
+import uy.lstabile.paymentchain.customerapi.entities.Customer;
+import uy.lstabile.paymentchain.customerapi.repository.CustomerRepository;
+
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.Arrays;
+
+@WebMvcTest(CustomerController.class)
+class CustomerApiApplicationTests {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private CustomerRepository customerRepository;
+
+    private static Customer customer = null;
+
+    @BeforeAll
+    public static void init() {
+        customer = new Customer("Luis", "098823864");
+    }
+
+    @Test
+    void getACustomer() throws Exception {
+
+        when(customerRepository.findAll()).thenReturn(
+                Arrays.asList(customer));
+
+        mockMvc.perform(get("/customer/"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(content()
+                        .string(Matchers.containsString("[{\"name\":\"Luis\",\"phone\":\"098823864\"}]")));
+    }
+}
+```
 
