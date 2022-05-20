@@ -431,7 +431,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-
 @SpringBootTest()
 @AutoConfigureMockMvc
 class CustomerApiApplicationTests {
@@ -442,10 +441,10 @@ class CustomerApiApplicationTests {
     @Test
     void contextLoads() throws Exception {
         mockMvc.perform(
-                MockMvcRequestBuilders.get("/customer/"))
-                .andDo(MockMvcResultHandlers.print())
-                .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers.content()
+                get("/customer/"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(content()
                         .string(Matchers.containsString("[]")));
     }
 }
