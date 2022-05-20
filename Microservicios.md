@@ -528,5 +528,14 @@ Unir estas dos fases nos permite construir pruebas unitarias totalmente flexible
 
 No obstante Mockito tiene algunas limitaciones que son: noo podemos hacer mock de una clase o método marcado como _final_, de métodos estáticos (_static_) ni de _equals()_ o _hashCode()_.
 
+##### Un pequeño ejemplo de Stubbing
+
+Imaginemos que tenemos una clase que habla con una API de un sensor de temperatura. Queremos invocar el método `double getDegreesC()` y devolver, basado en lo que devuelva el sensor, uno de los siguientes strings: “Hot”, “Mild”, “Cold”. Sería muy difícil tener pruebas unitarias que alteren la temperatura de una habitación para probar nuestra funcionalidad. Mockito en este contexto nos permite crear un mock (simulador) que sustituya la funcionalidad del del sensor. Podemos hacerlo escribiendo código como el que sigue en nuestras pruebas unitarias:
+
+```java
+when(sensor.getDegreesC()).thenReturn(15.0);
+```
+
+Lo cual le indica a Mockito que cuando el mock del sensor reciba una invocación a la función `getDegreesC()` debería retornar el valor `15.0`.
 
 
