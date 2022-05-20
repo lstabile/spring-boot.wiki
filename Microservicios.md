@@ -510,3 +510,23 @@ Action:
 
 Consider defining a bean of type 'uy.lstabile.paymentchain.customerapi.repository.CustomerRepository' in your configuration.
 ```
+
+#### Más detalles sobre Mockito Framework
+
+Mockito es un Framework que hace muy sencilla la creación de Mocks (objetos que simulan ser objetos reales) para las clases e interfaces con las cuales la clase a probar interactúa. Mockito proveé una API muy sencilla para la creación de Mocks y asignar su comportamiento. Permite especificar rápidamente el comportamiento esperado y verificar las interacciones con los Mocks. 
+
+Mockito tiene esencialmente dos fases, una o ambas son ejecutadas como parte de las pruebas unitarias. 
+
+* Stubbing
+* Verificación
+
+**Stubbing** es el proceso de especificar el comportamiento de nuestros Mocks. Es como le indicamos a Mockito lo que nosotros queremos que suceda cuando interactuemos con nuestro mocks. Stubbing nos permite crear las condiciones para que se den los escenarios posibles de nuestras pruebas. Nos permite tener control sobre las respuestas de los mocks, incluyendo por ejemplo poder forzarlo a que devuelva un valor específico o lanzar cierta excepción. En resumen, nos permite codificar diferentes comportamiento bajo diferentes condiciones. Stubbing nos permite controlar exactamente lo que los mocks harán. 
+
+**Verificación** es el proceso en el que chequeamos las interacciones con nuestros mocks. Nos permite determinar como nuestros mocks son invocados y asegurar que exactamente los valores que esperamos son pasados a los mocks. Verificación nos permite conocer exactamente que sucedió con los mocks.
+
+Unir estas dos fases nos permite construir pruebas unitarias totalmente flexibles y potentes, codificar comportamientos complejos de los mocks y verificar las interacciones con una API muy sencilla. 
+
+No obstante Mockito tiene algunas limitaciones que son: noo podemos hacer mock de una clase o método marcado como _final_, de métodos estáticos (_static_) ni de _equals()_ o _hashCode()_.
+
+
+
