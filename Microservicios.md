@@ -222,7 +222,7 @@ Como podemos ver la clase `Customer` es una clase simple con un puñado de propi
 
 ### Definiendo la interfaz repository
 
-A continuación vamos a definir el repositorio a través del cual los objetos `Customer` serán persistidos en la base de datos. Las dependencias que debimos haber elegido en el inicilizador son `Spring Data JPA` y `H2 Database`. En la clase etiquetada con `@Entity` debemos definir un constructor por defecto que es necesario para JPA. Dado que no lo vamos a usar directamente le designamos la visibilidad `protected`. El otro constructor es el que usaremos para crear instancias de la clase `Customer` para almacenarlas en la base de datos.
+A continuación vamos a definir el repositorio a través del cual los objetos `Customer` serán persistidos en la base de datos. Las dependencias que debimos haber elegido en el inicilizador son `Spring Data JPA` y `H2 Database`. En la clase etiquetada con `@Entity` debemos definir un constructor por defecto que es necesario para JPA. Dado que no lo vamos a usar directamente le designamos la visibilidad `protected`. El otro constructor (`public Customer(String name, String phone)`) es el que usaremos para crear instancias de la clase `Customer` para almacenarlas en la base de datos.
 
 Creamos entonces la entidad `CustomerRepository` dentro del package `uy.lstabile.paymentchain.customerapi.repository` que extiende de `JpaRepository`. El tipo de las entidades y el identificador, que es con el que va a trabajar (`Customer` and `Long`) son indicados en los parámetros genéricos de `JpaRepository`. Extendiendo de `JpaRepository`, `CustomerRepository` hereda 18 métodos que nos permiten trabajar con las operaciones de persistencia de `Customer`, como ser métodos para guardar, borrar y buscar. 
 
