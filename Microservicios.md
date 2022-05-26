@@ -608,16 +608,28 @@ class CustomerApiApplicationUnitTests {
 
 ## Afinando las respuestas de la API
 
-Hasta ahora hemos manejado las respuestas de la API bastante a la ligera. Deberíamos asegurarnos que en todos los casos devuelva una respuesta adecuada. Por ejemplo, cuando se envía un HTTP POST al recurso `/customer` y se crea el cliente deberíamos retornar el código `201` en lugar de `200`. De esta manera vemos que el comportamiento de Spring por defecto no es el más deseado. Haciendo uso de la clase ResponseEntity podemos cambiar ese comportamiento permitiéndonos refinar las respuestas.
+Hasta ahora hemos manejado las respuestas de la API bastante a la ligera. Deberíamos asegurarnos que en todos los casos devuelva una respuesta adecuada. Por ejemplo, cuando se envía un HTTP POST al recurso `/customer` y se crea el `Customer` deberíamos retornar el código `201` en lugar de `200`. De esta manera vemos que el comportamiento de Spring por defecto no es el más deseado. Haciendo uso de la clase ResponseEntity podemos cambiar ese comportamiento permitiéndonos refinar las respuestas.
 
-Extenderemos los métodos del controlador `CustomerController` de modo que queden disponibles los siguientes métodos:
+Extenderemos los métodos del controlador `CustomerController` de modo que queden disponibles los siguientes:
 
-* `list` maneja las solicitudes GET HTTP enviadas a _/customer_ trayendo la lista de clientes del repository que fue inyectado con `@Autowired`
-* `get` maneja las solicitudes GET HTTP enviadas a _/customer/{id}_ devolviendo el cliente cuyo identificador es el indicado en la url.
-* `save` maneja las solicitudes POST HTTP enviadas a _/customer_ vinculando los datos del body de la solicitud con el objeto Customer a guardar.
-* `update` maneja las solicitudes PUT HTTP enviadas a _/customer/{id}_ modificando los datos asociados al cliente indicado en el cuerpo de la solicitud.
-* `delete` maneja las solicitudes DELETE HTTP enviadas a _/customer/{id}_ eliminando al cliente cuyo identificador es el indicado en la url.
+* `list` maneja las solicitudes GET HTTP enviadas a _/customer_ trayendo la lista de clientes del repositorio (`customerRepository`) que fue inyectado con `@Autowired`
+* `get` maneja las solicitudes GET HTTP enviadas a _/customer/{id}_ devolviendo el `Customer` cuyo identificador es el indicado en la url.
+* `save` maneja las solicitudes POST HTTP enviadas a _/customer_ vinculando los datos del body de la solicitud con el objeto `Customer` a guardar.
+* `update` maneja las solicitudes PUT HTTP enviadas a _/customer/{id}_ modificando los datos asociados al `Customer` indicado en el cuerpo de la solicitud.
+* `delete` maneja las solicitudes DELETE HTTP enviadas a _/customer/{id}_ eliminando al `Customer` cuyo identificador es el indicado en la url.
 
+A continuación analizaremos uno a uno en detalle
+
+### Listar `list()`
+
+```java
+    @GetMapping()
+    public ResponseEntity<List<Customer>> list() {
+        List<Customer> customerList = customerRepository.findAll();
+
+        return new ResponseEntity<List<Customer>>(customerList, HttpStatus.OK);
+    }
+```
 
 https://spring.io/guides/tutorials/rest/
 https://howtodoinjava.com/spring-boot2/testing/spring-boot-mockmvc-example/
