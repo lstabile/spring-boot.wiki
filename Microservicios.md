@@ -622,14 +622,51 @@ A continuación analizaremos uno a uno en detalle
 
 ### Listar `list()`
 
-```java
-    @GetMapping()
-    public ResponseEntity<List<Customer>> list() {
-        List<Customer> customerList = customerRepository.findAll();
+En el siguiente fragmento de código vemos la implementación del método `list` (de la clase `CustomerController`) el cual devuelve un objeto de la clase `ResponseEntity` la cual sirve de wrapper y nos permite, además de enviar la respuesta en el body, agregar el estado de la solicitud HTTP. 
 
-        return new ResponseEntity<List<Customer>>(customerList, HttpStatus.OK);
-    }
+```java
+@GetMapping()
+public ResponseEntity<List<Customer>> list() {
+    List<Customer> customerList = customerRepository.findAll();
+
+    return new ResponseEntity<List<Customer>>(customerList, HttpStatus.OK);
+}
 ```
+
+Una posible prueba a este servicio podría ser la que vemos a continuación, la cual está definida en la clase `CustomerControllerTest`. En la misma enviamos una solicitud HTTP de tipo POST al recurso `/customer` con un objeto de tipo `Customer` en el body, a los efectos de crear un instancia y luego traerla en el listado. Luego de crearla chequeamos que la misma efectivamente se haya creado con la invocación a `.andExpect(status().isCreated())`. Luego realizamos una solicitud HTTP de tipo GET al recurso `/customer` y debería devolver al menos una instancia la cual chequeamos con la sentencia `.andExpect(jsonPath("$[*].id").exists())`. En este caso indicamos que será una colección y que cualquier elemento (`*`) deberá tener el atributo `id`. También chequeamos que la solicitud haya devuelto `status().isOk()`.
+
+```java
+@Test
+void getListTest() throws Exception {
+    mockMvc.perform(
+            post("/customer/")
+                    .content(asJsonString(new Customer("name", "phone")))
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .accept(MediaType.APPLICATION_JSON))
+            .andDo(print())
+            .andExpect(status().isCreated());
+
+    mockMvc.perform(
+            get("/customer/"))
+        .andDo(print())
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[*].id").exists());
+}
+```
+
+Utilizamos en muchos casos la función auxiliar `asJsonString`. 
+
+```java
+public static String asJsonString(final Object obj) {
+    try {
+        return new ObjectMapper().writeValueAsString(obj);
+    } catch (Exception e) {
+        throw new RuntimeException(e);
+    }
+}
+```
+
+
 
 https://spring.io/guides/tutorials/rest/
 https://howtodoinjava.com/spring-boot2/testing/spring-boot-mockmvc-example/
