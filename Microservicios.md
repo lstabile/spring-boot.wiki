@@ -695,7 +695,7 @@ public void getTest() throws Exception {
 }
 ```
 
-También deberíamos chequear que efectivamente arroje la excepción en caso de que no encuentre una instancia con `id` inválido. La misma podría ser como vemos a continuación. En este caso necesitamos agregar un `import` estático de `assertThatThrownBy` con `import static org.assertj.core.api.Assertions.assertThatThrownBy;`.
+También deberíamos chequear que efectivamente arroje la excepción en caso de que no encuentre una instancia con `id` indicado. La misma podría ser como vemos a continuación. Vamos a necesitar para este ejemplo agregar un `import` estático de `assertThatThrownBy` con `import static org.assertj.core.api.Assertions.assertThatThrownBy;`.
 
 ```java
 public void getWithCustomerNotFoundExceptionTest() throws Exception {
@@ -707,6 +707,27 @@ public void getWithCustomerNotFoundExceptionTest() throws Exception {
             .andDo(print()))
             .hasCause(new CustomerNotFoundException(id));
 ```
+
+### Guardar (`save()`)
+
+```java
+@Test
+public void saveTest() throws Exception {
+
+    mockMvc.perform(
+            post("/customer/")
+                    .content(asJsonString(new Customer("name", "phone")))
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .accept(MediaType.APPLICATION_JSON))
+            .andDo(print())
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.id").exists());
+}
+```
+
+### Actualizar (`update()`)
+
+### Eliminar (`delete()`)
 
 https://spring.io/guides/tutorials/rest/
 https://howtodoinjava.com/spring-boot2/testing/spring-boot-mockmvc-example/
