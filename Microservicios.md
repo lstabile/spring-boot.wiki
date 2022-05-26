@@ -668,6 +668,8 @@ private static String asJsonString(final Object obj) {
 
 ### Obtener una instancia puntual por id (`get()`)
 
+En el siguiente fragmento de código vemos la implementación del método `get` (de la clase `CustomerController`) el cual devuelve, al igual que antes un objeto de la clase `ResponseEntity`. Vemos que en la implementación, en caso de que el `Customer` con ese `id` exista, lo devuelve junto con HttpStatus.OK como status code.
+
 ```java
 @GetMapping(value = "/{id}")
 public ResponseEntity<Customer> get(@PathVariable("id") long id) throws CustomerNotFoundException {
@@ -676,6 +678,34 @@ public ResponseEntity<Customer> get(@PathVariable("id") long id) throws Customer
 
     return new ResponseEntity<Customer>(customer, HttpStatus.OK);
 }
+```
+
+Una posible prueba a este servicio podría ser la que vemos a continuación, definida en la clase `CustomerControllerTest`. Básicamente lo que hacemos en enviar una solicitud HTTP GET al recurso `/customer/1`. Chequeamos que en el json devuelto exista un atributo llamado `id` y que el mismo valga `1`. Además chequeamos que `status().isOk()`.
+
+```java
+@Test
+public void getTest() throws Exception {
+
+    mockMvc.perform(get("/customer/{id}", 1)
+            .accept(MediaType.APPLICATION_JSON))
+            .andDo(print())
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(1)
+    );
+}
+```
+
+También deberíamos chequear que efectivamente arroje la excepción en caso de que no encuentre una instancia con `id` inválido. La misma podría ser como vemos a continuación. En este caso necesitamos agregar un `import` estático de `assertThatThrownBy` con `import static org.assertj.core.api.Assertions.assertThatThrownBy;`.
+
+```java
+public void getWithCustomerNotFoundExceptionTest() throws Exception {
+
+    long id = 99;
+
+    assertThatThrownBy(() -> mockMvc.perform(get("/customer/{id}", id)
+            .accept(MediaType.APPLICATION_JSON))
+            .andDo(print()))
+            .hasCause(new CustomerNotFoundException(id));
 ```
 
 https://spring.io/guides/tutorials/rest/
