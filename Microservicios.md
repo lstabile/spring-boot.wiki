@@ -654,10 +654,10 @@ void getListTest() throws Exception {
 }
 ```
 
-Utilizamos en muchos casos la función auxiliar `asJsonString`. 
+Utilizamos en muchos casos la función auxiliar `asJsonString` cuya implementación es la que vemos a continuación. 
 
 ```java
-public static String asJsonString(final Object obj) {
+private static String asJsonString(final Object obj) {
     try {
         return new ObjectMapper().writeValueAsString(obj);
     } catch (Exception e) {
@@ -666,7 +666,17 @@ public static String asJsonString(final Object obj) {
 }
 ```
 
+### Obtener una instancia puntual por id (`get()`)
 
+```java
+@GetMapping(value = "/{id}")
+public ResponseEntity<Customer> get(@PathVariable("id") long id) throws CustomerNotFoundException {
+    Customer customer = customerRepository.findById(id)
+        .orElseThrow(() -> new CustomerNotFoundException(id));
+
+    return new ResponseEntity<Customer>(customer, HttpStatus.OK);
+}
+```
 
 https://spring.io/guides/tutorials/rest/
 https://howtodoinjava.com/spring-boot2/testing/spring-boot-mockmvc-example/
