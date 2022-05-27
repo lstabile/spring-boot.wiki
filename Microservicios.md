@@ -822,7 +822,7 @@ public void deleteWithCustomerNotFoundExceptionTest() throws Exception {
 ```
 ## Probando la aplicación con `curl`
 
-Para probar la aplicación podemos utilizar el maven que viene con Spring Initializr ejecutando el siguiente comando. 
+Para probar la aplicación podemos utilizar el maven que viene con Spring Initializr (`./mvnw`) ejecutando el siguiente comando. 
 
 ```console
 lulu:customer-api lstabile$ ./mvnw clean spring-boot:run
