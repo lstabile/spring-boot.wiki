@@ -916,7 +916,7 @@ curl -X PUT localhost:8080/customer/1 -H 'Content-type:application/json' -d '{"n
 ### Borrar
 
 ```console
-lulu:customer-api lstabile$ curl -X DELETE localhost:8080/customer/2
+lulu:customer-api lstabile$ curl -X DELETE localhost:8080/customer/1
 ```
 
 https://spring.io/guides/tutorials/rest/
