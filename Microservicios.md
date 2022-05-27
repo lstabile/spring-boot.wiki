@@ -668,7 +668,7 @@ private static String asJsonString(final Object obj) {
 
 ### Obtener una instancia puntual por id (`get()`)
 
-En el siguiente fragmento de código vemos la implementación del método `get` (de la clase `CustomerController`) el cual devuelve, al igual que antes un objeto de la clase `ResponseEntity`. Vemos que en la implementación, en caso de que el `Customer` con ese `id` exista, lo devuelve junto con HttpStatus.OK como status code.
+En el siguiente fragmento de código vemos la implementación del método `get` (de la clase `CustomerController`) el cual devuelve, al igual que antes un objeto de la clase `ResponseEntity`. Vemos que en la implementación, en caso de que el `Customer` con ese `id` exista, lo devuelve junto con `HttpStatus.OK` como status code.
 
 ```java
 @GetMapping(value = "/{id}")
@@ -709,6 +709,19 @@ public void getWithCustomerNotFoundExceptionTest() throws Exception {
 ```
 
 ### Guardar (`save()`)
+
+En el siguiente fragmento de código vemos la implementación del método save (de la clase CustomerController) el cual devuelve, al igual que antes un objeto de la clase `ResponseEntity`. Vemos que en la implementación que cuando el objeto se almacena sin problemas devuelve además del mismo, el estado `HttpStatus.CREATED` (código `201`) como status code.
+
+```java
+@PostMapping
+public ResponseEntity<Customer> save(@RequestBody Customer input) {
+    Customer customer = customerRepository.save(input);
+
+    return new ResponseEntity<Customer>(customer, HttpStatus.CREATED);
+}
+```
+
+Una posible prueba podría ser la de abajo en donde almacenamos una instancia con la información enviada al constructor del `Customer`. Luego de enviado el HTTP POST request, aparte de imprimir el resultado chequeamos que haya devuelto el status code `status().isCreated()` (`201`) y que en el body de la respuesta tengamos un json con clave `id`.
 
 ```java
 @Test
