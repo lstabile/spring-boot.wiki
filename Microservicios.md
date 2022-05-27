@@ -834,6 +834,36 @@ En caso de tener Maven instalado podemos ejecutar:
 lulu:customer-api lstabile$ mvn clean spring-boot:run
 ```
 
+Comenzamos por guardar un cliente y seguimos el ciclo de modo que en cada paso nos devuelva un resultado de valor.
+
+### Guardar
+
+```console
+lulu:customer-api lstabile$ curl -v POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}'
+* Rebuilt URL to: POST/
+* Could not resolve host: POST
+* Closing connection 0
+curl: (6) Could not resolve host: POST
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#1)
+> POST /customer HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> Content-type:application/json
+> Content-Length: 38
+> 
+* upload completely sent off: 38 out of 38 bytes
+< HTTP/1.1 201 
+< Content-Type: application/json
+< Transfer-Encoding: chunked
+< Date: Fri, 27 May 2022 17:29:23 GMT
+< 
+* Connection #1 to host localhost left intact
+{"id":2,"name":"Luis","phone":"098823864"}
+```
+
 ### Listar
 
 ```console
@@ -849,11 +879,47 @@ lulu:customer-api lstabile$ curl -v localhost:8080/customer/
 < HTTP/1.1 200 
 < Content-Type: application/json
 < Transfer-Encoding: chunked
-< Date: Fri, 27 May 2022 17:19:11 GMT
+< Date: Fri, 27 May 2022 17:47:40 GMT
 < 
 * Connection #0 to host localhost left intact
-[]
+[{"id":1,"name":"Luis","phone":"098823864"}]
 ```
+
+### Obtener
+
+```console
+lulu:customer-api lstabile$ curl -v localhost:8080/customer/1
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#0)
+> GET /customer/1 HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> 
+< HTTP/1.1 200 
+< Content-Type: application/json
+< Transfer-Encoding: chunked
+< Date: Fri, 27 May 2022 18:11:38 GMT
+< 
+* Connection #0 to host localhost left intact
+{"id":1,"name":"Luis","phone":"098823864"}
+```
+
+### Actualizar 
+
+```console
+curl -X PUT localhost:8080/customer/1 -H 'Content-type:application/json' -d '{"name": "Luis2", "phone": "098823864"}'
+{"id":1,"name":"Luis2","phone":"098823864"}
+```
+
+### Borrar
+
+```console
+lulu:customer-api lstabile$ curl -X DELETE localhost:8080/customer/2
+```
+
+https://spring.io/guides/tutorials/rest/
 
 ## Versionando la API
 
