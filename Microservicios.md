@@ -740,7 +740,86 @@ public void saveTest() throws Exception {
 
 ### Actualizar (`update()`)
 
+En el siguiente fragmento de código vemos la implementación del método update (de la clase CustomerController) el cual devuelve, al igual que antes, un objeto de la clase `ResponseEntity` con el objeto, cuyo `id` se envió como parámetro, modificado. Por medio de `customerRepository.save(editedCustomer)` impactamos el cambio en la base de datos y luego lo devolvemos con status code `200`.
+
+```java
+@PutMapping(value = "/{id}")
+public ResponseEntity<Customer> update(@PathVariable Long id, @RequestBody Customer input)
+        throws CustomerNotFoundException {
+    Customer editedCustomer = customerRepository.findById(id)
+            .map(customer -> {
+                customer.setName(input.getName());
+                customer.setPhone(input.getPhone());
+
+                return customer;
+            })
+            .orElseThrow(
+                    () -> new CustomerNotFoundException(id));
+
+    editedCustomer = customerRepository.save(editedCustomer);
+
+    return new ResponseEntity<Customer>(editedCustomer, HttpStatus.OK);
+}
+```
+
+Una posible prueba podría ser la de abajo en solicitamos la modificación del `Customer` con `id` igual `1`. En el mismos chequeamos que el objeto devuelto sea el mismo modificado pero no chequeamos que el mismo haya sido actualizado en la base de datos. A esta prueba podríamos combinarla con un request de tipo HTTP GET al recurso `/customer/1` a los efectos de chequear que efectivamente el mismo se modificó a nivel de base de datos.
+
+
+```java
+@Test
+public void updateTest() throws Exception {
+
+    Customer customer = new Customer("name2", "phone2");
+
+    mockMvc.perform(
+            put("/customer/{id}", 1)
+                    .content(asJsonString(customer))
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .accept(MediaType.APPLICATION_JSON))
+            .andDo(print())
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(1))
+            .andExpect(jsonPath("$.name").value(customer.getName()))
+            .andExpect(jsonPath("$.phone").value(customer.getPhone()));
+}
+```
+
 ### Eliminar (`delete()`)
+
+Finalmente en el fragmento de código de abajo tenemos a implementación del método delete (de la clase CustomerController) el cual devuelve, un objeto de la clase `ResponseEntity` sin contenido. Esto se hace así generalmente por convención cuando se envía una solicitud HTTP DELETE. El  `id` que se envía como parámetro es justamente la entidad que se quiere eliminar. El status code `noContent()` es una respuesta de `204`, la cual quiere decir que se procesó correctamente pero que no hay nada para devolver.
+
+```java
+@DeleteMapping("/{id}")
+public ResponseEntity<Customer> deleteEmployee(@PathVariable Long id) {
+    customerRepository.deleteById(id);
+
+    return ResponseEntity.noContent().build();
+}
+```
+
+Para este caso simplemente ejecutamos el request por medio de `mockMvc.perform(delete("/customer/{id}", 1)` y chequeamos que devuelva el status code `204`. Nuevamente podríamos agregar además una prueba cuando se envía un id que no existe; en cuyo caso devuelve la excepción `CustomerNotFoundException`. Lo agregamos más abajo.
+
+```java
+@Test
+public void deleteTest() throws Exception {
+
+    mockMvc.perform(delete("/customer/{id}", 1)
+            .accept(MediaType.APPLICATION_JSON))
+            .andDo(print())
+            .andExpect(status().isNoContent());
+}
+
+@Test
+public void deleteWithCustomerNotFoundExceptionTest() throws Exception {
+
+    long id = 99;
+
+    assertThatThrownBy(() -> mockMvc.perform(delete("/customer/{id}", 99)
+            .accept(MediaType.APPLICATION_JSON))
+            .andDo(print()))
+            .hasCause(new CustomerNotFoundException(id));
+}
+```
 
 https://spring.io/guides/tutorials/rest/
 https://howtodoinjava.com/spring-boot2/testing/spring-boot-mockmvc-example/
