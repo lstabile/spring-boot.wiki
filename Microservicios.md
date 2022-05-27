@@ -820,6 +820,40 @@ public void deleteWithCustomerNotFoundExceptionTest() throws Exception {
             .hasCause(new CustomerNotFoundException(id));
 }
 ```
+## Probando la aplicación con `curl`
+
+Para probar la aplicación podemos utilizar el maven que viene con Spring Initializr ejecutando el siguiente comando. 
+
+```console
+lulu:customer-api lstabile$ ./mvnw clean spring-boot:run
+```
+
+En caso de tener Maven instalado podemos ejecutar:
+
+```console
+lulu:customer-api lstabile$ mvn clean spring-boot:run
+```
+
+### Listar
+
+```console
+lulu:customer-api lstabile$ curl -v localhost:8080/customer/
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#0)
+> GET /customer/ HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> 
+< HTTP/1.1 200 
+< Content-Type: application/json
+< Transfer-Encoding: chunked
+< Date: Fri, 27 May 2022 17:19:11 GMT
+< 
+* Connection #0 to host localhost left intact
+[]
+```
 
 ## Versionando la API
 
