@@ -318,7 +318,7 @@ import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.info.Info;
 
 @SpringBootApplication
-@OpenAPIDefinition(info = @Info(title = "Customers API", version = "2.0", description = "Customers Information"))
+@OpenAPIDefinition(info = @Info(title = "Customer API", version = "2.0", description = "Customer Information"))
 public class CustomerApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(CustomerApiApplication.class, args);
