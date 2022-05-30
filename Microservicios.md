@@ -834,12 +834,12 @@ En caso de tener Maven instalado podemos ejecutar:
 lulu:customer-api lstabile$ mvn clean spring-boot:run
 ```
 
-Comenzamos por guardar un cliente y seguimos el ciclo de modo que en cada paso nos devuelva un resultado de valor.
+Comenzamos por guardar un cliente y seguimos el ciclo de modo que en cada paso nos devuelva un resultado de valor. En todos los casos, al comando `curl` le agregamos la opción `-v` para que la salida sea `verbose`. Con la opción `-X` indicamos el método particular dado que por defecto es `GET`. Adicionalmente, cuando corresponda, con `-H` indicamos contenido del `header` y con `-d` los datos.
 
 ### Guardar
 
 ```console
-lulu:customer-api lstabile$ curl -v POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}'
+lulu:customer-api lstabile$ curl -v -X POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}'
 * Rebuilt URL to: POST/
 * Could not resolve host: POST
 * Closing connection 0
@@ -909,17 +909,44 @@ lulu:customer-api lstabile$ curl -v localhost:8080/customer/1
 ### Actualizar 
 
 ```console
-curl -X PUT localhost:8080/customer/1 -H 'Content-type:application/json' -d '{"name": "Luis2", "phone": "098823864"}'
-{"id":1,"name":"Luis2","phone":"098823864"}
+lulu:customer-api lstabile$ curl -v -X PUT localhost:8080/customer/3 -H 'Content-type:application/json' -d '{"name": "Luis2", "phone": "098823864"}'
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#0)
+> PUT /customer/3 HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> Content-type:application/json
+> Content-Length: 39
+> 
+* upload completely sent off: 39 out of 39 bytes
+< HTTP/1.1 200 
+< Content-Type: application/json
+< Transfer-Encoding: chunked
+< Date: Mon, 30 May 2022 12:17:36 GMT
+< 
+* Connection #0 to host localhost left intact
+{"id":3,"name":"Luis2","phone":"098823864"}
 ```
 
 ### Borrar
 
 ```console
-lulu:customer-api lstabile$ curl -X DELETE localhost:8080/customer/1
+lulu:customer-api lstabile$ curl -v -X DELETE localhost:8080/customer/3
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#0)
+> DELETE /customer/3 HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> 
+< HTTP/1.1 204 
+< Date: Mon, 30 May 2022 12:18:49 GMT
+< 
+* Connection #0 to host localhost left intact
 ```
-
-https://spring.io/guides/tutorials/rest/
 
 ## Versionando la API
 
