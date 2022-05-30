@@ -1024,9 +1024,12 @@ lulu:customer-api lstabile$ curl -v localhost:8080/customer/99
 Could not find employee 99
 ```
 
-## Versionando la API
+https://spring.io/guides/tutorials/rest/
 
-### What makes something RESTful?
+## Versionando la API
+Supporting changes to the API
+
+## What makes something RESTful?
 
 https://spring.io/guides/tutorials/rest/
 
