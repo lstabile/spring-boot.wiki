@@ -952,7 +952,7 @@ lulu:customer-api lstabile$ curl -v -X DELETE localhost:8080/customer/1
 
 Si probamos invocar `curl -v localhost:8080/customer/99` desde la consola veremos que el servidor devuelve `Internal Server Error` (`500`) lo cual no sería correcto pues el error se produjo a que estamos solicitando un recurso que no existe. Lo más adecuado en este caso sería que el servidor responda `Resource Not Found` (`404`). Para manejar las excepciones arrojadas por los métodos anotados con `@RequestMapping` (recordar que las anotaciones `@GetMapping()`, `@PostMapping()`, etcétera, son en realidad atajos de `@RequestMapping`) Spring lo resuelve por medio de una componente anotada con `@ControllerAdvice` la cual permite manejar las excepciones de forma centralizada. Así podremos devolver una respuesta HTTP acorde a lo solicitado. Podemos pensarlo como un interceptar de excepciones arrojados por los métodos anotados con `@RequestMapping` y similar.
 
-Dentro del package `` creamos la clase `ControllerAdvisor` con el siguiente contenido. 
+Dentro del package `uy.lstabile.paymentchain.customerapi.exception` creamos la clase `ControllerAdvisor` con el siguiente contenido. 
 
 ```java
 package uy.lstabile.paymentchain.customerapi.exception;
