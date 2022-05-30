@@ -950,5 +950,9 @@ lulu:customer-api lstabile$ curl -v -X DELETE localhost:8080/customer/1
 
 ## Versionando la API
 
+### What makes something RESTful?
+
+https://spring.io/guides/tutorials/rest/
+
 
 
