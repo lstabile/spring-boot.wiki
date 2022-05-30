@@ -948,7 +948,7 @@ lulu:customer-api lstabile$ curl -v -X DELETE localhost:8080/customer/1
 * Connection #0 to host localhost left intact
 ```
 
-### Manejando las Excepciones con `@ControllerAdvice`
+## Manejando las Excepciones con `@ControllerAdvice`
 
 Si probamos invocar `curl -v localhost:8080/customer/99` desde la consola veremos que el servidor devuelve `Internal Server Error` (`500`) lo cual no sería correcto pues el error se produjo a que estamos solicitando un recurso que no existe. Lo más adecuado en este caso sería que el servidor responda `Resource Not Found` (`404`). Para manejar las excepciones arrojadas por los métodos anotados con `@RequestMapping` (recordar que las anotaciones `@GetMapping()`, `@PostMapping()`, etcétera, son en realidad atajos de `@RequestMapping`) Spring lo resuelve por medio de una componente anotada con `@ControllerAdvice` la cual permite manejar las excepciones de forma centralizada. Así podremos devolver una respuesta HTTP acorde a lo solicitado. Podemos pensarlo como un interceptar de excepciones arrojados por los métodos anotados con `@RequestMapping` y similar.
 
