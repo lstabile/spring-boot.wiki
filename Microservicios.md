@@ -1003,7 +1003,7 @@ De esta forma si ejecutamos nuevamente `curl -v localhost:8080/customer/99` obte
     }
 ```
 
-A continuación mostramos el resultado de la invocación de `curl`.
+A continuación mostramos el resultado de la invocación de `curl` lo cual devuelve un resultado mucho más prolijo que un `Internal Server Error`.
 
 ```console
 lulu:customer-api lstabile$ curl -v localhost:8080/customer/99
