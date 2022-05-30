@@ -948,6 +948,82 @@ lulu:customer-api lstabile$ curl -v -X DELETE localhost:8080/customer/1
 * Connection #0 to host localhost left intact
 ```
 
+### Manejando las Excepciones con `@ControllerAdvice`
+
+Si probamos invocar `curl -v localhost:8080/customer/99` desde la consola veremos que el servidor devuelve `Internal Server Error` (`500`) lo cual no sería correcto pues el error se produjo a que estamos solicitando un recurso que no existe. Lo más adecuado en este caso sería que el servidor responda `Resource Not Found` (`404`). Para manejar las excepciones arrojadas por los métodos anotados con `@RequestMapping` (recordar que las anotaciones `@GetMapping()`, `@PostMapping()`, etcétera, son en realidad atajos de `@RequestMapping`) Spring lo resuelve por medio de una componente anotada con `@ControllerAdvice` la cual permite manejar las excepciones de forma centralizada. Así podremos devolver una respuesta HTTP acorde a lo solicitado. Podemos pensarlo como un interceptar de excepciones arrojados por los métodos anotados con `@RequestMapping` y similar.
+
+Dentro del package `` creamos la clase `ControllerAdvisor` con el siguiente contenido. 
+
+```java
+package uy.lstabile.paymentchain.customerapi.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+public class ControllerAdvisor {
+    @ResponseBody
+    @ExceptionHandler(CustomerNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    String customerNotFoundHandler(CustomerNotFoundException e) {
+        return e.getMessage();
+    }
+}
+```
+
+* `@ResponseBody` indica que se transmite directamente `body` de la respuesta
+* `@ExceptionHandler` configura el `advisor` para que solo responda si la excepción `CustomerNotFoundException` fue arrojada
+* `@ResponseStatus` indica que envíe `HttpStatus.NOT_FOUND`, es decir `HTTP 404`
+* El cuerpo del método `advice` (`customerNotFoundHandler`) genera el contenido. En este caso devuelve el mensaje de la excepción
+
+De esta forma si ejecutamos nuevamente `curl -v localhost:8080/customer/99` obtendremos `404 NOT FOUND`. Tener en cuenta que debemos modificar las pruebas que antes esperaban una excepción, ahora esperan `404` (`getWithCustomerNotFoundExceptionTest` y  `deleteWithCustomerNotFoundExceptionTest`). Quedarían como vemos a continuación:
+
+```java
+    @Test
+    public void getWithCustomerNotFoundExceptionTest() throws Exception {
+
+        long id = 99;
+
+        mockMvc.perform(get("/customer/{id}", id)
+                .accept(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    public void deleteWithCustomerNotFoundExceptionTest() throws Exception {
+
+        long id = 99;
+
+        mockMvc.perform(delete("/customer/{id}", id)
+                .accept(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isNotFound());
+    }
+```
+
+A continuación mostramos el resultado de la invocación de `curl`.
+
+```console
+lulu:customer-api lstabile$ curl -v localhost:8080/customer/99
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#0)
+> GET /customer/99 HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> 
+< HTTP/1.1 404 
+< Content-Type: text/plain;charset=UTF-8
+< Content-Length: 26
+< Date: Mon, 30 May 2022 19:57:15 GMT
+< 
+* Connection #0 to host localhost left intact
+Could not find employee 99
+```
+
 ## Versionando la API
 
 ### What makes something RESTful?
