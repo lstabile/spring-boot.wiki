@@ -958,10 +958,12 @@ Dentro del package `uy.lstabile.paymentchain.customerapi.exception` creamos la c
 package uy.lstabile.paymentchain.customerapi.exception;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
+@ControllerAdvice
 public class ControllerAdvisor {
     @ResponseBody
     @ExceptionHandler(CustomerNotFoundException.class)
@@ -975,7 +977,7 @@ public class ControllerAdvisor {
 * `@ResponseBody` indica que se transmite directamente `body` de la respuesta
 * `@ExceptionHandler` configura el `advisor` para que solo responda si la excepción `CustomerNotFoundException` fue arrojada
 * `@ResponseStatus` indica que envíe `HttpStatus.NOT_FOUND`, es decir `HTTP 404`
-* El cuerpo del método `advice` (`customerNotFoundHandler`) genera el contenido. En este caso devuelve el mensaje de la excepción
+* El cuerpo del método `advice` (`customerNotFoundHandler`) genera el contenido. En este caso devuelve el mensaje de la excepción en el `body` de la respuesta
 
 De esta forma si ejecutamos nuevamente `curl -v localhost:8080/customer/99` obtendremos `404 NOT FOUND`. Tener en cuenta que debemos modificar las pruebas que antes esperaban una excepción, ahora esperan `404` (`getWithCustomerNotFoundExceptionTest` y  `deleteWithCustomerNotFoundExceptionTest`). Quedarían como vemos a continuación:
 
