@@ -861,7 +861,7 @@ curl: (6) Could not resolve host: POST
 < Date: Fri, 27 May 2022 17:29:23 GMT
 < 
 * Connection #1 to host localhost left intact
-{"id":2,"name":"Luis","phone":"098823864"}
+{"id":1,"name":"Luis","phone":"098823864"}
 ```
 
 ### Listar
@@ -909,7 +909,7 @@ lulu:customer-api lstabile$ curl -v localhost:8080/customer/1
 ### Actualizar 
 
 ```console
-lulu:customer-api lstabile$ curl -v -X PUT localhost:8080/customer/3 -H 'Content-type:application/json' -d '{"name": "Luis2", "phone": "098823864"}'
+lulu:customer-api lstabile$ curl -v -X PUT localhost:8080/customer/1 -H 'Content-type:application/json' -d '{"name": "Luis2", "phone": "098823864"}'
 *   Trying ::1...
 * TCP_NODELAY set
 * Connected to localhost (::1) port 8080 (#0)
@@ -927,13 +927,13 @@ lulu:customer-api lstabile$ curl -v -X PUT localhost:8080/customer/3 -H 'Content
 < Date: Mon, 30 May 2022 12:17:36 GMT
 < 
 * Connection #0 to host localhost left intact
-{"id":3,"name":"Luis2","phone":"098823864"}
+{"id":1,"name":"Luis2","phone":"098823864"}
 ```
 
 ### Borrar
 
 ```console
-lulu:customer-api lstabile$ curl -v -X DELETE localhost:8080/customer/3
+lulu:customer-api lstabile$ curl -v -X DELETE localhost:8080/customer/1
 *   Trying ::1...
 * TCP_NODELAY set
 * Connected to localhost (::1) port 8080 (#0)
