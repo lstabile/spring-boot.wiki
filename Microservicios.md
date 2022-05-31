@@ -1028,7 +1028,22 @@ Could not find employee 99
 
 ## Esquema de direccionamiento
 
-What makes something RESTful?
+Hasta ahora tenemos un servicio web que maneja las solicitudes relacionadas con datos de clientes (`Customers`). Pero eso no es suficiente para hacer un servicio RESTful. Es decir:
+
+* Tener bonitas URLs como /customer/3 no son REST
+* Usar verbos HTTP como ser `POST`, `GET`, etcétera no es REST
+* Tener todas las operaciones CRUD establecidas para los clientes tampoco es REST
+
+De hecho, lo que hemos construido hasta ahora se describe mejor como RPC (Remote Procedure Call). Eso es porque no hay forma de saber cómo interactuar con este servicio. Si publicaste esto hoy, también tendrías que escribir un documento o alojar un portal de desarrolladores en algún lugar con todos los detalles.
+
+Esta declaración de [Roy Fielding](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven) puede dar una pista sobre la diferencia entre REST y RPC:
+
+>_I am getting frustrated by the number of people calling any HTTP-based interface a REST API. Today’s example is the SocialSite REST API. That is RPC. It screams RPC. There is so much coupling on display that it should be given an X rating._
+
+>_What needs to be done to make the REST architectural style clear on the notion that hypertext is a constraint? In other words, if the engine of application state (and hence the API) is not being driven by hypertext, then it cannot be RESTful and cannot be a REST API. Period. Is there some broken manual somewhere that needs to be fixed?_
+
+**— Roy Fielding **
+https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven
 
 https://spring.io/guides/tutorials/rest/
 
