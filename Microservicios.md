@@ -1026,19 +1026,21 @@ lulu:customer-api lstabile$ curl -v localhost:8080/customer/99
 Could not find employee 99
 ```
 
+## Esquema de direccionamiento
+
+What makes something RESTful?
+
+https://spring.io/guides/tutorials/rest/
+
 ## Versionando la API
 
-A continuación mencionamos algunas buenas prácticas o procedimientos recomendados para versionar APIs. El diseño de la URI (_Uniform Resource Identifiers_) es la parte más destacada de una API REST y por lo tanto un potencial compromiso a largo plazo con los usuarios de esa API. Cuanto mayor sea la vida útil de la aplicación, mayor será el compromiso con los usuarios de la API. Por otro lado, sabemos que es difícil prever todos los recursos y sus aspectos que se consumirían a través de la API. Por suerte, no es necesario diseñar toda la API que se utilizará durante toda la vida de la aplicación. Es suficiente definir correctamente todos los _endpoints_ de recursos y el esquema de direccionamiento de cada recurso.
+A continuación mencionamos algunas buenas prácticas o procedimientos recomendados para versionar APIs. El diseño de la URI (_Uniform Resource Identifiers_) es la parte más notoria y destacada de una API REST y por lo tanto un potencial compromiso a largo plazo con los usuarios de esa API. Cuanto mayor sea la vida útil de la aplicación, mayor será el compromiso con los usuarios de la API. Por otro lado, sabemos que es difícil prever todos los recursos y sus aspectos que se consumirían a través de la API. Por suerte, no es necesario diseñar toda la API que se utilizará durante toda la vida de la aplicación. Es suficiente definir correctamente todos los _endpoints_ de recursos y el esquema de direccionamiento de cada recurso.
 
-Con el tiempo, es posible que se deban agregar nuevos recursos y nuevos atributos a cada recurso en particular, pero el **método** que siguen los usuarios de la API para acceder a un recurso en particular no debería cambiar una vez que un esquema de direccionamiento se vuelve público. Este **método** se aplica a la semántica de verbos **HTTP** (p. ej., PUT siempre debe actualizar/reemplazar) y los códigos de estado **HTTP** que deben ser compatibles con versiones anteriores de la API.
+Con el tiempo, es posible que se deban agregar nuevos recursos y nuevos atributos a cada recurso, pero el **método** que siguen los usuarios de la API para acceder a un recurso en particular no debería cambiar una vez que un esquema de direccionamiento se vuelve público. Este **método** se aplica a la semántica de verbos **HTTP** (p. ej., `PUT` siempre debe actualizar/reemplazar) y los códigos de estado **HTTP** que deben ser compatibles con versiones anteriores de la API.
 
+
+https://nordicapis.com/everything-you-need-to-know-about-api-versioning/
 https://stackoverflow.com/questions/389169/best-practices-for-api-versioning
-
-## What makes something RESTful?
-
-https://spring.io/guides/tutorials/rest/
-
-https://spring.io/guides/tutorials/rest/
 
 
 
