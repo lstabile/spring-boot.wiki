@@ -1073,6 +1073,12 @@ EntityModel<Customer> get(@PathVariable Long id) {
 
 > Esta sección esta basada en Spring MVC  y usa el métodos estáticos de `WebMvcLinkBuilder` para construir los links. En caso de usar Spring WebFlux en el proyecto, debemos usar `WebFluxLinkBuilder`.
 
+Esto es muy similar a lo que teníamos antes salvo los siguientes cambios:
+
+* El tipo devuelto por el método ha cambiado de `Customer` a `EntityModel<Customer>`. `EntityModel<T>` es un contenedor genérico de Spring HATEOAS que incluye además de los datos una colección de links.
+* `linkTo(methodOn(CustomerController.class).get(id)).withSelfRel() solicita que Spring HATEOAS construya un link al método `get()` del CustomerController, y marcarlo como un [self](https://www.iana.org/assignments/link-relations/link-relations.xhtml) link.
+* `linkTo(methodOn(CustomerController.class).list()).withRel("customer") solicita a Spring HATEOAS que construya un link para la raíz, método list() del controlador, y lo llama "customer".
+
 
 
 https://spring.io/guides/tutorials/rest/
