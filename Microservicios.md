@@ -1076,10 +1076,10 @@ EntityModel<Customer> get(@PathVariable Long id) {
 Esto es muy similar a lo que teníamos antes salvo los siguientes cambios:
 
 * El tipo devuelto por el método ha cambiado de `Customer` a `EntityModel<Customer>`. `EntityModel<T>` es un contenedor genérico de Spring HATEOAS que incluye además de los datos una colección de links.
-* `linkTo(methodOn(CustomerController.class).get(id)).withSelfRel() solicita que Spring HATEOAS construya un link al método `get()` del CustomerController, y marcarlo como un [self](https://www.iana.org/assignments/link-relations/link-relations.xhtml) link.
-* `linkTo(methodOn(CustomerController.class).list()).withRel("customer") solicita a Spring HATEOAS que construya un link para la raíz, método list() del controlador, y lo llama "customer".
+* `linkTo(methodOn(CustomerController.class).get(id)).withSelfRel()` solicita que Spring HATEOAS construya un link al método `get()` del CustomerController, y marcarlo como un [self](https://www.iana.org/assignments/link-relations/link-relations.xhtml) link.
+* `linkTo(methodOn(CustomerController.class).list()).withRel("customer")` solicita a Spring HATEOAS que construya un link para la raíz, método `list()` del controlador, y lo llama "customer".
 
-
+¿Qué queremos decir con "construir un enlace"? Uno de los tipos principales de Spring HATEOAS es el Link. Incluye una URI y una rel (relación). Los enlaces son los que potencian la web. Antes de la World Wide Web, otros sistemas de documentos representaban información o links, pero fue la vinculación de documentos con este tipo de metadatos de relación lo que unió y vinculó toda la web.
 
 https://spring.io/guides/tutorials/rest/
 
