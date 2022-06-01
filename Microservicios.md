@@ -1039,11 +1039,37 @@ De hecho, lo que hemos construido hasta ahora se describe mejor como RPC (Remote
 Esta declaración de [Roy Fielding](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven) puede dar una pista sobre la diferencia entre REST y RPC:
 
 >_I am getting frustrated by the number of people calling any HTTP-based interface a REST API. Today’s example is the SocialSite REST API. That is RPC. It screams RPC. There is so much coupling on display that it should be given an X rating._
+>
+>_What needs to be done to make the REST architectural style clear on the notion that hypertext is a constraint? In other words, if the engine of application state (and hence the API) is not being driven by **hypertext**, then it cannot be RESTful and cannot be a REST API. Period. Is there some broken manual somewhere that needs to be fixed?_
 
->_What needs to be done to make the REST architectural style clear on the notion that hypertext is a constraint? In other words, if the engine of application state (and hence the API) is not being driven by hypertext, then it cannot be RESTful and cannot be a REST API. Period. Is there some broken manual somewhere that needs to be fixed?_
+** — Roy Fielding **
+[https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven)
 
-**— Roy Fielding **
-https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven
+El efecto secundario de **NO** incluir hipermedia (relaciones entre elementos de cualquier tipo de medio como ser texto, imágenes, sonidos, animaciones, videos, etcétera) en nuestras representaciones es que los clientes **DEBEN** codificar URI para navegar por la API. Esto conduce a la misma naturaleza frágil que precedió al auge del e-commerce en la web. Esto es una clara una señal de que nuestras salidas JSON necesitan un poco de ayuda.
+
+[Spring HATEOAS](https://spring.io/projects/spring-hateoas) ES un proyecto de Spring destinado a ayudarNOS a escribir resultados basados ​​en **hipermedia**. Para actualizar nuestro servicio a **RESTful**, agregamos la siguiente dependencia en el `pom.xml` del proyecto:
+
+```xml
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-starter-hateoas</artifactId>
+</dependency>
+```
+
+Esta dependencia nos dará las construcciones para definir un servicio **RESTful** y luego presentarlo en un formato aceptable para el consumo del cliente. Un ingrediente crítico para cualquier servicio RESTful es agregar enlaces a operaciones relevantes. Para hacer que nuestro controlador sea más RESTful, agreguemos enlaces como estos:
+
+```java
+@GetMapping("/employees/{id}")
+EntityModel<Customer> get(@PathVariable Long id) {
+
+  Customer customer = repository.findById(id) //
+      .orElseThrow(() -> new CustomerNotFoundException(id));
+
+  return EntityModel.of(customer, //
+      linkTo(methodOn(CustomerController.class).get(id)).withSelfRel(),
+      linkTo(methodOn(CustomerController.class).list()).withRel("customer"));
+}
+```
 
 https://spring.io/guides/tutorials/rest/
 
