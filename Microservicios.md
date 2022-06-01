@@ -1081,6 +1081,10 @@ Esto es muy similar a lo que teníamos antes salvo los siguientes cambios:
 
 ¿Qué queremos decir con "construir un enlace"? Uno de los tipos principales de Spring HATEOAS es el Link. Incluye una URI y una rel (relación). Los enlaces son los que potencian la web. Antes de la World Wide Web, otros sistemas de documentos representaban información o links, pero fue la vinculación de documentos con este tipo de metadatos de relación lo que unió y vinculó toda la web.
 
+Roy Fielding (el creador de RESTful) fomenta la creación de API con las mismas técnicas que hicieron que la web fuera exitosa, y los enlaces son una de ellas. 
+
+** Curling prettier **
+
 https://spring.io/guides/tutorials/rest/
 
 ## Versionando la API
