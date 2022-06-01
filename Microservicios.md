@@ -1071,6 +1071,10 @@ EntityModel<Customer> get(@PathVariable Long id) {
 }
 ```
 
+> Esta sección esta basada en Spring MVC  y usa el métodos estáticos de `WebMvcLinkBuilder` para construir los links. En caso de usar Spring WebFlux en el proyecto, debemos usar `WebFluxLinkBuilder`.
+
+
+
 https://spring.io/guides/tutorials/rest/
 
 ## Versionando la API
