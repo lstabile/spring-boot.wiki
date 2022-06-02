@@ -1176,9 +1176,18 @@ public ResponseEntity<CollectionModel<EntityModel<Customer>>> list() {
                     selfLink = null;
                 }
 
-                return EntityModel.of(customer,
-                        linkTo(selfLink).withSelfRel(),
-                        linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
+                EntityModel<Customer> entityModel = null;
+
+                if (selfLink != null) {
+                    entityModel = EntityModel.of(customer,
+                            linkTo(selfLink).withSelfRel(),
+                            linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
+                } else {
+                    entityModel = EntityModel.of(customer,
+                            linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
+                }
+
+                return entityModel;
             }).collect(Collectors.toList());
 
     CollectionModel<EntityModel<Customer>> collectionModel = CollectionModel.of(customerList,
