@@ -1122,7 +1122,8 @@ Note: Unnecessary use of -X or --request, POST is already inferred.
 < Date: Thu, 02 Jun 2022 12:30:26 GMT
 < 
 * Connection #0 to host localhost left intact
-{"id":1,"name":"Luis","phone":"098823864"}lulu:customer-api ls| json_ppurl -v localhost:8080/customer/1 
+{"id":1,"name":"Luis","phone":"098823864"}
+lulu:customer-api lstabile$ curl -v localhost:8080/customer/1 | json_pp 
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying ::1...
