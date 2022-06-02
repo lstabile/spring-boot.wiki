@@ -1100,7 +1100,7 @@ public ResponseEntity<EntityModel<Customer>> get(@PathVariable("id") long id) th
 }
 ```
 
-Si reiniciamos la aplicación, agregamos un `Customer` y lo consultamos obtendremos en la respuesta los links antes declarados. De hecho para que se vea más lindo podemos usar el comando `json_pp` (json pretty print) junto con `curl` de la siguiente manera:
+Si reiniciamos la aplicación, agregamos un `Customer` y lo consultamos obtendremos en la respuesta los links antes declarados. De hecho para que se vea más lindo podemos usar el comando `json_pp` (json pretty print) junto con `curl` de la siguiente manera (segundo comando, el primero es solo para crear un `Customer`):
 
 ```console
 lulu:customer-api lstabile$ curl -v -X POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}'
@@ -1155,6 +1155,46 @@ lulu:customer-api lstabile$ curl -v localhost:8080/customer/1 | json_pp
    },
    "phone" : "098823864"
 }
+```
+
+La salida de arriba muestra, no solo los elementos de datos que vimos anteriormente (id, name y phone), sino también una entrada _links que contiene dos URI, una con un link `self` (algo así como una declaración `this` en el código) junto con un enlace de regreso a la raíz que llamamos `customers` permitiéndole así a los consumidores navegar entre la API.
+
+De la misma forma que hicimos para `get()`, podemos hacer la salida de `list()` más RESTful.
+
+```java
+@GetMapping()
+public ResponseEntity<CollectionModel<EntityModel<Customer>>> list() {
+    List<EntityModel<Customer>> customerList = customerRepository.findAll().stream()
+            .map(customer -> {
+
+                ResponseEntity<EntityModel<Customer>> selfLink = null;
+                try {
+                    selfLink = methodOn(CustomerController.class).get(customer.getId());
+                } catch (CustomerNotFoundException e) {
+                    e.printStackTrace();
+
+                    selfLink = null;
+                }
+
+                return EntityModel.of(customer,
+                        linkTo(selfLink).withSelfRel(),
+                        linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
+            }).collect(Collectors.toList());
+
+    CollectionModel<EntityModel<Customer>> collectionModel = CollectionModel.of(customerList,
+            linkTo(methodOn(CustomerController.class).list()).withSelfRel());
+
+    return new ResponseEntity<CollectionModel<EntityModel<Customer>>>(collectionModel, HttpStatus.OK);
+}
+```
+
+Notar que el `try` y `catch` en medio del método se debe a que `get()` devuelve la excepción `CustomerNotFoundException` y, como `list()` no devuelve excepciones hay que manejarla internamente. A continuación explicamos con mas detalle el resto del código. 
+
+`CollectionModel<>` es otro contenedor de Spring HATEOAS. Su objetivo es encapsular colecciones de recursos y enlaces (en lugar de una sola entidad de recursos, como `EntityModel<>` visto antes). Dado que estamos hablando REST, encapsula colecciones de recursos de `Customer`. Es por eso que recorremos todos los clientes, pero luego transformarlos en una lista de objetos EntityModel<Customer>. 
+
+Si reiniciamos la aplicación y hacemos un request HTTP GET al recurso raíz veremos que la salida se ve como a continuación:
+
+```console
 ```
 
 https://spring.io/guides/tutorials/rest/
