@@ -1352,8 +1352,27 @@ EntityModel<Customer> get(@PathVariable Long id) {
 
 Este código es casi el mismo que antes a diferencia que en lugar de crear la instancia de `EntityModel<Employee>` acá mismo, se la delega al ensamblador.
 
-Applying the same thing in the aggregate root controller method is more impressive:
+Si aplicamos lo mismo al método `list()` nos queda como vemos a continuación: 
 
+```java
+@GetMapping("/customer")
+CollectionModel<EntityModel<Employee>> list() {
+
+  List<EntityModel<Customer>> customerList = repository.findAll().stream()
+      .map(customerModelAssembler::toModel)
+      .collect(Collectors.toList());
+
+  return CollectionModel.of(customerList, linkTo(methodOn(CustomerController.class).list()).withSelfRel());
+}
+```
+
+El código es nuevamente, casi el mismo, sin embargo, puede reemplazar toda la lógica de creación de `EntityModel<Customer>` con `map(assembler::toModel)`. Gracias a las referencias de métodos de Java 8, es muy fácil conectarlo y simplificar su controlador.
+
+Hemos creado entonces un controlador Spring MVC REST que en realidad produce contenido hypermedia. Los clientes que no hablan HAL pueden ignorar los bits adicionales mientras consumen los datos puros. Los clientes que SI hablan HAL pueden navegar por su API habilitada.
+
+Pero eso no es lo único que se necesita para construir un servicio verdaderamente RESTful con Spring.
+
+** Evolving REST APIs **
 https://spring.io/guides/tutorials/rest/
 
 ## Versionando la API
