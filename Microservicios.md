@@ -1201,9 +1201,140 @@ Notar que el `try` y `catch` en medio del método se debe a que `get()` devuelve
 
 `CollectionModel<>` es otro contenedor de Spring HATEOAS. Su objetivo es encapsular colecciones de recursos y enlaces (en lugar de una sola entidad de recursos, como `EntityModel<>` visto antes). Dado que estamos hablando REST, encapsula colecciones de recursos de `Customer`. Es por eso que recorremos todos los clientes, pero luego transformarlos en una lista de objetos EntityModel<Customer>. 
 
-Si reiniciamos la aplicación y hacemos un request HTTP GET al recurso raíz veremos que la salida se ve como a continuación:
+Lo siguiente que vamos a hacer es ejecutar un `mvn clean install -Dmaven.test.skip=true` dado que sino van a fallar algunas pruebas que ya veremos como corregirlas. Luego, levantamos nuevamente la aplicación, creamos un `Customer` como antes (`curl -v -X POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}'`) y hacemos un request HTTP GET al recurso raíz veremos que la salida se ve como a continuación:
 
 ```console
+lulu:customer-api lstabile$ curl -v localhost:8080/customer/ | json_pp
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#0)
+> GET /customer/ HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> 
+< HTTP/1.1 200 
+< Content-Type: application/hal+json
+< Transfer-Encoding: chunked
+< Date: Thu, 02 Jun 2022 17:45:34 GMT
+< 
+{ [257 bytes data]
+100   251    0   251    0     0    933      0 --:--:-- --:--:-- --:--:--   936
+* Connection #0 to host localhost left intact
+{
+   "_embedded" : {
+      "customerList" : [
+         {
+            "_links" : {
+               "customers" : {
+                  "href" : "http://localhost:8080/customer"
+               },
+               "self" : {
+                  "href" : "http://localhost:8080/customer/1"
+               }
+            },
+            "id" : 1,
+            "phone" : "098823864",
+            "name" : "Luis"
+         }
+      ]
+   },
+   "_links" : {
+      "self" : {
+         "href" : "http://localhost:8080/customer"
+      }
+   }
+}
+```
+
+La solicitud enviada devuelve la colección de los recursos de `Customer` la cual cuenta con un de nombre `self` que apunta a la url solicitada. La colección en sí aparece debajo de la sección `_embedded` (así es como [HAL](https://stateless.group/hal_specification.html) representa las colecciones). Vemos también que cada miembro individual de la colección tiene su información, así como enlaces relacionados.
+
+¿Cuál es el punto de agregar todos estos enlaces? Hace posible la evolución de los servicios REST a lo largo del tiempo. Los enlaces existentes se pueden mantener mientras se pueden agregar nuevos enlaces en el futuro. Los clientes más nuevos pueden aprovechar los nuevos enlaces, mientras que los clientes heredados pueden mantenerse con los enlaces antiguos. Esto es especialmente útil si los servicios se reubican y se mueven. Mientras se mantenga la estructura del enlace, los clientes AÚN podrán encontrarlos e interactuar con ellos.
+
+Volviendo a las pruebas de integración, en los casos de pruebas que se ejecutan a través de los métodos `CustomerControllerTests.getListTest()` y `CustomerControllerUnitTest.getAllCustomersTest()` debemos considerar el cambio de la estructura del `json` que devuelve `list()` por lo que lo modificamos como a continuación. 
+
+```java
+@Test
+public void getListTest() throws Exception {
+    mockMvc.perform(
+            post("/customer/")
+                    .content(asJsonString(new Customer("name", "phone")))
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .accept(MediaType.APPLICATION_JSON))
+            .andDo(print())
+            .andExpect(status().isCreated());
+
+    mockMvc.perform(
+            get("/customer/"))
+            .andDo(print())
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("_embedded.customerList[0].id").exists());
+}
+``` 
+
+```java
+@Test
+void getAllCustomersTest() throws Exception {
+
+    when(customerRepository.findAll()).thenReturn(
+            Arrays.asList(customer));
+
+    mockMvc.perform(get("/customer/"))
+            .andDo(print())
+            .andExpect(status().isOk())
+            .andExpect(jsonPath(
+                    "_embedded.customerList[0].id", is(0)))
+            .andExpect(jsonPath("_embedded.customerList[0].name").value("Luis"));
+}
+```
+
+Podemos ejecutar las pruebas particulares ejecutando `./mvnw clean -Dtest=CustomerControllerTests#getListTest test` y `./mvnw clean -Dtest=CustomerControllerUnitTests#getAllCustomersTest test`.
+
+### Simplificando la creación de links
+
+En el código anterior es notoria la repetición en la creación de enlaces de un solo cliente. El código para proporcionar un enlace único a un cliente, así como para crear un enlace de "clientes" a la raíz, lo mostramos dos veces. 
+
+Podríamos haber definido una función que convierta los objetos `Customer` en objetos `EntityModel<Customer>`. Si bien podríamos escribir fácilmente este método, es preferible utilizar la interfaz `RepresentationModelAssembler` de Spring HATEOAS que hará el trabajo nosotros.
+
+```java
+package uy.lstabile.paymentchain.customerapi.api.model;
+
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
+
+import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.server.RepresentationModelAssembler;
+import org.springframework.stereotype.Component;
+
+@Component
+class CustomerModelAssembler implements RepresentationModelAssembler<Customer, EntityModel<Customer>> {
+
+  @Override
+  public EntityModel<Customer> toModel(Customer customer) {
+
+    return EntityModel.of(customer, //
+        linkTo(methodOn(CustomerController.class).get(customer())).withSelfRel(),
+        linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
+  }
+}
+```
+
+Esta interfaz tiene el método `toModel()` y see basa en convertir un objeto (`Customer`) en otro objeto basado el `EntityModel` (`EntityModel<Employee>`).
+
+Podemos llevar todo el código escrito anteriormente a esta clase. Al aplicar la anotación `@Component` de Spring Framework, el `Assembler` se creará automáticamente cuando se inicie la aplicación. Para aprovechar este ensamblador (`Assembler`), solo tenemos que modificar el `CustomerController` para que la misma sea inyectado cuando se instancia la misma. Nos quedaría entonces como vemos a continuación:
+
+```java
+@RestController
+@RequestMapping("/customer")
+public class CustomerController {
+
+    @Autowired
+    private CustomerRepository customerRepository;
+
+    @Autowired
+    private CustomerModelAssembler customerModelAssembler;
+...
 ```
 
 https://spring.io/guides/tutorials/rest/
