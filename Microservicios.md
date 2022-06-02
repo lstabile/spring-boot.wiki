@@ -1083,7 +1083,7 @@ Esto es muy similar a lo que teníamos antes salvo los siguientes cambios:
 
 Roy Fielding (el creador de RESTful) fomenta la creación de API con las mismas técnicas que hicieron que la web fuera exitosa, y los enlaces son una de ellas. 
 
-** Curling prettier **
+Considerando que en nuestro proyecto ya habíamos agregado `ResponseEntity` el método `get()` nos quedaría como vemos a continuación:
 
 ```java
 @GetMapping(value = "/{id}")
@@ -1097,6 +1097,62 @@ public ResponseEntity<EntityModel<Customer>> get(@PathVariable("id") long id) th
             linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
 
     return new ResponseEntity<EntityModel<Customer>>(entityModel, HttpStatus.OK);
+}
+```
+
+Si reiniciamos la aplicación, agregamos un `Customer` y lo consultamos obtendremos en la respuesta los links antes declarados. De hecho para que se vea más lindo podemos usar el comando `json_pp` (json pretty print) junto con `curl` de la siguiente manera:
+
+```console
+lulu:customer-api lstabile$ curl -v -X POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}'
+Note: Unnecessary use of -X or --request, POST is already inferred.
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#0)
+> POST /customer HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> Content-type:application/json
+> Content-Length: 38
+> 
+* upload completely sent off: 38 out of 38 bytes
+< HTTP/1.1 201 
+< Content-Type: application/json
+< Transfer-Encoding: chunked
+< Date: Thu, 02 Jun 2022 12:30:26 GMT
+< 
+* Connection #0 to host localhost left intact
+{"id":1,"name":"Luis","phone":"098823864"}lulu:customer-api ls| json_ppurl -v localhost:8080/customer/1 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8080 (#0)
+> GET /customer/1 HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/7.54.0
+> Accept: */*
+> 
+< HTTP/1.1 200 
+< Content-Type: application/hal+json
+< Transfer-Encoding: chunked
+< Date: Thu, 02 Jun 2022 12:30:33 GMT
+< 
+{ [164 bytes data]
+100   158    0   158    0     0    539      0 --:--:-- --:--:-- --:--:--   539
+* Connection #0 to host localhost left intact
+{
+   "name" : "Luis",
+   "id" : 1,
+   "_links" : {
+      "self" : {
+         "href" : "http://localhost:8080/customer/1"
+      },
+      "customers" : {
+         "href" : "http://localhost:8080/customer"
+      }
+   },
+   "phone" : "098823864"
 }
 ```
 
