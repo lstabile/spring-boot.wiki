@@ -1337,6 +1337,23 @@ public class CustomerController {
 ...
 ```
 
+De esta forma podemos usar el ensamblador desde el método `get()` de la siguiente manera:
+
+```java
+@GetMapping("/customer/{id}")
+EntityModel<Customer> get(@PathVariable Long id) {
+
+  Customer Customer = repository.findById(id) //
+      .orElseThrow(() -> new CustomerNotFoundException(id));
+
+  return customerModelAssembler(customer);
+}
+```
+
+Este código es casi el mismo que antes a diferencia que en lugar de crear la instancia de `EntityModel<Employee>` acá mismo, se la delega al ensamblador.
+
+Applying the same thing in the aggregate root controller method is more impressive:
+
 https://spring.io/guides/tutorials/rest/
 
 ## Versionando la API
