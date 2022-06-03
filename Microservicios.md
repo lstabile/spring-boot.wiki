@@ -1305,18 +1305,43 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.server.RepresentationModelAssembler;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 
+import uy.lstabile.paymentchain.customerapi.controller.CustomerController;
+import uy.lstabile.paymentchain.customerapi.entities.Customer;
+import uy.lstabile.paymentchain.customerapi.exception.CustomerNotFoundException;
+
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
+
 @Component
-class CustomerModelAssembler implements RepresentationModelAssembler<Customer, EntityModel<Customer>> {
+public class CustomerModelAssembler implements RepresentationModelAssembler<Customer, EntityModel<Customer>> {
 
-  @Override
-  public EntityModel<Customer> toModel(Customer customer) {
+    @Override
+    public EntityModel<Customer> toModel(Customer customer) {
 
-    return EntityModel.of(customer, //
-        linkTo(methodOn(CustomerController.class).get(customer())).withSelfRel(),
-        linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
-  }
+        ResponseEntity<EntityModel<Customer>> selfLink = null;
+        try {
+            selfLink = methodOn(CustomerController.class).get(customer.getId());
+        } catch (CustomerNotFoundException e) {
+            e.printStackTrace();
+
+            selfLink = null;
+        }
+
+        EntityModel<Customer> entityModel = null;
+
+        if (selfLink != null) {
+            entityModel = EntityModel.of(customer,
+                    linkTo(selfLink).withSelfRel(),
+                    linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
+        } else {
+            entityModel = EntityModel.of(customer,
+                    linkTo(methodOn(CustomerController.class).list()).withRel("customers"));
+        }
+
+        return entityModel;
+    }
 }
 ```
 
@@ -1330,23 +1355,25 @@ Podemos llevar todo el código escrito anteriormente a esta clase. Al aplicar la
 public class CustomerController {
 
     @Autowired
-    private CustomerRepository customerRepository;
+    private CustomerRepository repository;
 
     @Autowired
-    private CustomerModelAssembler customerModelAssembler;
+    private CustomerModelAssembler assembler;
 ...
 ```
 
 De esta forma podemos usar el ensamblador desde el método `get()` de la siguiente manera:
 
 ```java
-@GetMapping("/customer/{id}")
-EntityModel<Customer> get(@PathVariable Long id) {
+@GetMapping(value = "/{id}")
+public ResponseEntity<EntityModel<Customer>> get(@PathVariable("id") long id) throws CustomerNotFoundException {
 
-  Customer Customer = repository.findById(id) //
-      .orElseThrow(() -> new CustomerNotFoundException(id));
+    Customer customer = repository.findById(id)
+            .orElseThrow(() -> new CustomerNotFoundException(id));
 
-  return customerModelAssembler(customer);
+    EntityModel<Customer> entityModel = assembler.toModel(customer);
+
+    return new ResponseEntity<EntityModel<Customer>>(entityModel, HttpStatus.OK);
 }
 ```
 
@@ -1355,18 +1382,19 @@ Este código es casi el mismo que antes a diferencia que en lugar de crear la in
 Si aplicamos lo mismo al método `list()` nos queda como vemos a continuación: 
 
 ```java
-@GetMapping("/customer")
-CollectionModel<EntityModel<Employee>> list() {
+@GetMapping()
+public ResponseEntity<CollectionModel<EntityModel<Customer>>> list() {
+    List<EntityModel<Customer>> customerList = repository.findAll().stream()
+            .map(assembler::toModel).collect(Collectors.toList());
 
-  List<EntityModel<Customer>> customerList = repository.findAll().stream()
-      .map(customerModelAssembler::toModel)
-      .collect(Collectors.toList());
+    CollectionModel<EntityModel<Customer>> collectionModel = CollectionModel.of(customerList,
+            linkTo(methodOn(CustomerController.class).list()).withSelfRel());
 
-  return CollectionModel.of(customerList, linkTo(methodOn(CustomerController.class).list()).withSelfRel());
+    return new ResponseEntity<CollectionModel<EntityModel<Customer>>>(collectionModel, HttpStatus.OK);
 }
 ```
 
-El código es nuevamente, casi el mismo, sin embargo, puede reemplazar toda la lógica de creación de `EntityModel<Customer>` con `map(assembler::toModel)`. Gracias a las referencias de métodos de Java 8, es muy fácil conectarlo y simplificar su controlador.
+El código es también casi el mismo, sin embargo, podemos reemplazar toda la lógica de creación de `EntityModel<Customer>` con `map(assembler::toModel)` gracias al **operador de referencia de métodos** (::) de Java 8, es muy fácil conectarlo y simplificar su controlador.
 
 Hemos creado entonces un controlador Spring MVC REST que en realidad produce contenido hypermedia. Los clientes que no hablan HAL pueden ignorar los bits adicionales mientras consumen los datos puros. Los clientes que SI hablan HAL pueden navegar por su API habilitada.
 
