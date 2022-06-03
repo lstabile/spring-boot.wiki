@@ -1398,10 +1398,13 @@ El código es también casi el mismo, sin embargo, podemos reemplazar toda la l�
 
 Hemos creado entonces un controlador Spring MVC REST que en realidad produce contenido hypermedia. Los clientes que no hablan HAL pueden ignorar los bits adicionales mientras consumen los datos puros. Los clientes que SI hablan HAL pueden navegar por su API habilitada.
 
-Pero eso no es lo único que se necesita para construir un servicio verdaderamente RESTful con Spring.
+Hemos visto que con una biblioteca adicional y unas pocas líneas de código, hemos agregado hipermedia a nuestra API. 
 
-** Evolving REST APIs **
-https://spring.io/guides/tutorials/rest/
+## Evolución de la API
+
+REST es una colección de restricciones arquitectónicas que, cuando se adoptan, hacen que su aplicación sea mucho más resiliente. Un factor clave de resiliencia es que cuando realiza actualizaciones a sus servicios, sus clientes no sufren tiempos de inactividad. Hasta hace un tiempo las actualizaciones eran notorias por romper clientes. En otras palabras, una actualización del servidor requería una actualización del cliente. 
+
+Los servicios web basados en SOAP y CORBA eran demasiado frágiles por lo que era muy difícil implementar un servidor que pudiera soportar tanto clientes antiguos como nuevos. Con prácticas basadas en REST, es mucho más fácil. Especialmente usando el Stack de Spring. A continuación vamos a ver distintas estrategias para versiones la API y permitir así tener clientes viejos y nuevos trabajando sobre la misma API. 
 
 ## Versionando la API
 
