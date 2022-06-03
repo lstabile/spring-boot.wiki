@@ -1394,7 +1394,7 @@ public ResponseEntity<CollectionModel<EntityModel<Customer>>> list() {
 }
 ```
 
-El código es también casi el mismo, sin embargo, podemos reemplazar toda la lógica de creación de `EntityModel<Customer>` con `map(assembler::toModel)` gracias al **operador de referencia de métodos** (::) de Java 8, es muy fácil conectarlo y simplificar su controlador.
+El código es también casi el mismo, sin embargo, podemos reemplazar toda la lógica de creación de `EntityModel<Customer>` con `map(assembler::toModel)` gracias al **operador de referencia de métodos** (**::**) de Java 8, es muy fácil conectarlo y simplificar su controlador. `assembler::toModel` actúa como una referencia y lo que hacemos es pasarlo como una función lambda.
 
 Hemos creado entonces un controlador Spring MVC REST que en realidad produce contenido hypermedia. Los clientes que no hablan HAL pueden ignorar los bits adicionales mientras consumen los datos puros. Los clientes que SI hablan HAL pueden navegar por su API habilitada.
 
