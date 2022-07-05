@@ -1418,6 +1418,5 @@ https://stackoverflow.com/questions/389169/best-practices-for-api-versioning
 
 **Pendiente**: Building links into your REST API https://spring.io/guides/tutorials/rest/
 
-# Personalizando la configuración
 
 
