@@ -15,10 +15,15 @@ La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la ap
 </dependency>
 ```
 
-Compilamos el proyecto y ya tenemos una aplicación web segura. Si vamos a la url [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html) veremos un formulario de autenticación. El usuario que debemos ingresar es user; la clave es aleatoria y se escribe en el log de la aplicación cuando la misma levanta. Por ejemplo:
+Compilamos el proyecto y ya tenemos una aplicación web segura. Si vamos a la url [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html) veremos un formulario de autenticación. El usuario que debemos ingresar es `user`, la clave es aleatoria y se escribe en el log de la aplicación cuando la misma levanta. Por ejemplo:
 
 ```console
 Using generated security password: e94b52b3-8ac3-48a8-84e5-fa274e12e894
 ```
+
+A continuación veremos como sobreescribir la configuración por defecto para poder o bien, definir una página de login personalizada o bien ir contra un servicio de autenticación que puede ir contra una base de datos o _LDAP_.
+
+## Configuración
+
 
 
