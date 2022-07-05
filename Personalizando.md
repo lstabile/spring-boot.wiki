@@ -25,5 +25,8 @@ A continuación veremos como sobreescribir la configuración por defecto para po
 
 ## Configuración
 
-Sobreescribir la configuración es simplemente escribirla como si la configuración por defecto no existiera. 
+Sobreescribir la configuración es simplemente escribirla como si la configuración por defecto no existiera. Spring permite configuración por medio de clases Java, archivos XML, basadas en Groovy, entre otras. En nuestro caso vamos a utilizar clases Java por lo que definimos una clase extienda de `WebSecurityConfigurerAdapter` tal como vemos a continuación:
 
+```java
+
+```
