@@ -25,5 +25,5 @@ A continuación veremos como sobreescribir la configuración por defecto para po
 
 ## Configuración
 
-
+Sobreescribir la configuración es simplemente escribirla como si la configuración por defecto no existiera. 
 
