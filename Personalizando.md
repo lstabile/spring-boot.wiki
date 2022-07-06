@@ -40,9 +40,90 @@ El segundo `configure()` configura el servicio de los usuarios mediante el cual 
 El siguiente paso es definir el repositorio mediante el cual leeremos los usuarios almacenados en la base de datos.
 
 ```java
+package uy.lstabile.paymentchain.customerapi.repository;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ReaderRepository
-         extends JpaRepository<Reader, String> {
+public interface ReaderRepository extends JpaRepository<Reader, String> {
 }
 ```
+
+La pieza final del puzzle es la clase `Reader` que un simple `Entity` de JPA con unos pocos campos solo para capturar `username`, `fullname` y `password`. 
+
+```java
+package uy.lstabile.paymentchain.customerapi.model;
+
+import java.util.Arrays;
+import java.util.Collection;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+@Entity
+public class Reader implements UserDetails {
+
+  private static final long serialVersionUID = 1L;
+
+  @Id
+  private String username;  ❶
+  private String fullname;  ❶
+  private String password;  ❶
+
+  public String getUsername() {
+    return username;
+  }
+
+  public void setUsername(String username) {
+    this.username = username;
+  }
+
+  public String getFullname() {
+    return fullname;
+  }
+
+  public void setFullname(String fullname) {
+    this.fullname = fullname;
+  }
+
+  public String getPassword() {
+    return password;
+  }
+
+  public void setPassword(String password) {
+    this.password = password;
+  }
+
+  // UserDetails methods
+
+  @Override
+  public Collection<? extends GrantedAuthority> getAuthorities() {
+    return Arrays.asList(new SimpleGrantedAuthority("READER"));
+  }
+
+  @Override
+  public boolean isAccountNonExpired() {
+    return true;
+  }
+
+  @Override
+  public boolean isAccountNonLocked() {
+    return true;
+  }
+
+  @Override
+  public boolean isCredentialsNonExpired() {
+    return true;
+  }
+
+  @Override
+  public boolean isEnabled() {
+    return true;
+  }
+}
+```
+
+Como vemos definimos que `username` es el identificador por medio de `@Id`. También debemos notar que `Reader` implementa la interfaz `UserDetails`. Esto hace posible que objetos de la clase `Reader` representen usuario en Spring Security. El método `getAuthorities()` es redefinido conceder autoridad siempre que el rol sea `READER`. Los otros, como ser `isAccountNonExpired()`, `isAccountNonLocked()`, `isCredentialsNonExpired()`, e `isEnabled()` han sido implementados para devolver siempre `true` de modo que la cuenta nunca expira, nunca se bloquea y nunca es revocada. 
+
+
