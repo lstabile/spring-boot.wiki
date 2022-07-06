@@ -30,3 +30,19 @@ Sobreescribir la configuración es simplemente escribirla como si la configuraci
 ```java
 
 ```
+
+`SecurityConfig` es una configuración básica de Spring Security. Sin embargo brinda lo que necesitamos en nuestro caso. El hecho de proveer esta configuración personalizada le estamos indicando a Spring Boot que omita la autoconfiguración y use esta configuración. Las clases de configuración que extiendan de `WebSecurityConfigurerAdapter` pueden sobreescribir dos diferentes métodos `configure()`. El primer `configure()` indica que las solicitudes a `/customers` (las cuales a los que los métodos de CustomerController están mapeados) requieren un usuario autenticado con el rol `READER`. Las otras solicitudes son de libre acceso para todos los usuarios. También asigna la url `/login` para la página de login. 
+
+Spring Security ofrece muchas opciones de autenticación, incluyendo autenticación yendo a una base de datos por medio de JDBC, LDAP y hasta almacenamiento en memoria. En nuestro caso iremos contra una base de datos via JPA. 
+
+El segundo `configure()` configura el servicio de los usuarios mediante el cual obtenemos la información de los mismos. Este puede ser cualquier clase que implemente la interfaz `UsersDetailsService` y es usado para buscar detalles de un usuario dado su `username`. En este caso hemos dado una implementación anónima que simplemente llama a `findOne()` de la clase CustomerRepository inyectado (el cual es Spring Data JPA repository interface). 
+
+El siguiente paso es definir el repositorio mediante el cual leeremos los usuarios almacenados en la base de datos.
+
+```java
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ReaderRepository
+         extends JpaRepository<Reader, String> {
+}
+```
