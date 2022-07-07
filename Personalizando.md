@@ -16,6 +16,28 @@ Para comenzar con estas propiedades, tenemos un ejemplo muy sencillo y es el ban
 lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --spring.main.banner-mode=off
 ```
 
+Otra forma es agregar al archivo `application.properties` la siguiente línea:
+
+```properties
+spring.main.banner-mode=off
+```
+
+También podemos crear un archivo application.yml con el siguiente contenido:
+
+```yml
+spring
+  main
+    banner-off: off
+```
+
+O si preferimos por medio de una variable de entorno de la siguiente forma:
+
+```console
+lulu:customer-api lstabile$ export spring_main_banner_mode=off
+```
+
+En los últimos tres simplemente luego levantamos la aplicación con `java -jar target/customer-api-0.0.1-SNAPSHOT.jar`.
+
 ## Seguridad en la aplicación
 
 La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la aplicación sea muy sencilla. Agregamos al archivo `pom.xml` de nuestro proyecto la siguiente dependencia:
