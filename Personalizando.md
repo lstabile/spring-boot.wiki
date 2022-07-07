@@ -13,7 +13,7 @@ Los _beans_ que Spring Boot configura automáticamente ofrecen más de 300 propi
 Para comenzar con estas propiedades, tenemos un ejemplo muy sencillo y es el banner que Spring Boot emite de arte ascii cuando ejecuta la aplicación desde la línea de comandos. Si deseamos deshabilitar ese banner, podemos hacerlo configurando una propiedad llamada spring.main.show-banner en `false`.
 
 ```console
-lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --spring.main.show-banner=false
+lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --spring.main.banner-mode=false
 ```
 
 ## Seguridad en la aplicación
