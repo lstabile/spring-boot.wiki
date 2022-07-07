@@ -30,13 +30,42 @@ spring
     banner-off: off
 ```
 
-O si preferimos por medio de una variable de entorno de la siguiente forma:
+O si preferimos por medio de una variable de entorno de la siguiente forma (notar el uso de underscore en lugar de puntos y guiones es obligatorio para el nombre de las variables de entorno):
 
 ```console
 lulu:customer-api lstabile$ export spring_main_banner_mode=off
 ```
 
-En los últimos tres simplemente luego levantamos la aplicación con `java -jar target/customer-api-0.0.1-SNAPSHOT.jar`.
+En los últimos tres simplemente luego levantamos la aplicación con `java -jar target/customer-api-0.0.1-SNAPSHOT.jar`. En caso de estar seteado de más de una forma el orden de precedencia es el siguiente:
+
+1. Argumentos en línea de comandos
+2. Atributos JNDI de `java:comp/env`
+3. Propiedades de la JVM
+4. Variables de entorno del sistema operativo
+5. Valores generados aleatoriamente para propiedades con el prefijo random.* (a las que se hace referencia al establecer otras propiedades, como `${random.long})
+6. Archivo `application.properties` o `application.yml` fuera de la aplicación
+7. Un archivo `application.properties` o `application.yml` empaquetado dentro de la aplicación
+8. Fuentes de propiedades especificadas por `@PropertySource`
+9. Propiedades predeterminadas
+
+El orden de precedencia quiere decir que los que están más arriba sobreescriben a los de abajo. Por ejemplo cualquier valor seteado de alguna forma es reemplazado por los argumentos pasados por línea de comandos.
+
+En cuanto a los archivos `application.properties` y `application.yml`, pueden residir en cualquiera de las cuatro ubicaciones:
+
+1. Externamente, en un subdirectorio `/config` del directorio desde el que se ejecuta la aplicación
+2. Externamente, en el directorio desde el que se ejecuta la aplicación
+3. Internamente, en un paquete llamado "config"
+4. Internamente, en la raíz del classpath
+
+Una vez más, esta lista está en orden de precedencia. Es decir, un archivo `application.properties` en un subdirectorio /config anulará las mismas propiedades establecidas en un archivo `application.properties` en el classpath de la aplicación.
+
+Además, si tenemos un `application.properties` y `application.yml` uno al lado del otro en el mismo nivel de prioridad, las propiedades en `application.yml` anularán las de `application.properties`.
+
+
+
+
+
+
 
 ## Seguridad en la aplicación
 
