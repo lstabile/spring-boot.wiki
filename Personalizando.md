@@ -4,6 +4,18 @@ Spring Boot nos permite sobreescribir la autoconfiguración que trae por defecto
 
 Si la autoconfiguración nos brinda lo que necesitamos, es la mejor opción dado que no tenemos que perder tiempo manteniendo código que en definitiva terminará haciendo lo mismo que hace por defecto. Esto no siempre sucede y un claro ejemplo es cuando hablamos de seguridad. Si bien Spring Boot proveé alguna configuración por defecto de seguridad, lo más probable es que quiéranos sobreescribirla para ajustarla a nuestras necesidades. Para ver como sobreescribir la autoconfiguración arrancaremos agregando Spring Security a nuestro proyecto. Luego de ver lo que obtenemos por defecto con la autoconfiguración sobreescribiremos la configuración se seguridad básica para ajustarla a nuestras necesidades. 
 
+## Externalizando la configuración con properties
+
+En cuestiones de seguridad por ejemplo es razonable que deseemos tener absoluto control de la configuración. Pero no tendría mucho sentido renunciar a la autoconfiguración solo para cambiar el puerto o el nivel de LOG. Por ejemplo si quisiéramos _setear_ la url de una base de datos sería razonable definirla como una _property_.
+
+Los _beans_ que Spring Boot configura automáticamente ofrecen más de 300 propiedades para ajustar. Cuando necesitamos ajustar la configuración, podemos especificar estas propiedades a través de variables de entorno, propiedades del sistema Java, JNDI, argumentos de línea de comandos o archivos de properties.
+
+Para comenzar con estas propiedades, tenemos un ejemplo muy sencillo y es el banner que Spring Boot emite de arte ascii cuando ejecuta la aplicación desde la línea de comandos. Si deseamos deshabilitar ese banner, podemos hacerlo configurando una propiedad llamada spring.main.show-banner en `false`.
+
+```console
+lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --spring.main.show-banner=false
+```
+
 ## Seguridad en la aplicación
 
 La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la aplicación sea muy sencilla. Agregamos al archivo `pom.xml` de nuestro proyecto la siguiente dependencia:
@@ -25,105 +37,6 @@ A continuación veremos como sobreescribir la configuración por defecto para po
 
 ## Configuración
 
-Sobreescribir la configuración es simplemente escribirla como si la configuración por defecto no existiera. Spring permite configuración por medio de clases Java, archivos XML, basadas en Groovy, entre otras. En nuestro caso vamos a utilizar clases Java por lo que definimos una clase extienda de `WebSecurityConfigurerAdapter` tal como vemos a continuación:
+Sobreescribir la configuración es simplemente escribirla como si la configuración por defecto no existiera. Spring permite configuración por medio de clases Java, archivos XML, basadas en Groovy, entre otras. 
 
-```java
-
-```
-
-`SecurityConfig` es una configuración básica de Spring Security. Sin embargo brinda lo que necesitamos en nuestro caso. El hecho de proveer esta configuración personalizada le estamos indicando a Spring Boot que omita la autoconfiguración y use esta configuración. Las clases de configuración que extiendan de `WebSecurityConfigurerAdapter` pueden sobreescribir dos diferentes métodos `configure()`. El primer `configure()` indica que las solicitudes a `/customers` (las cuales a los que los métodos de CustomerController están mapeados) requieren un usuario autenticado con el rol `READER`. Las otras solicitudes son de libre acceso para todos los usuarios. También asigna la url `/login` para la página de login. 
-
-Spring Security ofrece muchas opciones de autenticación, incluyendo autenticación yendo a una base de datos por medio de JDBC, LDAP y hasta almacenamiento en memoria. En nuestro caso iremos contra una base de datos via JPA. 
-
-El segundo `configure()` configura el servicio de los usuarios mediante el cual obtenemos la información de los mismos. Este puede ser cualquier clase que implemente la interfaz `UsersDetailsService` y es usado para buscar detalles de un usuario dado su `username`. En este caso hemos dado una implementación anónima que simplemente llama a `findOne()` de la clase CustomerRepository inyectado (el cual es Spring Data JPA repository interface). 
-
-El siguiente paso es definir el repositorio mediante el cual leeremos los usuarios almacenados en la base de datos.
-
-```java
-package uy.lstabile.paymentchain.customerapi.repository;
-
-import org.springframework.data.jpa.repository.JpaRepository;
-
-public interface ReaderRepository extends JpaRepository<Reader, String> {
-}
-```
-
-La pieza final del puzzle es la clase `Reader` que un simple `Entity` de JPA con unos pocos campos solo para capturar `username`, `fullname` y `password`. 
-
-```java
-package uy.lstabile.paymentchain.customerapi.model;
-
-import java.util.Arrays;
-import java.util.Collection;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
-
-@Entity
-public class Reader implements UserDetails {
-
-  private static final long serialVersionUID = 1L;
-
-  @Id
-  private String username;  ❶
-  private String fullname;  ❶
-  private String password;  ❶
-
-  public String getUsername() {
-    return username;
-  }
-
-  public void setUsername(String username) {
-    this.username = username;
-  }
-
-  public String getFullname() {
-    return fullname;
-  }
-
-  public void setFullname(String fullname) {
-    this.fullname = fullname;
-  }
-
-  public String getPassword() {
-    return password;
-  }
-
-  public void setPassword(String password) {
-    this.password = password;
-  }
-
-  // UserDetails methods
-
-  @Override
-  public Collection<? extends GrantedAuthority> getAuthorities() {
-    return Arrays.asList(new SimpleGrantedAuthority("READER"));
-  }
-
-  @Override
-  public boolean isAccountNonExpired() {
-    return true;
-  }
-
-  @Override
-  public boolean isAccountNonLocked() {
-    return true;
-  }
-
-  @Override
-  public boolean isCredentialsNonExpired() {
-    return true;
-  }
-
-  @Override
-  public boolean isEnabled() {
-    return true;
-  }
-}
-```
-
-Como vemos definimos que `username` es el identificador por medio de `@Id`. También debemos notar que `Reader` implementa la interfaz `UserDetails`. Esto hace posible que objetos de la clase `Reader` representen usuario en Spring Security. El método `getAuthorities()` es redefinido conceder autoridad siempre que el rol sea `READER`. Los otros, como ser `isAccountNonExpired()`, `isAccountNonLocked()`, `isCredentialsNonExpired()`, e `isEnabled()` han sido implementados para devolver siempre `true` de modo que la cuenta nunca expira, nunca se bloquea y nunca es revocada. 
-
-
+**Spring In Action sección 5.2**
