@@ -144,10 +144,23 @@ Hasta ahora hemos desarrollado la aplicación utilizando una base de datos embeb
 ```yml
 spring:
   datasource:
-    url: jdbc:postgres://localhost/customerapi
+    url: jdbc:postgresql://localhost/customerapi
     username: dbuser
     password: dbpass
 ```
+
+Va a ser necesario que agreguemos la siguiente dependencia al archivo `pom.xml`.
+
+```xml
+<dependency>
+    <groupId>org.postgresql</groupId>
+    <artifactId>postgresql</artifactId>
+    <scope>runtime</scope>
+</dependency>
+```
+
+En caso que no tengamos el manejador de bases de datos instalado y corriendo, en la en la siguiente sección mostramos como hacerlo con docker. Finalmente para levantar la aplicación hacemos como hasta ahora con `./mvnw spring-boot:run`.
+
 
 #### Levantar el manejador con docker
 
