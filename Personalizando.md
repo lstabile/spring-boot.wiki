@@ -72,7 +72,74 @@ lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --s
 
 ### Configurar logging
 
-Por defecto Spring Boot configura logging via _Logback_([http://logback.qos.ch/](http://logback.qos.ch/)) para loguear en la consola a nivel _INFO_. 
+Por defecto Spring Boot configura logging via _Logback_([http://logback.qos.ch/](http://logback.qos.ch/)) para loguear en la consola a nivel _INFO_. Para controlar de forma completa la configuración de Logback podemos crear el archivo `logback.xml` en la raíz del classpath (generalmente se deja en `src/main/resources`). A continuación mostramos un ejemplo que podemos usar.
+
+```xml
+<configuration>
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>
+        %d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n
+      </pattern>
+    </encoder>
+  </appender>
+
+  <logger name="root" level="INFO"/>
+
+  <root level="INFO">
+    <appender-ref ref="STDOUT" />
+  </root>
+</configuration>
+```
+
+Aparte del pattern que se usará para loguear, el resto es más o menos equivalente a la configuración que levantará la aplicación por defecto si no tuviéramos el archivo `logback.xml`. Pero editándolo podemos obtener el control absoluto del logging. Por detalles de lo que puede entrar en `logback.xml` debemos ir ala documentación publicada en [http://logback.qos.ch/](http://logback.qos.ch/). Aun así, los cambios más comunes que realizamos en una configuración de registro son cambiar los niveles de logging y quizás especificar un archivo donde se deben escribir los registros. Con las properties de configuración de Spring Boot, podemos realizar estos cambios sin tener que crear un archivo `logback.xml`.
+
+Para establecer los niveles de logging, creamos properties que tengan el prefijo `logging.level` seguido del nombre del logger para el que deseamos establecer el nivel de logging. Por ejemplo, supongamos que deseamos establecer el nivel de registro `root` en `WARN`, pero loguear los logs de `Spring Security` en el nivel `DEBUG`. Para eso debemos ingresar las siguientes entradas en el archivo `application.yml`.
+
+```yml
+logging:
+  level:
+    root: WARN
+    org:
+      springframework:
+        security: DEBUG
+```
+
+O podríamos unir el paquete de Spring Security en una única línea tal como vemos a continuación.
+
+```yml
+logging:
+  level:
+    root: WARN
+    org.springframework.security: DEBUG
+```
+
+En caso de que quiéranos escribir el log en un archivo específico (suponiendo que se tienen los permisos necesarios en el directorio indicado) podemos hacer uso de las propiedades `logging.path` y `logging.file` de la siguiente forma.
+
+```yml
+logging:
+  path: /var/logs/
+  file: customerapi.log
+  level:
+    root: WARN
+    org:
+      springframework:
+        security: DEBUG
+```
+
+Por defecto los archivos de logging rotarán una vez que alcancen los 10 MB de tamaño. Si aún necesitáramos el control total de la configuración y preferimos nombrar el archivo de configuración forma que no sea logback.xml, podemos especificar un nombre personalizado configurando la propiedad logging.config.
+
+```yml
+logging:
+  config:
+    classpath:logging-config.xml
+```
+
+Aunque normalmente no necesitamos cambiar el nombre del archivo de configuración, puede ser útil si deseamos utilizar dos configuraciones diferentes para diferentes perfiles de tiempo de ejecución.
+
+### Configurar un datasource
+
+
 
 ## Seguridad en la aplicación
 
