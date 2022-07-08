@@ -149,6 +149,65 @@ spring:
     password: dbpass
 ```
 
+#### Levantar el manejador con docker
+
+Previo a ejecutar la aplicación vamos a descargar la imagen de `docker`, crear un volumen nominado para el manejador y la contenerizamos con `docker run`. En caso de recibir desde consola el error `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?` ejecutamos lo siguiente:
+
+```console
+lulu:customer-api lstabile$ docker info
+Client:
+ Context:    default
+ Debug Mode: false
+
+Server:
+ERROR: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+errors pretty printing info
+lulu:customer-api lstabile$ docker-machine restart
+```
+
+Si no lo hemos hecho antes, es necesario vincular el cliente de Docker (Docker CLI) con Docker Engine utilizando Docker Machine. Lo hacemos con `eval $(docker-machine env)`. Solamente con docker-machine env podemos ver la configuración.
+
+```console
+lulu:customer-api lstabile$ docker-machine env
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://192.168.99.101:2376"
+export DOCKER_CERT_PATH="/Users/lstabile/.docker/machine/machines/default"
+export DOCKER_MACHINE_NAME="default"
+# Run this command to configure your shell: 
+# eval $(docker-machine env)
+``` 
+
+Podemos ejecutar `docker info` para verificar que el demonio de docker esté levantado y que el cliente esté apuntando a él. Retomamos lo mencionado anteriormente y vamos a descargar postgres, creamos el volumen nominado y levantamos el manejador.
+
+```console
+lulu:customer-api lstabile$ docker pull postgres
+Using default tag: latest
+latest: Pulling from library/postgres
+b85a868b505f: Pull complete 
+b53bada42f30: Pull complete 
+303bde9620f5: Pull complete 
+5c32c0c0a1b9: Pull complete 
+302630a57c06: Pull complete 
+ddfead4dfb39: Pull complete 
+03d9917b9309: Pull complete 
+4bb0d8ea11e0: Pull complete 
+cb69a02914fd: Pull complete 
+295e6398825d: Pull complete 
+aadcad7a2f3d: Pull complete 
+e69648da3f43: Pull complete 
+4f430e112473: Pull complete 
+Digest: sha256:4ba3b78788bb284687376b9c1e0565b245375ddee0fe14cef25e315b6bd88b1a
+Status: Downloaded newer image for postgres:latest
+docker.io/library/postgres:latest
+lulu:customer-api lstabile$ docker volume create --name postgres_data
+postgres_data
+lulu:customer-api lstabile$ docker run -d -p 5432:5432 \
+  -v postgres_data:/var/lib/postgresql/data \
+  -e POSTGRES_USER=dbuser \
+  -e POSTGRES_PASSWORD=dbpass \
+  --name=postgres postgres
+00135a74f24d0bc721b1132b89afa36f44847dcdd1be8f880115735fb514cc45
+```
 
 ## Seguridad en la aplicación
 
