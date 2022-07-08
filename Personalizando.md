@@ -62,10 +62,17 @@ Una vez más, esta lista está en orden de precedencia. Es decir, un archivo `ap
 Además, si tenemos un `application.properties` y `application.yml` uno al lado del otro en el mismo nivel de prioridad, las propiedades en `application.yml` anularán las de `application.properties`.
 
 
+### Configurar el servidor embebido
 
+Cuando ejecutamos la aplicación Spring Boot desde línea de comandos, la misma levanta un servidor embebido (Tomcat por defecto) el cual escucha en el puerto 8080. Esto es adecuado por lo general pero se vuelve problemático en la medida que queramos tener varias aplicaciones Spring Boot ejecutando al mismo tiempo dado que se produciría una colisión de puertos. Si esta es la situación podemos establecer por medio de la property `server.port` el puerto donde escucha el servidor embebido de la siguiente manera (o cualquier equivalente como ser `application.properties`, `application.yml` o variable de entorno para que el cambio sea más "permanente").
 
+```console
+lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --server.port=8000
+```
 
+### Configurar logging
 
+Por defecto Spring Boot configura logging via _Logback_([http://logback.qos.ch/](http://logback.qos.ch/)) para loguear en la consola a nivel _INFO_. 
 
 ## Seguridad en la aplicación
 
