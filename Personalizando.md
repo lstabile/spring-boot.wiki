@@ -159,7 +159,24 @@ Va a ser necesario que agreguemos la siguiente dependencia al archivo `pom.xml`.
 </dependency>
 ```
 
-En caso que no tengamos el manejador de bases de datos instalado y corriendo, en la en la siguiente sección mostramos como hacerlo con docker. Finalmente para levantar la aplicación hacemos como hasta ahora con `./mvnw spring-boot:run`.
+En caso que no tengamos el manejador de bases de datos instalado y corriendo, en la en la siguiente sección mostramos como hacerlo con docker.  Es importante que exista la base de datos por lo que si no existe vamos al `psql` y ejecutamos `create database customerapi;`. Finalmente para levantar la aplicación hacemos como hasta ahora con `./mvnw spring-boot:run`.
+
+```psql
+dbuser=# create database customerapi;
+CREATE DATABASE
+dbuser=# \l
+                               List of databases
+    Name     | Owner  | Encoding |  Collate   |   Ctype    | Access privileges 
+-------------+--------+----------+------------+------------+-------------------
+ customerapi | dbuser | UTF8     | en_US.utf8 | en_US.utf8 | 
+ dbuser      | dbuser | UTF8     | en_US.utf8 | en_US.utf8 | 
+ postgres    | dbuser | UTF8     | en_US.utf8 | en_US.utf8 | 
+ template0   | dbuser | UTF8     | en_US.utf8 | en_US.utf8 | =c/dbuser        +
+             |        |          |            |            | dbuser=CTc/dbuser
+ template1   | dbuser | UTF8     | en_US.utf8 | en_US.utf8 | =c/dbuser        +
+             |        |          |            |            | dbuser=CTc/dbuser
+(5 rows)
+```
 
 
 #### Levantar el manejador con docker
