@@ -139,14 +139,16 @@ Aunque normalmente no necesitamos cambiar el nombre del archivo de configuració
 
 ### Configurar un datasource
 
-Hasta ahora hemos desarrollado la aplicación utilizando una base de datos embebida H2. Para utilizar un manejado de base de datos simplemente configuramos la URL y las credenciales para su base de datos a través de `properties`. Por ejemplo, si utilizamos una base de datos Postgres, su archivo application.yml podría ser como el que vemos a continuación.
+Hasta ahora hemos desarrollado la aplicación utilizando una base de datos embebida H2. Para utilizar un manejado de base de datos simplemente configuramos la URL y las credenciales para su base de datos a través de `properties`. Por ejemplo, si utilizamos una base de datos Postgres, su archivo application.properties podría ser como el que vemos a continuación.
 
-```yml
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost/customerapi
-    username: dbuser
-    password: dbpass
+```properties
+spring.jpa.generate-ddl=true
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+spring.datasource.url=jdbc:postgresql://192.168.99.101/customerapi
+spring.datasource.username=dbuser
+spring.datasource.password=dbpass
 ```
 
 Va a ser necesario que agreguemos la siguiente dependencia al archivo `pom.xml`.
