@@ -224,6 +224,15 @@ lulu:customer-api lstabile$ docker run -d -p 5432:5432 \
 
 Con el comando `docker exec -it postgres "psql" "--username=dbuser" "--dbname=dbuser"` podemos acceder al contenedor de postgres y al cliente del manejador de base de datos. Con `\du` podemos ver todos los usuarios y con `\l` el listado de las bases de datos.
 
+En este caso debemos tener en cuenta que la url de la base de datos debe ser la IP de docker que la obtenemos de la variable de entorno `DOCKER_HOST` por medio del comando `docker-machine env`. Por ejemplo si la misma vale `DOCKER_HOST="tcp://192.168.99.101:2376"` en el application.properties debemos agregar:
+
+```properties
+spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.PostgreSQLDialect
+spring.datasource.url=jdbc:postgresql://192.168.99.101/customerapi
+spring.datasource.username=dbuser
+spring.datasource.password=dbpass
+```
+
 ## Seguridad en la aplicación
 
 La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la aplicación sea muy sencilla. Agregamos al archivo `pom.xml` de nuestro proyecto la siguiente dependencia:
