@@ -209,6 +209,8 @@ lulu:customer-api lstabile$ docker run -d -p 5432:5432 \
 00135a74f24d0bc721b1132b89afa36f44847dcdd1be8f880115735fb514cc45
 ```
 
+Con el comando `docker exec -it postgres "psql" "--username=dbuser" "--dbname=dbuser"` podemos acceder al contenedor de postgres y al cliente del manejador de base de datos. Con `\du` podemos ver todos los usuarios y con `\l` el listado de las bases de datos.
+
 ## Seguridad en la aplicación
 
 La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la aplicación sea muy sencilla. Agregamos al archivo `pom.xml` de nuestro proyecto la siguiente dependencia:
