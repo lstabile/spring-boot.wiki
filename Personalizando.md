@@ -252,6 +252,8 @@ spring.datasource.username=dbuser
 spring.datasource.password=dbpass
 ```
 
+Para que todo funcione debemos crear la base de datos `customerapi` con el comando ``. Luego podemos conectarnos a esa base de datos con el comando `connect customerapi` (o `\c customerapi` de forma abreviada). Con `\dt` podemos ver las tablas de la base 
+
 ## Seguridad en la aplicación
 
 La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la aplicación sea muy sencilla. Agregamos al archivo `pom.xml` de nuestro proyecto la siguiente dependencia:
