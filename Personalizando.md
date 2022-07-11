@@ -252,7 +252,7 @@ spring.datasource.username=dbuser
 spring.datasource.password=dbpass
 ```
 
-Para que todo funcione debemos crear la base de datos `customerapi` con el comando ``. Luego podemos conectarnos a esa base de datos con el comando `connect customerapi` (o `\c customerapi` de forma abreviada). Con `\dt` podemos ver las tablas de la base 
+Para que todo funcione debemos crear la base de datos `customerapi` con el comando `create database customerapi;`. Luego podemos conectarnos a esa base de datos con el comando `connect customerapi` (o `\c customerapi` de forma abreviada). Con `\dt` podemos ver las tablas de la base.  
 
 En caso de que usemos directamente la base de datos definida en el datasource para pruebas, si en las mismas referenciamos ciertos recursos por `id` por ejemplo tenemos el problema que los mismos al ser autogenerados a nivel de base de datos, los mismos van a ir cambiando. Podríamos capturar en cada `POST` el `id` creado utilizando lo siguiente manera con `andReturn()`, almacenarlo en `MvcResult` y luego construir el objeto con `new ObjectMapper().readValue(json, Customer.class)` y obtener el `id` creado.
 
@@ -273,7 +273,7 @@ MvcResult resultGet = mockMvc.perform(
         long id = customer.getId();
 ```
 
-Otra forma más sencilla es anotar la clase de pruebas con `@AutoConfigureTestDatabase(replace = Replace.ANY)` para configurar una base de datos de prueba para usar en lugar del origen de datos definido por la aplicación o configurado automáticamente. De este modo siempre se inicia una base de prueba y no es necesario hacer seguimiento de los `id`s para consultarlos.
+Otra forma, quizás más sencilla puede ser anotar la clase de pruebas con `@AutoConfigureTestDatabase(replace = Replace.ANY)` para configurar una base de datos de prueba para usar en lugar del origen de datos definido por la aplicación o la configurada automáticamente. De este modo siempre se inicia una base de prueba y no es necesario hacer seguimiento de los `id` como arriba porque siempre se van a generar a partir de `1`.
 
 ## Seguridad en la aplicación
 
