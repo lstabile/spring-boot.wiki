@@ -254,6 +254,27 @@ spring.datasource.password=dbpass
 
 Para que todo funcione debemos crear la base de datos `customerapi` con el comando ``. Luego podemos conectarnos a esa base de datos con el comando `connect customerapi` (o `\c customerapi` de forma abreviada). Con `\dt` podemos ver las tablas de la base 
 
+En caso de que usemos directamente la base de datos definida en el datasource para pruebas, si en las mismas referenciamos ciertos recursos por `id` por ejemplo tenemos el problema que los mismos al ser autogenerados a nivel de base de datos, los mismos van a ir cambiando. Podríamos capturar en cada `POST` el `id` creado utilizando lo siguiente manera con `andReturn()`, almacenarlo en `MvcResult` y luego construir el objeto con `new ObjectMapper().readValue(json, Customer.class)` y obtener el `id` creado.
+
+```java
+MvcResult resultGet = mockMvc.perform(
+    post("/customers/")
+        .content(asJsonString(new Customer("name", "phone")))
+        .contentType(MediaType.APPLICATION_JSON)
+        .accept(MediaType.APPLICATION_JSON))
+        .andDo(print())
+        .andExpect(status().isCreated())
+        .andReturn();
+
+        String json = resultPost.getResponse().getContentAsString();
+
+        Customer customer = new ObjectMapper().readValue(json, Customer.class);
+
+        long id = customer.getId();
+```
+
+Otra forma más sencilla es anotar la clase de pruebas con `@AutoConfigureTestDatabase(replace = Replace.ANY)` para configurar una base de datos de prueba para usar en lugar del origen de datos definido por la aplicación o configurado automáticamente. De este modo siempre se inicia una base de prueba y no es necesario hacer seguimiento de los `id`s para consultarlos.
+
 ## Seguridad en la aplicación
 
 La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la aplicación sea muy sencilla. Agregamos al archivo `pom.xml` de nuestro proyecto la siguiente dependencia:
