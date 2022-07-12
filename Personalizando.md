@@ -300,7 +300,7 @@ Sobreescribir la configuración es simplemente escribirla como si la configuraci
 
 **Spring In Action sección 5.2**
 
-# Comandos útiles Posgresql
+# Comandos útiles Postgresql
 
 | Comando | Información adicional |
 |:--------|:----------------------|
