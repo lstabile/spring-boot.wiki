@@ -288,6 +288,35 @@ MvcResult resultGet = mockMvc.perform(
 
 Otra forma puede ser anotar la clase de pruebas con `@AutoConfigureTestDatabase(replace = Replace.ANY)` para configurar una base de datos de "prueba" para usar, en lugar del origen de datos definido por la aplicación o la configurada automáticamente. De este modo siempre se inicia una base para pruebas y no es necesario hacer seguimiento de los `id` como arriba porque siempre se van a generar a partir de `1`. Esto es porque entre corridas la base de prueba se instancia como nuevas.
 
+### Configurar con perfiles
+
+Cuando las aplicaciones son desplegadas en distintos ambientes, generalmente hay ciertas particularidades en la configuración que van a diferir dependiendo del mismo ambiente. Por ejemplo los detalles de las conexiones a las bases de datos van a ser distintos en un ambiente de desarrollo que en el ambiente de producción. Considerando esto, Spring Framework introdujo soporte para la configuración basada en perfiles. Los perfiles son un tipo de configuración condicional en la que se usan o se ignoran diferentes beans o clases de configuración en función de qué perfiles están activos en tiempo de ejecución
+
+Por ejemplo supongamos que la configuración de seguridad para el ambiente de producción esta definida en una clase de configuración llamada `SecurityConfig` para producción, pero para desarrollo es suficiente la configuración por defecto. Para estos casos podríamos anotar la clase `SecurityConfig` con `@Profile("production")` tal como vemos a continuación:
+
+```java
+@Profile("production")
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
+    ...    
+}
+```
+
+La anotación `@Profile` utilizada acá requiere que el perfil de `production` este activo en tiempo de ejecución para que se aplique esta configuración. Si el perfil de `production` no está activo, esta configuración se ignorará y, a falta de otra configuración de seguridad superior, se aplicará la configuración de seguridad configurada por defecto.
+
+Los perfiles se pueden activar configurando la propiedad `spring.profiles.active` usando cualquiera de los medios disponibles para configurar cualquier otra propiedad de configuración. Por ejemplo, podría activar el perfil de `production` ejecutando la aplicación en la línea de comando de esta manera:
+
+```console
+lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=production
+```
+
+También podríamos usar cualquiera de las opciones vista hasta ahora como ser agregar la propiedad `spring.profiles.active` al archivo `application.yml` por mencionar alguna otra. 
+
+Debido a que Spring Boot se configura automáticamente, sería muy inconveniente escribir una configuración explícita solo para que pueda tener un lugar para colocar `@Profile`. Afortunadamente, Spring Boot admite perfiles para propiedades establecidas en application.properties y application.yml. Para demostrar las propiedades según cierto perfil, vamos a configurar los logs de forma diferente tanto en producción como en desarrollo. En producción, solo nos interesan las entradas en el nivel `WARN` superior mientras que en desarrollo nos interesa a partir de `DEBUG`. Todo lo que necesitamos es crear archivos de configuración separados para cada entorno. 
+
+#TODO: WORKING WITH PROFILE-SPECIFIC PROPERTIES FILES pg 207. 
+
 ## Seguridad en la aplicación
 
 La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la aplicación sea muy sencilla. Agregamos al archivo `pom.xml` de nuestro proyecto la siguiente dependencia:
