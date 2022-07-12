@@ -161,6 +161,19 @@ Va a ser necesario que agreguemos la siguiente dependencia al archivo `pom.xml`.
 </dependency>
 ```
 
+Por lo general no necesitamos especificar el controlador JDBC; Spring Boot puede averiguarlo a partir de la URL de la base de datos. Pero si surge algún problema podemos intentar establecer la propiedad spring.datasource.driver-class-name tal como vemos a continuación:
+
+```console
+spring.jpa.generate-ddl=true
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+spring.datasource.url=jdbc:postgresql://192.168.99.101/customerapi
+spring.datasource.username=dbuser
+spring.datasource.password=dbpass
+spring.datasource.driver-class-name=org.postgresql.Driver
+```
+
 En caso que no tengamos el manejador de bases de datos instalado y corriendo, en la en la siguiente sección mostramos como hacerlo con docker.  Es importante que exista la base de datos por lo que si no existe vamos al `psql` y ejecutamos `create database customerapi;`. Finalmente para levantar la aplicación hacemos como hasta ahora con `./mvnw spring-boot:run`.
 
 ```psql
