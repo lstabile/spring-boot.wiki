@@ -163,7 +163,7 @@ Va a ser necesario que agreguemos la siguiente dependencia al archivo `pom.xml`.
 
 Por lo general no necesitamos especificar el controlador JDBC; Spring Boot puede averiguarlo a partir de la URL de la base de datos. Pero si surge algún problema podemos intentar establecer la propiedad spring.datasource.driver-class-name tal como vemos a continuación:
 
-```console
+```properties
 spring.jpa.generate-ddl=true
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
