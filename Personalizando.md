@@ -337,8 +337,39 @@ Mientras tanto, cualquier propiedad que no sea específica de ningún perfil o q
 
 #### Configuración de múltiples perfiles en archivo yaml
 
+Si utilizamos el archivo de configuración `application.yml` para las propiedades de configuración, podríamos seguir una convención de nomenclatura similar a la de los archivos de propiedades. Es decir, podemos crear archivos YAML cuyos nombres sigan un patrón de "aplicación-{perfil}.yml" y continuar colocando las propiedades sin perfil en el archivo `application.yml`.
 
+Adicionalmente con YAML tenemos la opción de expresar las propiedades de configuración para todos los perfiles en un solo archivo `application.yml`. Por ejemplo, la configuración de logging que queremos la podemos declarar como vemos a continuación:
 
+```yml
+logging:
+  level:
+    root: INFO
+
+---
+
+spring:
+  profiles: dev
+
+logging:
+  level:
+    root: DEBUG
+
+---
+
+spring:
+  profiles: prod
+
+logging:
+  path: /tmp/
+  file: customerapi.log
+  level:
+    root: WARN
+```
+
+Como podemos ver, el archivo `application.yml` está dividido en tres secciones por un conjunto de guiones triples (---). Las secciones segunda y tercera especifican un valor para `spring.profiles`. Esta propiedad indica a qué perfil se aplican las propiedades tal sección. Las propiedades definidas en la segunda sección se aplican al desarrollo porque establece `spring.profiles` en `dev` mientas que la última tiene establece `spring.profiles` en `prod`, lo que la hace aplicable cuando el perfil de `prod` está activo.
+
+Por otro lado, en la primera sección no especificamos un valor para `spring.profiles`, por lo que sus propiedades son comunes a todos los perfiles o son valores predeterminados si el perfil activo no tiene establecidas esas las propiedades.
 
 ## Seguridad en la aplicación
 
