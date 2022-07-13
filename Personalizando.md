@@ -347,18 +347,14 @@ logging:
     root: INFO
 
 ---
-
-spring:
-  profiles: dev
+spring.config.activate.on-profile: dev
 
 logging:
   level:
     root: DEBUG
 
 ---
-
-spring:
-  profiles: prod
+spring.config.activate.on-profile: prod
 
 logging:
   path: /tmp/
@@ -367,9 +363,9 @@ logging:
     root: WARN
 ```
 
-Como podemos ver, el archivo `application.yml` está dividido en tres secciones por un conjunto de guiones triples (---). Las secciones segunda y tercera especifican un valor para `spring.profiles`. Esta propiedad indica a qué perfil se aplican las propiedades tal sección. Las propiedades definidas en la segunda sección se aplican al desarrollo porque establece `spring.profiles` en `dev` mientas que la última tiene establece `spring.profiles` en `prod`, lo que la hace aplicable cuando el perfil de `prod` está activo.
+Como podemos ver, el archivo `application.yml` está dividido en tres secciones por un conjunto de guiones triples (---). La segunda y tercera sección especifican un valor para `spring.config.activate.on-profile`. Esta propiedad indica a qué perfil se aplican las propiedades de esa sección. 
 
-Por otro lado, en la primera sección no especificamos un valor para `spring.profiles`, por lo que sus propiedades son comunes a todos los perfiles o son valores predeterminados si el perfil activo no tiene establecidas esas las propiedades.
+Por otro lado, en la primera sección no especificamos un valor para `spring.config.activate.on-profile`, por lo que sus propiedades son comunes a todos los perfiles o son valores predeterminados si el perfil activo no tiene establecidas esas las propiedades.
 
 ## Seguridad en la aplicación
 
