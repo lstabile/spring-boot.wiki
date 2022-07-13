@@ -328,8 +328,8 @@ logging.level.root=DEBUG
 Para el de producción, `application-prod.properties` configuraríamos el registro para estar en el nivel `WARN` y para escribiríamos en un archivo de log.
 
 ```properties
-logging.path=/var/logs/
-logging.file=customerapi.log
+logging.file.path=/var/logs/
+logging.file.name=customerapi.log
 logging.level.root=WARN
 ```
 
@@ -357,8 +357,9 @@ logging:
 spring.config.activate.on-profile: prod
 
 logging:
-  path: /tmp/
-  file: customerapi.log
+  file:
+    path: /tmp/
+    name: customerapi.log
   level:
     root: WARN
 ```
