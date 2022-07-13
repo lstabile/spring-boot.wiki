@@ -290,12 +290,12 @@ Otra forma puede ser anotar la clase de pruebas con `@AutoConfigureTestDatabase(
 
 ### Configurar con perfiles
 
-Cuando las aplicaciones son desplegadas en distintos ambientes, generalmente hay ciertas particularidades en la configuración que van a diferir dependiendo del mismo ambiente. Por ejemplo los detalles de las conexiones a las bases de datos van a ser distintos en un ambiente de desarrollo que en el ambiente de producción. Considerando esto, Spring Framework introdujo soporte para la configuración basada en perfiles. Los perfiles son un tipo de configuración condicional en la que se usan o se ignoran diferentes beans o clases de configuración en función de qué perfiles están activos en tiempo de ejecución
+Cuando las aplicaciones son desplegadas en distintos ambientes, generalmente hay ciertas particularidades en la configuración que van a diferir dependiendo del mismo ambiente. Por ejemplo los detalles de las conexiones a las bases de datos van a ser distintos en un ambiente de desarrollo que en el ambiente de producción. Considerando ésto, Spring Framework introduce soporte para la configuración basada en perfiles. Los perfiles son un tipo de configuración condicional en la que se usan o se ignoran diferentes beans o clases de configuración en función de qué perfiles están activos en tiempo de ejecución
 
-Por ejemplo supongamos que la configuración de seguridad para el ambiente de producción esta definida en una clase de configuración llamada `SecurityConfig` para producción, pero para desarrollo es suficiente la configuración por defecto. Para estos casos podríamos anotar la clase `SecurityConfig` con `@Profile("production")` tal como vemos a continuación:
+Por ejemplo, supongamos que la configuración de seguridad para el ambiente de producción esta definida en una clase de configuración llamada `SecurityConfig`, pero para desarrollo es suficiente la configuración por defecto. Para estos casos podríamos anotar la clase `SecurityConfig` con `@Profile("prod")` tal como vemos a continuación:
 
 ```java
-@Profile("production")
+@Profile("prod")
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
@@ -303,19 +303,42 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 
-La anotación `@Profile` utilizada acá requiere que el perfil de `production` este activo en tiempo de ejecución para que se aplique esta configuración. Si el perfil de `production` no está activo, esta configuración se ignorará y, a falta de otra configuración de seguridad superior, se aplicará la configuración de seguridad configurada por defecto.
+La anotación `@Profile` utilizada acá requiere que el perfil de `prod` este activo en tiempo de ejecución para que se aplique esta configuración. Si el perfil de `prod` no está activo, esta configuración se ignorará y, a falta de otra configuración de seguridad superior, se aplicará la configuración de seguridad configurada por defecto.
 
-Los perfiles se pueden activar configurando la propiedad `spring.profiles.active` usando cualquiera de los medios disponibles para configurar cualquier otra propiedad de configuración. Por ejemplo, podría activar el perfil de `production` ejecutando la aplicación en la línea de comando de esta manera:
+Los perfiles se pueden activar configurando la propiedad `spring.profiles.active` usando cualquiera de los medios disponibles para configurar cualquier otra propiedad de configuración. Por ejemplo, podría activar el perfil de `prod` ejecutando la aplicación en la línea de comandos de esta manera:
 
 ```console
-lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=production
+lulu:customer-api lstabile$ java -jar target/customer-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
 ```
 
 También podríamos usar cualquiera de las opciones vista hasta ahora como ser agregar la propiedad `spring.profiles.active` al archivo `application.yml` por mencionar alguna otra. 
 
-Debido a que Spring Boot se configura automáticamente, sería muy inconveniente escribir una configuración explícita solo para que pueda tener un lugar para colocar `@Profile`. Afortunadamente, Spring Boot admite perfiles para propiedades establecidas en application.properties y application.yml. Para demostrar las propiedades según cierto perfil, vamos a configurar los logs de forma diferente tanto en producción como en desarrollo. En producción, solo nos interesan las entradas en el nivel `WARN` superior mientras que en desarrollo nos interesa a partir de `DEBUG`. Todo lo que necesitamos es crear archivos de configuración separados para cada entorno. 
+Debido a que Spring Boot se configura automáticamente, sería muy inconveniente escribir una configuración explícita en una clase solo para que podamos tener un lugar donde colocar `@Profile`. Afortunadamente, Spring Boot admite perfiles para propiedades establecidas en `application.properties` y `application.yml`. Para demostrar las propiedades según cierto perfil, vamos a configurar los logs de forma diferente tanto en producción como en desarrollo. En producción, solo nos interesan las entradas a partir de `WARN` y en desarrollo nos interesa a partir de `DEBUG`. Todo lo que necesitamos es crear archivos de configuración separados para cada entorno. 
 
-#TODO: WORKING WITH PROFILE-SPECIFIC PROPERTIES FILES pg 207. 
+#### Configuración de perfiles en archivos properties
+
+Si vamos a utilizar el archivo `application.properties` para expresar propiedades de configuración, podemos proporcionar propiedades específicas de cierto perfil creado archivos con el patrón `aplicación-{perfil}.properties`.
+
+Para el escenario de logging que mencionamos arriba, la configuración de desarrollo estaría en un archivo denominado application-dev.properties y contendría propiedades para el logging detallado escrito en la consola.
+
+```properties
+logging.level.root=DEBUG
+```
+
+Para el de producción, `application-prod.properties` configuraríamos el registro para estar en el nivel `WARN` y para escribiríamos en un archivo de log.
+
+```properties
+logging.path=/var/logs/
+logging.file=customerapi.log
+logging.level.root=WARN
+```
+
+Mientras tanto, cualquier propiedad que no sea específica de ningún perfil o que sirva como predeterminada (en caso de que una configuración específica del perfil no especifique lo contrario) puede seguir expresándose en el archivo `application.properties`.
+
+#### Configuración de múltiples perfiles en archivo yaml
+
+
+
 
 ## Seguridad en la aplicación
 
