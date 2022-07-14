@@ -456,7 +456,75 @@ Ya hemos visto como usar Spring Data JPA para la persistencia para todos los dat
 
 A continuación vamos a crear el objeto de dominio y la interfaz del repositorio que representa y conserva la información del usuario.
 
-##### DEFINING THE USER DOMAIN AND PERSISTENCE
+##### Definiendo el usuario en el dominio y su persistencia
+
+Cuando los usuarios se registran en la aplicación, generalmente, aparte del usuario y contraseña, otros datos son requeridos como ser dirección, correo y teléfono de contacto. Esta información es utilizada para varios propósitos que puede incluir campañas de marketing. Para almacenar esta información crearemos una clase `User` en el dominio de la aplicación con el siguiente contenido.
+
+```java
+package uy.lstabile.paymentchain.customerapi.entities;
+
+import java.util.Arrays;
+import java.util.Collection;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+
+@Entity
+@Data
+@NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
+@RequiredArgsConstructor
+public class User implements UserDetails {
+
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+
+    private final String username;
+    private final String password;
+    private final String email;
+    private final String phoneNumber;
+    private final String street;
+    private final String city;
+    private final String state;
+    private final String zip;
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return Arrays.asList(new SimpleGrantedAuthority("ROLE_USER"));
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+
+}
+```
 
 
 
