@@ -435,10 +435,20 @@ Lo que hace la clase de configuración es declarar un bean `PasswordEncoder`, qu
 
 Sin importar cual usemos (salvo `NoOpPasswordEncoder`) la clave en la base de datos nunca se decodifica. 
 
-Además del codificador de contraseñas, completaremos la clase `SecurityConfig` con más beans para definir los detalles de seguridad para nuestra aplicación. Comenzaremos configurando el repositorio de usuarios para poder manejar más de uno.
+Además del codificador de contraseñas, completaremos la clase `SecurityConfig` con más beans para definir los detalles de seguridad para nuestra aplicación. Comenzaremos configurando un _user store_ con fines de autenticación para poder manejar más de un usuario. Para esto debemos declarar un bean `UserDetailsService. La interfaz de `UserDetailsService` es relativamente simple e incluye solo un método que debe implementarse tal como vemos a continuación:
 
+```java
+public interface UserDetailsService { 
+    UserDetails loadUserByUsername(String username) throws UsernameNotFoundException;
+}
+```
 
+El método `loadUserByUsername()` recibe un `username` que es utilizado para buscar un objeto de tipo `UserDetails`. En caso de no encontrarse para el `username` indicado, el tira una excepción de tipo `UsernameNotFoundException`. Spring Security ofrece varias implementaciones listas para usar de `UserDetailsService`, incluidas las siguientes:
 
+* Un _user store_ por _JDBC_
+* Un _user store_ por _LDAP_
+
+O también podríamos crear nuestra propia implementación para satisfacer las necesidades de seguridad específicas cierta aplicación. A continuación veremos como hacerlo por _JDBC_ y _LDAP_. 
 
 # Comandos útiles Postgresql
 
