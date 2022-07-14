@@ -526,8 +526,22 @@ public class User implements UserDetails {
 }
 ```
 
+Lo primero que debemos notar es que además de definir conjunto de atributos del usuario, `User` implementa la interfaz `UserDetails` de Spring Security. Las implementaciones de `UserDetails` proporcionan información esencial del usuario para Spring Security como ser que autoridades se otorgan al usuario y si la cuenta del mismo está habilitada. El método `getAuthorities()` debería devolver una colección de autorizaciones otorgadas al usuario. Los diversos métodos `is*` devuelven un valor booleano para indicar si la cuenta del usuario está habilitada, bloqueada o vencida. Para la entidad `User`, el método `getAuthorities()` simplemente devolverá una colección que indica que todos los usuarios se les habrá otorgado la autoridad `ROLE_USER`. Y, al menos por ahora no necesitamos deshabilitar las cuentas de los usuarios, por lo que todos los métodos `is*` devolverán `true` para indicar que los usuarios están activos. Con la entidad `User` definida, ahora podemos definir la interfaz del repositorio de la siguiente manera:
+
+```java
+package uy.lstabile.paymentchain.customerapi.repository;
+
+import org.springframework.data.repository.CrudRepository;
+
+import uy.lstabile.paymentchain.customerapi.entities.User;
 
 
+public interface UserRepository extends CrudRepository<User, Long> {
+
+    User findByUsername(String username);
+
+}
+```
 
 
 
