@@ -532,9 +532,7 @@ Lo primero que debemos notar es que además de definir conjunto de atributos del
 package uy.lstabile.paymentchain.customerapi.repository;
 
 import org.springframework.data.repository.CrudRepository;
-
 import uy.lstabile.paymentchain.customerapi.entities.User;
-
 
 public interface UserRepository extends CrudRepository<User, Long> {
 
