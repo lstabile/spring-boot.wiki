@@ -456,6 +456,13 @@ Ya hemos visto como usar Spring Data JPA para la persistencia para todos los dat
 
 A continuación vamos a crear el objeto de dominio y la interfaz del repositorio que representa y conserva la información del usuario.
 
+##### DEFINING THE USER DOMAIN AND PERSISTENCE
+
+
+
+
+
+
 # Comandos útiles Postgresql
 
 | Comando | Información adicional |
