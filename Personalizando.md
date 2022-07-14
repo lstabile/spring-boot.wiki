@@ -400,9 +400,43 @@ Si bien es un buen comienzo, las necesidades de seguridad de la mayoría de las 
 
 Para conseguir lo de arriba tendremos que escribir configuración explícita de modo que anule la que nos brinda por defecto. Comenzaremos configurando un repositorio de usuarios para poder tener más de uno.
 
-### Configuración
+### Configuración repositorio de usuarios
 
 Sobreescribir la configuración es simplemente escribirla como si la configuración por defecto no existiera. Spring permite configuración por medio de clases Java, archivos XML, basadas en Groovy, entre otras. 
+
+Para comenzar, escribimos la clase de configuración que mostramos a continuación:
+
+```java
+package uy.lstabile.paymentchain.customerapi.security;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+public class SecurityConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+}
+```
+
+Lo que hace la clase de configuración es declarar un bean `PasswordEncoder`, que usamos tanto al crear nuevos usuarios como al autenticar a los usuarios al iniciar sesión. Usaremos en este caso `BCryptPasswordEncoder`, uno de los codificadores de contraseña proporcionados por Spring Security. A continuación listamos los codificadores disponibles: 
+
+* `BCryptPasswordEncoder` aplica codificación hash con bcrypt
+* `Pbkdf2PasswordEncoder` aplica codificación hash con PBKDF2
+* `SCryptPasswordEncoder` aplica codificación hash con Scrypt
+* `StandardPasswordEncoder` aplica codificación hash con SHA-256
+* `NoOpPasswordEncoder` no aplica codificación
+
+Sin importar cual usemos (salvo `NoOpPasswordEncoder`) la clave en la base de datos nunca se decodifica. 
+
+Además del codificador de contraseñas, completaremos la clase `SecurityConfig` con más beans para definir los detalles de seguridad para nuestra aplicación. Comenzaremos configurando el repositorio de usuarios para poder manejar más de uno.
+
 
 
 
