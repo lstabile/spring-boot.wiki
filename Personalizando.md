@@ -452,7 +452,9 @@ O también podríamos crear nuestra propia implementación para satisfacer las n
 
 #### Configuración de _user store_ por medio de _JDBC_
 
+Ya hemos visto como usar Spring Data JPA para la persistencia para todos los datos del sistema. Podríamos aprovechar este escenario para utilizar la autenticación por _JDBC_. De esta forma incluso podríamos aprovechar el repositorio Spring Data JPA que se usa para almacenar usuarios.
 
+A continuación vamos a crear el objeto de dominio y la interfaz del repositorio que representa y conserva la información del usuario.
 
 # Comandos útiles Postgresql
 
