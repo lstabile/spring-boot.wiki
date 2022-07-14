@@ -400,7 +400,7 @@ Si bien es un buen comienzo, las necesidades de seguridad de la mayoría de las 
 
 Para conseguir lo de arriba tendremos que escribir configuración explícita de modo que anule la que nos brinda por defecto. Comenzaremos configurando un repositorio de usuarios para poder tener más de uno.
 
-### Configuración repositorio de usuarios
+### Configuración de almacenes de usuarios
 
 Sobreescribir la configuración es simplemente escribirla como si la configuración por defecto no existiera. Spring permite configuración por medio de clases Java, archivos XML, basadas en Groovy, entre otras. 
 
@@ -445,10 +445,14 @@ public interface UserDetailsService {
 
 El método `loadUserByUsername()` recibe un `username` que es utilizado para buscar un objeto de tipo `UserDetails`. En caso de no encontrarse para el `username` indicado, el tira una excepción de tipo `UsernameNotFoundException`. Spring Security ofrece varias implementaciones listas para usar de `UserDetailsService`, incluidas las siguientes:
 
-* Un _user store_ por _JDBC_
-* Un _user store_ por _LDAP_
+* Almacen de usuarios (_user store_) por _JDBC_
+* Almacen de usuarios por _LDAP_
 
 O también podríamos crear nuestra propia implementación para satisfacer las necesidades de seguridad específicas cierta aplicación. A continuación veremos como hacerlo por _JDBC_ y _LDAP_. 
+
+#### Configuración de _user store_ por medio de _JDBC_
+
+
 
 # Comandos útiles Postgresql
 
