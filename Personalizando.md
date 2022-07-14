@@ -385,13 +385,26 @@ Compilamos el proyecto y ya tenemos una aplicación web segura. Si vamos a la ur
 Using generated security password: e94b52b3-8ac3-48a8-84e5-fa274e12e894
 ```
 
-A continuación veremos como sobreescribir la configuración por defecto. El objetivo podría ser definir una página de login personalizada o ir contra un servicio de autenticación en una _base de datos_ o _LDAP_.
+En definitiva, simplemente agregando la dependencia de arriba obtenemos las siguientes features de seguridad:
+
+* Todas las solicitudes HTTP (HTTP request) de la aplicación requieren autenticación
+* No se requieren roles o autoridades (authorities) específicas
+* La autenticación es solicitada con una página de inicio de sesión simple
+* Solo hay un usuario y el nombre del mismo es _user_
+
+Si bien es un buen comienzo, las necesidades de seguridad de la mayoría de las aplicaciones serán bastante diferentes de estas características de seguridad tan rudimentarias. Si queremos asegurar adecuadamente una aplicación deberemos configurar Spring Security para hacer lo siguiente:
+
+* Proporcionar una página de inicio de sesión que esté diseñada para coincidir con el estilo del sitio web
+* Proporcionar múltiples usuarios y habilitar una página de registro para que los nuevos clientes puedan registrarse
+* Aplicar diferentes reglas de seguridad para diferentes URLs. La página de inicio y las páginas de registro no deberían requerir autenticación.
+
+Para conseguir lo de arriba tendremos que escribir configuración explícita de modo que anule la que nos brinda por defecto. Comenzaremos configurando un repositorio de usuarios para poder tener más de uno.
 
 ### Configuración
 
 Sobreescribir la configuración es simplemente escribirla como si la configuración por defecto no existiera. Spring permite configuración por medio de clases Java, archivos XML, basadas en Groovy, entre otras. 
 
-**Spring In Action sección 5.2**
+
 
 # Comandos útiles Postgresql
 
