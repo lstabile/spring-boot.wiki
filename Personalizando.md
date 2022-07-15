@@ -565,7 +565,149 @@ public UserDetailsService userDetailsService(UserRepository userRepository) {
 
 El método `userDetailsService()` recibe un `UserRepository` como parámetro y devuelve una función lambda que toma como parámetro `username` y lo usa para invocar a `findByUsername()` del `UserRepository`. El método `loadByUsername()` tiene una regla simple: **nunca debe devolver un valor ** `null`. Por lo que si la llamada a `findByUsername()` de `UserRepository` devuelve `null`, la función lambda generará una excepción `UsernameNotFoundException` (definida por Spring Security). En caso contrario, se devolverá el Usuario encontrado.
 
+Ahora que tenemos el `UserDetailsService` personalizado que lee la información del usuario a través de un repositorio JPA, solo necesitamos hacer que que los usuarios ingresen a la base de datos. Debemos crear una página de registro para que los usuarios se registren en la aplicación.
 
+##### Registro de usuarios
+
+Aunque Spring Security maneja muchos aspectos de seguridad, no está directamente involucrado en el proceso de registro de usuarios, por lo que dependerá un poco de Spring MVC para manejar esa tarea. La clase `RegistrationController` que definimos a continuación presenta y procesa formularios de registro.
+
+```java
+package uy.lstabile.paymentchain.customerapi.security;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import uy.lstabile.paymentchain.customerapi.repository.UserRepository;
+import uy.lstabile.paymentchain.customerapi.security.model.RegistrationForm;
+
+@Controller
+@RequestMapping("/register")
+public class RegistrationController {
+
+    private UserRepository userRepository;
+    private PasswordEncoder passwordEncoder;
+
+    public RegistrationController(
+            UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @GetMapping
+    public String registerForm() {
+        return "registration";
+    }
+
+    @PostMapping
+    public String processRegistration(RegistrationForm form) {
+        userRepository.save(form.toUser(passwordEncoder));
+        return "redirect:/login";
+    }
+
+}
+```
+
+Como cualquier controlador Spring MVC, anotamos a `RegistrationController` con `@Controller` para designarlo como un controlador y marcarlo para el escaneo de componentes. También lo anotamos con `@RequestMapping` de modo que maneje las solicitudes a `/register`. La idea es que cuando llegue una solicitud `GET` para `/register` la misma será manejada por el método `registerForm()` que simplemente devolverá el nombre de la view de registro que será atendida por la siguiente plantilla de _Thymeleaf_.
+
+```html
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Customer API</title>
+  </head>
+
+  <body>
+    <h1>Register</h1>  
+
+    <form method="POST" th:action="@{/register}" id="registerForm">
+
+        <label for="username">Username: </label>
+        <input type="text" name="username"/><br/>
+
+        <label for="password">Password: </label>
+        <input type="password" name="password"/><br/>
+
+        <label for="confirm">Confirm password: </label>
+        <input type="password" name="confirm"/><br/>
+
+        <label for="fullname">Email: </label>
+        <input type="text" name="email"/><br/>
+
+        <label for="fullname">Phone: </label>
+        <input type="text" name="phone"/><br/>
+
+        <label for="street">Street: </label>
+        <input type="text" name="street"/><br/>
+
+        <label for="city">City: </label>
+        <input type="text" name="city"/><br/>
+
+        <label for="state">State: </label>
+        <input type="text" name="state"/><br/>
+
+        <label for="zip">Zip: </label>
+        <input type="text" name="zip"/><br/>
+
+        <input type="submit" value="Register"/>
+    </form>
+  </body>
+</html>
+```
+
+Cuando se envía el formulario, el método `processRegistration()` maneja la solicitud `POST`. Spring MVC vinculará los campos del formulario a un objeto `RegistrationForm` y los pasará al método `processRegistration()` para su procesamiento. `RegistrationForm` se define en la siguiente clase:
+
+```java
+package uy.lstabile.paymentchain.customerapi.security.model;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import lombok.Data;
+import uy.lstabile.paymentchain.customerapi.entities.User;
+
+@Data
+public class RegistrationForm {
+
+    private String username;
+    private String password;
+    private String email;
+    private String phone;
+    private String street;
+    private String city;
+    private String state;
+    private String zip;
+
+    public User toUser(PasswordEncoder passwordEncoder) {
+        return new User(
+                username, passwordEncoder.encode(password),
+                email, phone, street, city, state, zip);
+    }
+
+}
+```
+
+Como vemos `RegistrationForm` es una clase básica de _Lombok_ con un grupo de propiedades. El método `toUser()` usará esas propiedades para crear un nuevo objeto de tipo `User`, que es lo que guardará `processRegistration()`, usando el UserRepository inyectado.
+
+Notar también que `RegistrationController` se inyecta con un `PasswordEncoder`. Este es exactamente el mismo bean `PasswordEncoder` que declaramos anteriormente. Al procesar el envío de un formulario, `RegistrationController` lo pasa al método `toUser()`, que lo usa para codificar la contraseña antes de guardarla en la base de datos. De esta manera, la contraseña enviada se escribe en forma codificada y el `UserDetailsService` podrá autenticarlo con esa contraseña codificada.
+
+Tener en cuenta que para poder usar _Thymeleaf_ debemos agregar la siguiente dependencia en el archivo `pom.xml`.
+
+```xml
+<!-- Thymeleaf -->
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-thymeleaf</artifactId>
+</dependency>
+```
+
+A este punto solo nos queda un pequeño detalle. Por defecto, todas las solicitudes requieren autenticación; incluyendo las solicitudes de usuarios a registrarse por medio de la URL `/register`. A continuación veremos como interceptamos y aseguramos que los usuarios puedan registrarse y así solucionar esta situación del huevo y la gallina. 
+
+##### Protección de las solicitudes web
+
+5.3
 
 # Comandos útiles Postgresql
 
