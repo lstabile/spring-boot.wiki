@@ -526,7 +526,9 @@ public class User implements UserDetails {
 }
 ```
 
-Lo primero que debemos notar es que además de definir conjunto de atributos del usuario, `User` implementa la interfaz `UserDetails` de Spring Security. Las implementaciones de `UserDetails` proporcionan información esencial del usuario para Spring Security como ser que autoridades se otorgan al usuario y si la cuenta del mismo está habilitada. El método `getAuthorities()` debería devolver una colección de autorizaciones otorgadas al usuario. Los diversos métodos `is*` devuelven un valor booleano para indicar si la cuenta del usuario está habilitada, bloqueada o vencida. Para la entidad `User`, el método `getAuthorities()` simplemente devolverá una colección que indica que todos los usuarios se les habrá otorgado la autoridad `ROLE_USER`. Y, al menos por ahora no necesitamos deshabilitar las cuentas de los usuarios, por lo que todos los métodos `is*` devolverán `true` para indicar que los usuarios están activos. Con la entidad `User` definida, ahora podemos definir la interfaz del repositorio de la siguiente manera:
+Lo primero que debemos notar es que además de definir conjunto de atributos del usuario, `User` implementa la interfaz `UserDetails` de Spring Security. Las implementaciones de `UserDetails` proporcionan información esencial del usuario para Spring Security como ser que autoridades se otorgan al usuario y si la cuenta del mismo está habilitada. El método `getAuthorities()` debería devolver una colección de autorizaciones otorgadas al usuario. Los diversos métodos `is*` devuelven un valor booleano para indicar si la cuenta del usuario está habilitada, bloqueada o vencida. Para la entidad `User`, el método `getAuthorities()` simplemente devolverá una colección que indica que todos los usuarios se les habrá otorgado la autoridad `ROLE_USER`. Y, al menos por ahora no necesitamos deshabilitar las cuentas de los usuarios, por lo que todos los métodos `is*` devolverán `true` para indicar que los usuarios están activos. 
+
+Con la entidad `User` definida vamos a definir la interfaz del repositorio de la siguiente manera:
 
 ```java
 package uy.lstabile.paymentchain.customerapi.repository;
@@ -540,6 +542,28 @@ public interface UserRepository extends CrudRepository<User, Long> {
 
 }
 ```
+
+Además de las operaciones CRUD proporcionadas al extender CrudRepository, en `UserRepository` definimos el método `findByUsername()` que usaremos en `UserDetailsService` para buscar un usuario por `username`.
+
+Como vimos Spring Data JPA genera automáticamente la implementación de esta interfaz en tiempo de ejecución por lo que estamos listos para escribir un servicio `UserDetailsService` personalizado que use este repositorio.
+
+Como vimos, la interfaz `UserDetailsService` define un único método `loadUserByUsername()`. Eso significa que es una interfaz funcional y por lo tanto la podemos implementar como una función lambda (también lo podríamos hacer por medio de una clase que implemente la interfaz). Debido a que todo lo que necesitamos es que nuestro `UserDetailsService` personalizado delegue en `UserRepository`, podemos declararlo simplemente como un bean usando el siguiente método de configuración.
+
+```java
+@Bean
+public UserDetailsService userDetailsService(UserRepository userRepository) {
+  return username -> {
+    User user = userRepository.findByUsername(username);
+    if (user != null) {
+      return user;
+    }
+ 
+    throw new UsernameNotFoundException("User '" + username + "' not found");
+  };
+}
+```
+
+El método `userDetailsService()` recibe un `UserRepository` como parámetro y devuelve una función lambda que toma como parámetro `username` y lo usa para invocar a `findByUsername()` del `UserRepository`. El método `loadByUsername()` tiene una regla simple: **nunca debe devolver un valor ** `null`. Por lo que si la llamada a `findByUsername()` de `UserRepository` devuelve `null`, la función lambda generará una excepción `UsernameNotFoundException` (definida por Spring Security). En caso contrario, se devolverá el Usuario encontrado.
 
 
 
