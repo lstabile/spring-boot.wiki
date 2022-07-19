@@ -567,6 +567,22 @@ El método `userDetailsService()` recibe un `UserRepository` como parámetro y d
 
 Ahora que tenemos el `UserDetailsService` personalizado que lee la información del usuario a través de un repositorio JPA, solo necesitamos hacer que que los usuarios ingresen a la base de datos. Debemos crear una página de registro para que los usuarios se registren en la aplicación.
 
+En caso de usar manejador de base de datos Postgresql, no es posible definir una tabla `user` sin encerrarla entre comillas. En ese caso sesteamos la siguiente propiedad a true.
+
+```yml
+spring:
+  jpa:
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+```
+
+Otra alternativa puede ser renombrar la tabla, agregándole comillas desde la definición del `@Entity` de la siguiente manera:
+
+```java
+@Table(name="\"user\"")
+```
+
 ##### Registro de usuarios
 
 Aunque Spring Security maneja muchos aspectos de seguridad, no está directamente involucrado en el proceso de registro de usuarios, por lo que dependerá un poco de Spring MVC para manejar esa tarea. La clase `RegistrationController` que definimos a continuación presenta y procesa formularios de registro.
