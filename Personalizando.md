@@ -723,7 +723,27 @@ A este punto solo nos queda un pequeño detalle. Por defecto, todas las solicitu
 
 ##### Protección de las solicitudes web
 
-5.3
+Los requisitos de seguridad antes de realizar operaciones con `Customer`, pero la página de inicio de sesión y la página de registro deberían estar disponibles para usuarios no autenticados.
+
+Para configurar estas reglas de seguridad, necesitaremos declarar un bean `SecurityFilterChain`. El siguiente método `@Bean` muestra una declaración del bean `SecurityFilterChain` mínima:
+
+```java
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http.build();
+    }
+```
+
+El método `filterChain()` recibe un objeto `HttpSecurity`, que se puede usar para configurar cómo manejar la seguridad a nivel web. Una vez que se establece la configuración de seguridad a través del objeto `HttpSecurity`, una llamada a `build()` crea un `SecurityFilterChain` que devolvemos desde el método bean. A continuación vemos algunas configuraciones que podemos hacer con `HttpSecurity`:
+
+* Exigir que se cumplan ciertas condiciones de seguridad antes de permitir que se atienda una solicitud
+* Configurar una página de inicio de sesión personalizada
+* Permitir que los usuarios cierren sesión en la aplicación
+* Configurar la protección contra falsificación de solicitudes entre sitios (cross-site request forgery protection que veremos más adelante)
+
+Interceptar solicitudes para garantizar que el usuario tenga la autoridad adecuada es una de las cosas más comunes para configurar `HttpSecurity`.
+
+
 
 # Comandos útiles Postgresql
 
