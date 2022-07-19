@@ -789,14 +789,17 @@ Una página de login personalizada es mucho mejor que la básica que viene por d
 ```java
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        return http.authorizeRequests()
-                .antMatchers("/customers").hasRole("USER")
-                .antMatchers("/", "/**").permitAll()
-                .and()
-                .formLogin()
-                .loginPage("/login")
-                .and()
-                .build();
+        http.antMatcher("/api/**")
+                .authorizeHttpRequests(authorize -> authorize
+                        .anyRequest().hasRole("USER"))
+                .httpBasic(withDefaults());
+
+        http.authorizeRequests().antMatchers("/", "/**").permitAll();
+
+        http.formLogin()
+                .loginPage("/login");
+
+        return http.build();
     }
 ```
 
@@ -848,8 +851,7 @@ Finalmente, definimos la vista de la página de inicio de sesión. Debido a que 
 Algunas cosas clave a tener en cuenta sobre esta página de inicio de sesión son la ruta a la que se publica y los nombres de los campos de nombre de usuario y contraseña. Por defecto Spring Security espera solicitudes de inicio de sesión en `/login` y espera que los campos de nombre de usuario y contraseña se llamen `username` y `password`. De todos modos esto es configurable y lo podríamos personalizar de la siguiente forma donde se que Spring Security debe escuchar las solicitudes de `/authenticate` para manejar los inicio de sesión y los campos serían `user` y `pwd`.
 
 ```java
-  .and()
-    .formLogin()
+  http.formLogin()
       .loginPage("/login")
       .loginProcessingUrl("/authenticate")
       .usernameParameter("user")
@@ -859,8 +861,7 @@ Algunas cosas clave a tener en cuenta sobre esta página de inicio de sesión so
 Por defecto, un inicio de sesión exitoso llevará al usuario directamente a la página a la que estaba navegando cuando Spring Security determinó que necesitaba iniciar sesión. Si el usuario navegara directamente a la página de inicio de sesión, un inicio de sesión exitoso lo llevaría a la ruta raíz (por ejemplo, la página de inicio). Podríamos cambiar eso especificando una página de éxito predeterminada, como lo vemos a continuación:
 
 ```java
-  .and()
-    .formLogin()
+  http.formLogin()
       .loginPage("/login")
       .defaultSuccessUrl("/customers")
 ```
