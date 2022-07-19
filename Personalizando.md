@@ -782,6 +782,92 @@ Por más información invitamos a revisar la tabla 5.2 del libro Spring In Actio
 
 ##### Página de login personalizada
 
+Una página de login personalizada es mucho mejor que la básica que viene por defecto. Para reemplazarla, primero debemos indicarle a Spring Security en qué ruta estará nuestro login personalizado. Esto lo podemos hacer llamando a `formLogin()` en el objeto `HttpSecurity`, como vemos a continuación.
+
+```java
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http.authorizeRequests()
+                .antMatchers("/customers").hasRole("USER")
+                .antMatchers("/", "/**").permitAll()
+                .and()
+                .formLogin()
+                .loginPage("/login")
+                .and()
+                .build();
+    }
+```
+
+Tener en cuenta que antes de invocar `formLogin()`, debemos conectar esta sección de configuración y la sección anterior con una invocación al método `and()`. El método `and()` significa que ha terminado con la configuración de autorización y estamos listos para aplicar alguna configuración HTTP adicional. Usaremos `and()` varias veces a medida que comencemos nuevas secciones de configuración.
+
+La llamada a `loginPage()` designa la ruta donde estará la página login personalizada. Cuando Spring Security determine que el usuario no está autenticado lo redirigirá a esta ruta. Ahora debemos proporcionar un controlador que maneje las solicitudes en esa ruta. Dado que la página de inicio de sesión es bastante simple, necesitamos solamente una vista que declaramos por medio de un controlador en `WebConfig`. El siguiente método `addViewControllers()` configura el controlador de vista de la página de inicio de sesión junto con el controlador de vista que asigna "/" al controlador de inicio:
+
+```java
+@Override
+public void addViewControllers(ViewControllerRegistry registry) {
+  registry.addViewController("/").setViewName("home");
+  registry.addViewController("/login");
+}
+```
+
+Finalmente, definimos la vista de la página de inicio de sesión. Debido a que estamos utilizando Thymeleaf la plantilla de inicio de sesión queda como vemos a continuación:
+
+```html
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+      xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Customers API</title>
+  </head>
+ 
+  <body>
+    <h1>Login</h1>
+ 
+    <div th:if="${error}">
+      Unable to login. Check your username and password.
+    </div>
+ 
+    <p>New here? Click
+       <a th:href="@{/register}">here</a> to register.</p>
+ 
+    <form method="POST" th:action="@{/login}" id="loginForm">
+      <label for="username">Username: </label>
+      <input type="text" name="username" id="username" /><br/>
+ 
+      <label for="password">Password: </label>
+      <input type="password" name="password" id="password" /><br/>
+ 
+      <input type="submit" value="Login"/>
+    </form>
+  </body>
+</html>
+```
+
+Algunas cosas clave a tener en cuenta sobre esta página de inicio de sesión son la ruta a la que se publica y los nombres de los campos de nombre de usuario y contraseña. Por defecto Spring Security espera solicitudes de inicio de sesión en `/login` y espera que los campos de nombre de usuario y contraseña se llamen `username` y `password`. De todos modos esto es configurable y lo podríamos personalizar de la siguiente forma donde se que Spring Security debe escuchar las solicitudes de `/authenticate` para manejar los inicio de sesión y los campos serían `user` y `pwd`.
+
+```java
+  .and()
+    .formLogin()
+      .loginPage("/login")
+      .loginProcessingUrl("/authenticate")
+      .usernameParameter("user")
+      .passwordParameter("pwd")
+```
+
+Por defecto, un inicio de sesión exitoso llevará al usuario directamente a la página a la que estaba navegando cuando Spring Security determinó que necesitaba iniciar sesión. Si el usuario navegara directamente a la página de inicio de sesión, un inicio de sesión exitoso lo llevaría a la ruta raíz (por ejemplo, la página de inicio). Podríamos cambiar eso especificando una página de éxito predeterminada, como lo vemos a continuación:
+
+```java
+  .and()
+    .formLogin()
+      .loginPage("/login")
+      .defaultSuccessUrl("/customers")
+```
+
+Podríamos opcionalmente forzar al usuario a una página después de iniciar sesión, incluso si estaba navegando a otra (antes de iniciar sesión), pasando `true` como segundo parámetro a `defaultSuccessUrl`. 
+
+Iniciar sesión con nombre de usuario y contraseña es la forma más común de autenticarse en una aplicación web. Pero hay otras formas como veremos a continuación.
+
+##### Autenticación de terceros
 
 
 # Comandos útiles Postgresql
