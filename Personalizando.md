@@ -741,7 +741,46 @@ El método `filterChain()` recibe un objeto `HttpSecurity`, que se puede usar pa
 * Permitir que los usuarios cierren sesión en la aplicación
 * Configurar la protección contra falsificación de solicitudes entre sitios (cross-site request forgery protection que veremos más adelante)
 
-Interceptar solicitudes para garantizar que el usuario tenga la autoridad adecuada es una de las cosas más comunes para configurar `HttpSecurity`.
+Interceptar solicitudes para garantizar que el usuario tenga la autoridad adecuada es una de las cosas más comunes para configurar `HttpSecurity`. Debemos asegurar que las solicitudes a `/customers` estén disponibles solo para usuarios autenticados; las demás solicitudes debemos permitirlas para todos los usuarios. Con el siguiente bean logramos exactamente eso:
+
+```java
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http.authorizeRequests()
+                .antMatchers("/customers").hasRole("USER")
+                .antMatchers("/", "/**").permitAll()
+                .and()
+                .build();
+    }
+```
+
+La invocación a `AuthorizeRequests()` devuelve un objeto (`ExpressionUrlAuthorizationConfigurer.ExpressionInterceptUrlRegistry`) en el que podemos especificar rutas y patrones de URL, y los requisitos de seguridad para esas rutas. En este caso, especificamos las siguientes dos reglas de seguridad:
+
+* Las solicitudes `/customers` deben ser para usuarios con una autoridad otorgada de `ROLE_USER`. No incluimos el prefijo `ROLE_` en los roles pasados a hasRole() dado que será incluido por defecto
+* Todas las solicitudes serán permitidas a todos los usuarios 
+
+El orden de estas reglas es importante. Las reglas de seguridad declaradas primero tienen prioridad sobre las declaradas más abajo. Si intercambiáramos el orden de esas dos reglas de seguridad, todas las solicitudes tendrían `permitAll()` aplicado por lo que la regla para solicitudes de `/customers` no tendría efecto.
+
+Los métodos `hasRole()` y `permitAll()` son solo algunos de los métodos para declarar los requisitos de seguridad para las rutas. El listado completo de métodos los podemos encontrar en la tabla 5.1 del libro Spring in Action. 
+
+También podemos usar el método `access()` para proporcionar una expresión `SpEL` para declarar reglas de seguridad más potentes. Spring Security amplía SpEL para incluir varios valores y funciones específicos de seguridad. Usando el método `access()` junto con las expresiones `hasRole()` y `permitAll`, podríamos reescribir la configuración de `SecurityFilterChain` de la siguiente manera: 
+
+```java
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http
+                .authorizeRequests()
+                .antMatchers("/customers").access("hasRole('USER')")
+                .antMatchers("/", "/**").access("permitAll()")
+
+                .and()
+                .build();
+    }
+```
+
+Por más información invitamos a revisar la tabla 5.2 del libro Spring In Action. 
+
+##### Página de login personalizada
 
 
 
