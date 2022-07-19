@@ -768,13 +768,15 @@ También podemos usar el método `access()` para proporcionar una expresión `Sp
 ```java
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        return http
-                .authorizeRequests()
-                .antMatchers("/customers").access("hasRole('USER')")
-                .antMatchers("/", "/**").access("permitAll()")
+        http.antMatcher("/api/**")                                   
+		.authorizeHttpRequests(authorize -> authorize
+			.anyRequest().hasRole("USER")
+		)
+		.httpBasic(withDefaults());
 
-                .and()
-                .build();
+        http.authorizeRequests().antMatchers("/", "/**").permitAll();
+
+        return http.build();
     }
 ```
 
