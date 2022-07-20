@@ -2,7 +2,7 @@ La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la ap
 
 ```xml
 <dependency>
-    <groupId>org.springframework.boot</groupId>”
+    <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-security</artifactId>
 </dependency>
 ```
