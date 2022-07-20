@@ -1,5 +1,3 @@
-# Seguridad en la aplicación
-
 La autoconfiguración de Spring Boot hace que el manejo de la seguridad de la aplicación sea muy sencilla. Agregamos al archivo `pom.xml` de nuestro proyecto la siguiente dependencia:
 
 ```xml
