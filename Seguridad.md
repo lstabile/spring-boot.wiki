@@ -615,7 +615,7 @@ Una opción para proteger los servicios podría ser utilizar autenticación bás
 
 ```java
     @PostMapping
-    @PreAuthorize("#{hasRole('ADMIN')}")
+    @PreAuthorize("#{hasRole('USER')}")
     public ResponseEntity<EntityModel<Customer>> save(@RequestBody Customer input) {
         Customer customer = customerRepository.save(input);
 
@@ -637,9 +637,29 @@ protected void configure(HttpSecurity http) throws Exception {
 }
 ```
 
-De cualquier manera, la capacidad de enviar solicitudes /api requerirá que se proporcione credenciales que tengan autoridad "ROLE_ADMIN". Por ejemplo, al usar `curl`, las credenciales se pueden especificar con el parámetro `-u`, como se muestra aquí
+De cualquier manera, enviar solicitudes a /api requiere que se envíen credenciales que tengan autoridad "ROLE_USER". Por ejemplo, al usar `curl`, las credenciales las podemos especificar con `-u` vemos a continuación:
 
 
 ```console
 lulu:customer-api lstabile$ curl -v -X POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}' -u admin:password
 ```
+
+Si bien la autenticación básica HTTP funciona, requiere que el cliente y la API compartan el conocimiento común de las credenciales del usuario. Además, aunque las credenciales de HTTP Basic están codificadas en Base64 en el encabezado de la solicitud, si se interceptara de alguna manera la solicitud, las credenciales podrían obtenerse, decodificarse y usarse fácilmente para fines maliciosos. Si eso sucediera, sería necesario cambiar la contraseña, lo que requeriría una actualización y reautenticación de todos los clientes.
+
+¿Qué sucede si en lugar de requerir que el usuario se identifique en cada solicitud, la API solo solicita algún token que demuestre que está autorizado para acceder a los recursos? Esto sería más o menos como una entrada para un evento deportivo. Para ingresar al juego, la persona en los torniquetes no necesita saber quién eres; solo necesitan saber que tienes un boleto válido. Si es así, entonces se le permite el acceso.
+
+Así es más o menos cómo funciona la autorización de _OAuth 2_. Los clientes solicitan un token de acceso de un servidor de autorización, con el permiso expreso de un usuario. Ese token les permite interactuar con una API en nombre del usuario que autorizó al cliente. En cualquier momento, el token podría caducar o ser revocado, sin necesidad de cambiar la contraseña del usuario. En tales casos, el cliente solo necesitaría solicitar un nuevo token de acceso para poder continuar actuando en nombre del usuario.
+
+OAuth 2 es una especificación de seguridad muy rica que ofrece muchas formas de usarla. Para nuestros propósitos, nos centraremos en el flujo de obtener un token de acceso JSON Web Token (JWT). Para esto necesitamos:
+
+* _El servidor de autorización_: el trabajo de un servidor de autorización es obtener el permiso de un usuario en nombre de una aplicación cliente. Si el usuario otorga el permiso, el servidor de autorización otorga un token de acceso a la aplicación cliente que puede usar para obtener acceso autenticado a una API.
+* _El servidor de recursos_: es una API que está protegida por _OAuth 2_. Aunque el servidor de recursos es parte de la propia API, por el bien de la discusión, los dos a menudo se tratan como dos conceptos distintos. El servidor de recursos restringe el acceso a sus recursos a menos que la solicitud proporcione un token de acceso válido con el alcance de permiso necesario. 
+* _La aplicación cliente_: es una aplicación que quiere consumir una API pero necesita permiso para hacerlo. 
+* _El usuario_: es quién usa la aplicación cliente y otorga permiso a la aplicación para acceder a la API del servidor de recursos en su nombre.
+
+
+
+
+
+
+
