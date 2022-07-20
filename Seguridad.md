@@ -605,3 +605,26 @@ Cuando el usuario hace click en el botón, su sesión se borrará y se cerrará 
 En este caso, los usuarios son enviados a la página de inicio después de cerrar la sesión.
 
 # Evitando falsificación de solicitudes entre sitios (CSRF)
+
+
+# APIs seguras con OAuth 2
+
+Asegurar o proteger una API REST es diferente de proteger una aplicación web basada en navegador. Veremos a continuación _OAuth 2_, una especificación de autorización creada específicamente para la seguridad de APIs. 
+
+Una opción para proteger los servicios podría ser utilizar autenticación básica HTTP para los endpoints `/api`. Esto podríamos hacerlo agregando `@PreAuthorize` a los métodos del controlador vemos a continuación:
+
+```java
+    @GetMapping()
+    @PreAuthorize("#{hasRole('ADMIN')}")
+    public ResponseEntity<CollectionModel<EntityModel<Customer>>> list() {
+        List<EntityModel<Customer>> customerList = customerRepository.findAll().stream()
+                .map(assembler::toModel).collect(Collectors.toList());
+
+        CollectionModel<EntityModel<Customer>> collectionModel = CollectionModel.of(customerList,
+                linkTo(methodOn(CustomerController.class).list()).withSelfRel());
+
+        return new ResponseEntity<CollectionModel<EntityModel<Customer>>>(collectionModel, HttpStatus.OK);
+    }
+```
+
+
