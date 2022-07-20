@@ -614,17 +614,32 @@ Asegurar o proteger una API REST es diferente de proteger una aplicación web ba
 Una opción para proteger los servicios podría ser utilizar autenticación básica HTTP para los endpoints `/api`. Esto podríamos hacerlo agregando `@PreAuthorize` a los métodos del controlador vemos a continuación:
 
 ```java
-    @GetMapping()
+    @PostMapping
     @PreAuthorize("#{hasRole('ADMIN')}")
-    public ResponseEntity<CollectionModel<EntityModel<Customer>>> list() {
-        List<EntityModel<Customer>> customerList = customerRepository.findAll().stream()
-                .map(assembler::toModel).collect(Collectors.toList());
+    public ResponseEntity<EntityModel<Customer>> save(@RequestBody Customer input) {
+        Customer customer = customerRepository.save(input);
 
-        CollectionModel<EntityModel<Customer>> collectionModel = CollectionModel.of(customerList,
-                linkTo(methodOn(CustomerController.class).list()).withSelfRel());
+        EntityModel<Customer> entityModel = assembler.toModel(customer);
 
-        return new ResponseEntity<CollectionModel<EntityModel<Customer>>>(collectionModel, HttpStatus.OK);
+        return new ResponseEntity<EntityModel<Customer>>(entityModel, HttpStatus.CREATED);
     }
 ```
 
+O podemos proteger los endpoints en la configuración de seguridad la siguiente manera:
 
+```java
+@Override
+protected void configure(HttpSecurity http) throws Exception {
+  http
+    .authorizeRequests()
+      .antMatchers(HttpMethod.POST, "/api").hasRole("USER")
+      ...
+}
+```
+
+De cualquier manera, la capacidad de enviar solicitudes /api requerirá que se proporcione credenciales que tengan autoridad "ROLE_ADMIN". Por ejemplo, al usar `curl`, las credenciales se pueden especificar con el parámetro `-u`, como se muestra aquí
+
+
+```bash
+lulu:customer-api lstabile$ curl -v -X POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}' -u admin:password
+```
