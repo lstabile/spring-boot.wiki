@@ -640,6 +640,6 @@ protected void configure(HttpSecurity http) throws Exception {
 De cualquier manera, la capacidad de enviar solicitudes /api requerirá que se proporcione credenciales que tengan autoridad "ROLE_ADMIN". Por ejemplo, al usar `curl`, las credenciales se pueden especificar con el parámetro `-u`, como se muestra aquí
 
 
-```bash
+```console
 lulu:customer-api lstabile$ curl -v -X POST localhost:8080/customer -H 'Content-type:application/json' -d '{"name": "Luis", "phone": "098823864"}' -u admin:password
 ```
