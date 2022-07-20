@@ -870,8 +870,113 @@ Podríamos opcionalmente forzar al usuario a una página después de iniciar ses
 
 Iniciar sesión con nombre de usuario y contraseña es la forma más común de autenticarse en una aplicación web. Pero hay otras formas como veremos a continuación.
 
-##### Autenticación de terceros
+##### Autenticación por medio de terceros
 
+La idea de la autenticación por medio de terceros es que en lugar de solicitarle a un usuario que ingrese sus credenciales en una página de inicio de sesión de un sitio web, se le solicita que lo haga en otro sitio web como Facebook.
+
+Este tipo de autenticación se basa en _OAuth2_ u _OpenID Connect_ (_OIDC_). Aunque _OAuth2_ es una especificación de autorización, también se puede usar para realizar la autenticación a través de un sitio web de terceros. _OpenID Connect_ es otra especificación de seguridad que se basa en _OAuth2_ para formalizar la interacción que tiene lugar durante una autenticación de terceros.
+
+Para usar este tipo de autenticación debemos agregar la dependencia del starter del cliente de OAuth2 de la siguiente manera:
+
+```xml
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-oauth2-client</artifactId>
+</dependency>
+```
+
+Debemos configurar a continuación los detalles sobre uno o más servidores _OAuth2_ u _OpenID Connect_ contra los que deseamos autenticarnos. Spring Security admite el inicio de sesión con Facebook, Google, GitHub y Okta pero podríamos configurar otros clientes especificando algunas propiedades adicionales.
+
+Las propiedades que debemos configurar para que la aplicación actúe como un cliente _OAuth2/OpenID Connect_ son las siguientes:
+
+```yml
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          <nombre del proveedor>:
+            clientId: <identificador del cliente>
+            clientSecret: <token secreto>
+            scope: <lista de scopes separados por coma>
+```
+
+Por ejemplo si usaremos Facebook, el ID y el token secreto son las credenciales que identifican nuestra aplicación en Facebook. Podemos obtener un ID de cliente y un token secreto creando una nueva entrada para la aplicación en [https://developers.facebook.com/](https://developers.facebook.com/). La propiedad scope especifica el acceso que se otorgará a la aplicación. Por ejemplo aplicación podría tener acceso a la dirección de correo electrónico del usuario y a la información esencial de su perfil público. Quedaría como vemos a continuación:
+
+```yml
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          facebook:
+            clientId: <identificación del cliente en facebook>
+            clientSecret: <token secreto en facebook>
+            scope: email, public_profile
+```
+
+En nuestra aplicación esto es todo lo que necesitamos. Cuando el usuario intenta acceder a una página que requiere autenticación, el navegador lo redirigirá a Facebook. Si aún no ha iniciado sesión en Facebook será redirigido a la página de inicio de sesión de Facebook. Después de iniciar sesión en Facebook, se les pedirá que autoricen su aplicación y otorgue el alcance solicitado en _scope_. Finalmente, será redirigidos a nuestra aplicación, donde habrán sido autenticados. 
+
+Sin embargo, si quisiéramos personalizar la seguridad al declarar el bean `SecurityFilterChain`, entonces debemos habilitar el inicio de sesión de _OAuth2_ junto con el resto de la configuración de seguridad de la siguiente manera:
+
+```java
+@Bean
+public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+  return http
+    .authorizeRequests()
+      .mvcMatchers("/api").hasRole("USER")
+      .anyRequest().permitAll()
+    .and()
+      .formLogin()
+        .loginPage("/login") 
+    .and()
+      .oauth2Login()
+  ...
+    .and()
+    .build();
+}
+```
+
+También es posible ofrecer inicio de sesión de nombre de usuario y contraseña tradicional, y un inicio de sesión de terceros. En ese caso, podemos especificar la página de inicio de sesión con la siguiente configuración:
+
+```java
+.and()
+  .oauth2Login()
+    .loginPage("/login")
+```
+
+Esto hará que la aplicación lleve al usuario a la página de inicio de sesión de la aplicación, donde puede optar por iniciar sesión con su nombre de usuario y contraseña. Pero también puede proporcionar un enlace en esa misma página de inicio de sesión que le ofrece la posibilidad de iniciar sesión con Facebook. Dicho enlace estaría en la página de inicio de sesión como vemos a continuación:
+
+```html
+<a th:href="/oauth2/authorization/facebook">Sign in with Facebook</a>”
+```
+
+Ahora que tenemos el inicio de sesión, pasemos a cómo puede permitir que un usuario cierre misma. Para habilitar el cierre de sesión, simplemente necesitamos llamar al cierre de sesión en el objeto HttpSecurity de la siguiente manera:
+
+```java
+.and()
+  .logout()
+```
+
+Esto configura un filtro de seguridad que intercepta las solicitudes POST para `/logout`. Por lo tanto, para proporcionar la capacidad de cierre de sesión, solo necesita agregar un formulario de cierre de sesión y un botón a las vistas de la aplicación como vemos a continuación:
+
+```html
+<form method="POST" th:action="@{/logout}">
+  <input type="submit" value="Logout"/>
+</form>
+```
+
+Cuando el usuario hace click en el botón, su sesión se borrará y se cerrará la sesión de la aplicación. De forma predeterminada, serán redirigidos a la página de inicio de sesión donde podrán volver a iniciar sesión. Si preferimos que se envíen a una página diferente, podemos llamar a `logoutSuccessUrl()` para especificar una página de destino posterior al cierre de sesión diferente de la siguiente manera:
+
+```java
+.and()
+  .logout()
+    .logoutSuccessUrl("/")
+```
+
+En este caso, los usuarios son enviados a la página de inicio después de cerrar la sesión.
+
+##### 5.3.4 Preventing cross-site request forgery
 
 # Comandos útiles Postgresql
 
