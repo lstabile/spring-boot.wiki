@@ -657,7 +657,7 @@ OAuth 2 es una especificación de seguridad muy rica que ofrece muchas formas de
 * _La aplicación cliente_: es una aplicación que quiere consumir una API pero necesita permiso para hacerlo. 
 * _El usuario_: es quién usa la aplicación cliente y otorga permiso a la aplicación para acceder a la API del servidor de recursos en su nombre.
 
-
+En el flujo de concesión del código de autorización, se produce una serie de redireccionamientos del navegador entre la aplicación del cliente y el servidor de autorización cuando el cliente obtiene un token de acceso. Comienza con el cliente redirigiendo el navegador del usuario al servidor de autorización, solicitando permisos específicos (o _scopes_). El servidor de autorización luego le pide al usuario que inicie sesión y acepte los permisos solicitados. Una vez que el usuario ha otorgado su consentimiento, el servidor de autorización redirige el navegador de vuelta al cliente con un código que el cliente puede cambiar por un token de acceso. Una vez que el cliente tiene el token de acceso, se puede usar para interactuar con la API del servidor de recursos pasándolo en el cabezal _Authorization_ de cada solicitud. 
 
 
 
