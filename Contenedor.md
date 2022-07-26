@@ -44,7 +44,7 @@ Successfully tagged lstabile/customer-api:latest
 ```
 
 > En caso de recibir el siguiente mensaje: `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?` ejecutamos `docker-machine env` y luego `eval $(docker-machine env)`.
-
+>
 > ```console
 > lulu:customer-api lstabile$ docker-machine env
 > export DOCKER_TLS_VERIFY="1"
