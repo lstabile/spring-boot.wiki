@@ -121,6 +121,39 @@ Cuando ejecutamos la aplicación, Spring Boot busca `SPRING_PROFILES_ACTIVE` par
 lulu:customer-api lstabile$ docker run -e "SPRING_PROFILES_ACTIVE=dev" lstabile/customer-api
 ```
 
+A continuación vamos a levantar la aplicación activando el ambiente de producción. En este caso necesitamos además asegurarnos que el manejador de base de datos esté levantado. Para eso ejecutamos los siguientes comandos:
+
+```console
+192:customer-api lstabile$ docker ps -a
+CONTAINER ID   IMAGE                   COMMAND                  CREATED          STATUS                       PORTS                    NAMES
+432cc38b3edb   lstabile/customer-api   "java -jar /app.jar"     4 minutes ago    Exited (130) 4 minutes ago                            funny_clarke
+08ce473b1401   lstabile/customer-api   "java -jar /app.jar"     34 minutes ago   Exited (1) 34 minutes ago                             nostalgic_lehmann
+00135a74f24d   postgres                "docker-entrypoint.s…"   2 weeks ago      Exited (255) 4 hours ago     0.0.0.0:5432->5432/tcp   postgres
+192:customer-api lstabile$ docker start 00135a74f24d
+00135a74f24d
+192:customer-api lstabile$ docker ps -a
+CONTAINER ID   IMAGE                   COMMAND                  CREATED          STATUS                       PORTS                    NAMES
+432cc38b3edb   lstabile/customer-api   "java -jar /app.jar"     5 minutes ago    Exited (130) 4 minutes ago                            funny_clarke
+08ce473b1401   lstabile/customer-api   "java -jar /app.jar"     34 minutes ago   Exited (1) 34 minutes ago                             nostalgic_lehmann
+00135a74f24d   postgres                "docker-entrypoint.s…"   2 weeks ago      Up 2 seconds                 0.0.0.0:5432->5432/tcp   postgres
+```
+
+Luego ejecutamos `docker run -e "SPRING_PROFILES_ACTIVE=prod" lstabile/customer-api`.
+
+```console
+192:customer-api lstabile$ docker run -e "SPRING_PROFILES_ACTIVE=prod" lstabile/customer-api
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v2.6.7)
+
+2022-07-26 18:45:13.539  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+```
+
 En caso de que sea relevante podemos activar más de un perfil a la vez por medio de valores separados por coma. 
 
 # Mejorando el Dockerfile
