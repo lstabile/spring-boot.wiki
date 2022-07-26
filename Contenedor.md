@@ -1,6 +1,6 @@
 El objetivo a continuación es mostrar algunas opciones que tenemos para crear una imagen con una aplicación desarrollada en Spring Boot.
 
-# Un Dockerfile básico
+# Dockerfile básico
 
 Es muy sencillo crear un archivo JAR ejecutable a partir de una aplicación en Spring Boot. Con Maven, ejecutamos `./mvnw package` y con Gradle `./gradlew build`. Un archivo `Dockerfile` básico para ejecutar ese JAR, el cual almacenaremos en el nivel superior del proyecto podría ser el siguiente:
 
@@ -100,6 +100,21 @@ lulu:customer-api lstabile$ docker run -p 8080:8080 lstabile/customer-api
 2022-07-26 18:10:28.309  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
 2022-07-26 18:10:28.489  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 146 ms. Found 1 JPA repository interfaces.
 ```
+
+Si deseamos hurgar dentro de la imagen, podemos abrir una consola sh (alpine no tiene bash):
+
+```console
+lulu:customer-api lstabile$ docker run -ti --entrypoint /bin/sh lstabile/customer-api
+/ # ls
+app.jar  dev      home     media    proc     run      srv      tmp      var
+bin      etc      lib      mnt      root     sbin     sys      usr
+/ #
+```
+
+La configuración de docker ha sido muy sencilla hasta ahora pero la imagen generada no es muy eficiente. La imagen de tiene una sola capa de sistema de archivos con un jar gordo sobre ella. Cada cambio que hacemos en el código de la aplicación cambia esa capa, que puede ser de 10 MB o más (incluso hasta 50 MB para algunas aplicaciones). Podemos mejorar esto dividiendo el JAR en varias capas como haremos a continuación.
+
+# Mejorando el Dockerfile
+
 
 
 
