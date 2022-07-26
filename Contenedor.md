@@ -12,3 +12,30 @@ COPY ${JAR_FILE} app.jar
 ENTRYPOINT ["java","-jar","/app.jar"]
 ```
 
+El `JAR_FILE` es pasado como parámetro en el comando docker. Para Maven quedaría:
+
+```console
+lulu:customer-api lstabile$ docker build --build-arg=target/*.jar -t lstabile/customer-api:1.0 .
+```
+
+Para Gradle quedaría:
+
+```console
+lulu:customer-api lstabile$ docker build --build-arg=build/libs/*.jar -t lstabile/customer-api:1.0 .
+```
+
+Obviamente una vez que hayamos elegido entre Maven o Gradle, no necesitaríamos el `ARG`; simplemente puedríammos indicar la ubicación del contenedor como vemos a continuación para Maven.
+
+```Dockerfile
+FROM openjdk:8-jdk-alpine
+VOLUME /tmp
+COPY target/*.jar app.jar
+ENTRYPOINT ["java","-jar","/app.jar"]
+```
+
+Luego simplemente ejecutamos `docker run` como vemos a continuación:
+
+```console
+
+```
+
