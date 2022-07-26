@@ -113,7 +113,19 @@ bin      etc      lib      mnt      root     sbin     sys      usr
 
 La configuración de docker ha sido muy sencilla hasta ahora pero la imagen generada no es muy eficiente. La imagen de tiene una sola capa de sistema de archivos con un jar gordo sobre ella. Cada cambio que hacemos en el código de la aplicación cambia esa capa, que puede ser de 10 MB o más (incluso hasta 50 MB para algunas aplicaciones). Podemos mejorar esto dividiendo el JAR en varias capas como haremos a continuación.
 
+## Activar perfil por medio de variables de entorno
+
+Cuando ejecutamos la aplicación, Spring Boot busca `SPRING_PROFILES_ACTIVE` para activar el perfil que corresponda. Podemos entonces en el comando de ejecución de docker podemos indicar los perfiles de Spring que necesitamos activar. 
+
+```console
+lulu:customer-api lstabile$ docker run -e "SPRING_PROFILES_ACTIVE=dev" lstabile/customer-api
+```
+
+En caso de que sea relevante podemos activar más de un perfil a la vez por medio de valores separados por coma. 
+
 # Mejorando el Dockerfile
+
+
 
 
 
