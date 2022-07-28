@@ -158,7 +158,7 @@ En caso de que sea relevante podemos activar más de un perfil a la vez por medi
 
 # Mejorando el Dockerfile
 
-Un archivo jar gordo naturalmente tiene capas debido a la forma en que el mismo es empaquetado. Si lo desempaquetamos veremos que esta dividido en dependencias internas y externas. Para hacer el armado en un solo paso en el `docker build` primero debemos desempaquetar el archivo jar de la siguiente manera (ejemplo si estamos trabajando con maven):
+Un archivo jar gordo naturalmente tiene capas debido a la forma en que es empaquetado. Si lo desempaquetamos veremos que esta dividido en dependencias internas y externas. Para hacer el armado en un solo paso en el `docker build` primero debemos desempaquetar jar de la siguiente manera (ejemplo si estamos trabajando con maven):
 
 ```console
 lulu:customer-api lstabile$ mkdir target/dependency
@@ -177,9 +177,9 @@ COPY ${DEPENDENCY}/BOOT-INF/classes /app
 ENTRYPOINT ["java","-cp","app:app/lib/*","uy.lstabile.paymentchain.customerapi.CustomerApiApplication"]
 ```
 
-Ahora tenemos 3 capas con todos los recursos de la aplicación en las primeras dos. Si las dependencias de la aplicación no cambian entonces la primera capa (from `BOOT-INF/lib`) no cambiará, de modo que el proceso de construcción y ejecución será más rápido pues el startup del contenedor ya estará cacheado. 
+Ahora tenemos 3 capas con todos los recursos de la aplicación en las primeras dos. Si las dependencias de la aplicación no cambian entonces la primera capa (from `BOOT-INF/lib`) no cambiará por lo que el proceso de construcción y ejecución será más rápido pues el startup del contenedor ya estará cacheado. 
 
-Notar que `uy.lstabile.paymentchain.customerapi.CustomerApiApplication` es la clase de la aplicación principal la cual podríamos parametrizarla de la misma manera que hicimos con el parámetro `DEPENDENCY`. 
+> Notar que `uy.lstabile.paymentchain.customerapi.CustomerApiApplication` es la clase de la aplicación principal la cual podríamos parametrizarla de la misma manera que hicimos con el parámetro `DEPENDENCY`. 
 
 
 
