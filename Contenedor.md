@@ -208,5 +208,10 @@ ENTRYPOINT ["java","-cp","app:app/lib/*","uy.lstabile.paymentchain.customerapi.C
 
 La primera imagen está etiquetada como "build" y se usa para ejecutar Maven, construir el JAR y luego desempaquetarlo. Notar que el código fuente se ha dividido en 4 capas. Los últimos dos capas (`COPY`) contienen la configuración de compilación y el código fuente de la aplicación, y los los primeras dos contienen el propio sistema de compilación (el wrapper de Maven). 
 
-Cada vez que cambie el código fuente, compilación será lenta porque el caché de Maven debe volver a crearse en la primera sección EJECUTAR. Pero tiene una compilación completamente independiente que cualquiera puede ejecutar para que su aplicación se ejecute siempre que tenga docker. Eso puede ser bastante útil en algunos entornos, p. donde necesita compartir su código con personas que no conocen Java.
+Cada vez que cambie el código fuente, la compilación será más lenta porque el caché de Maven debe volver a crearse en la primera sección del build. Lo bueno es que tenemos una compilación completamente independiente; cualquiera puede ejecutarla siempre que tenga docker. 
+
+# Integración Continua
+
+https://spring.io/blog/2018/11/08/spring-boot-in-a-container
+
 
