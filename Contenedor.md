@@ -124,14 +124,14 @@ lulu:customer-api lstabile$ docker run -e "SPRING_PROFILES_ACTIVE=dev" lstabile/
 A continuación vamos a levantar la aplicación activando el ambiente de producción. En este caso necesitamos además asegurarnos que el manejador de base de datos esté levantado. Para eso ejecutamos los siguientes comandos:
 
 ```console
-192:customer-api lstabile$ docker ps -a
+lulu:customer-api lstabile$ docker ps -a
 CONTAINER ID   IMAGE                   COMMAND                  CREATED          STATUS                       PORTS                    NAMES
 432cc38b3edb   lstabile/customer-api   "java -jar /app.jar"     4 minutes ago    Exited (130) 4 minutes ago                            funny_clarke
 08ce473b1401   lstabile/customer-api   "java -jar /app.jar"     34 minutes ago   Exited (1) 34 minutes ago                             nostalgic_lehmann
 00135a74f24d   postgres                "docker-entrypoint.s…"   2 weeks ago      Exited (255) 4 hours ago     0.0.0.0:5432->5432/tcp   postgres
-192:customer-api lstabile$ docker start 00135a74f24d
+lulu:customer-api lstabile$ docker start 00135a74f24d
 00135a74f24d
-192:customer-api lstabile$ docker ps -a
+lulu:customer-api lstabile$ docker ps -a
 CONTAINER ID   IMAGE                   COMMAND                  CREATED          STATUS                       PORTS                    NAMES
 432cc38b3edb   lstabile/customer-api   "java -jar /app.jar"     5 minutes ago    Exited (130) 4 minutes ago                            funny_clarke
 08ce473b1401   lstabile/customer-api   "java -jar /app.jar"     34 minutes ago   Exited (1) 34 minutes ago                             nostalgic_lehmann
@@ -141,7 +141,7 @@ CONTAINER ID   IMAGE                   COMMAND                  CREATED         
 Luego ejecutamos `docker run -e "SPRING_PROFILES_ACTIVE=prod" lstabile/customer-api`.
 
 ```console
-192:customer-api lstabile$ docker run -e "SPRING_PROFILES_ACTIVE=prod" lstabile/customer-api
+lulu:customer-api lstabile$ docker run -e "SPRING_PROFILES_ACTIVE=prod" lstabile/customer-api
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -158,6 +158,28 @@ En caso de que sea relevante podemos activar más de un perfil a la vez por medi
 
 # Mejorando el Dockerfile
 
+Un archivo jar gordo naturalmente tiene capas debido a la forma en que el mismo es empaquetado. Si lo desempaquetamos veremos que esta dividido en dependencias internas y externas. Para hacer el armado en un solo paso en el `docker build` primero debemos desempaquetar el archivo jar de la siguiente manera (ejemplo si estamos trabajando con maven):
+
+```console
+lulu:customer-api lstabile$ mkdir target/dependency
+lulu:customer-api lstabile$ (cd target/dependency; tar -zxf ../*.jar)
+```
+
+Luego, con el siguiente `Dockerfile` ejecutamos `docker build -t lstabile/customer-api .`. 
+
+```Dockerfile
+FROM openjdk:18-jdk-alpine
+VOLUME /tmp
+ARG DEPENDENCY=target/dependency
+COPY ${DEPENDENCY}/BOOT-INF/lib /app/lib
+COPY ${DEPENDENCY}/META-INF /app/META-INF
+COPY ${DEPENDENCY}/BOOT-INF/classes /app
+ENTRYPOINT ["java","-cp","app:app/lib/*","uy.lstabile.paymentchain.customerapi.CustomerApiApplication"]
+```
+
+Ahora tenemos 3 capas con todos los recursos de la aplicación en las primeras dos. Si las dependencias de la aplicación no cambian entonces la primera capa (from `BOOT-INF/lib`) no cambiará, de modo que el proceso de construcción y ejecución será más rápido pues el startup del contenedor ya estará cacheado. 
+
+Notar que `uy.lstabile.paymentchain.customerapi.CustomerApiApplication` es la clase de la aplicación principal la cual podríamos parametrizarla de la misma manera que hicimos con el parámetro `DEPENDENCY`. 
 
 
 
