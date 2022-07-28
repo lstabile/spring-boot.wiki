@@ -181,7 +181,32 @@ Ahora tenemos 3 capas con todos los recursos de la aplicación en las primeras d
 
 > Notar que `uy.lstabile.paymentchain.customerapi.CustomerApiApplication` es la clase de la aplicación principal la cual podríamos parametrizarla de la misma manera que hicimos con el parámetro `DEPENDENCY`. 
 
+## Construcción en varias etapas
 
+El archivo `Dockerfile` anterior asume que el JAR ya fue generado. En realidad podríamos generarlo en un paso de docker utilizando **multi-stage build**, copiando el resultado de la primer imagen a la otra. Por ejemplo (con Maven):
 
+```Dockerfile
+FROM openjdk:18-jdk-alpine as build
+WORKDIR /workspace/app
 
+COPY mvnw .
+COPY .mvn .mvn
+COPY pom.xml .
+COPY src src
+
+RUN ./mvnw install -DskipTests
+RUN mkdir -p target/dependency && (cd target/dependency; jar -xf ../*.jar)
+
+FROM openjdk:18-jdk-alpine
+VOLUME /tmp
+ARG DEPENDENCY=/workspace/app/target/dependency
+COPY --from=build ${DEPENDENCY}/BOOT-INF/lib /app/lib
+COPY --from=build ${DEPENDENCY}/META-INF /app/META-INF
+COPY --from=build ${DEPENDENCY}/BOOT-INF/classes /app
+ENTRYPOINT ["java","-cp","app:app/lib/*","uy.lstabile.paymentchain.customerapi.CustomerApiApplication"]
+```
+
+La primera imagen está etiquetada como "build" y se usa para ejecutar Maven, construir el JAR y luego desempaquetarlo. Notar que el código fuente se ha dividido en 4 capas. Los últimos dos capas (`COPY`) contienen la configuración de compilación y el código fuente de la aplicación, y los los primeras dos contienen el propio sistema de compilación (el wrapper de Maven). 
+
+Cada vez que cambie el código fuente, compilación será lenta porque el caché de Maven debe volver a crearse en la primera sección EJECUTAR. Pero tiene una compilación completamente independiente que cualquiera puede ejecutar para que su aplicación se ejecute siempre que tenga docker. Eso puede ser bastante útil en algunos entornos, p. donde necesita compartir su código con personas que no conocen Java.
 
